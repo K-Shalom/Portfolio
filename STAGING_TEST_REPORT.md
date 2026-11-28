@@ -2,6 +2,51 @@
 
 Status: Phase 1A implementation and available release-gate verification completed for review; production release BLOCKED. Neon-backed localhost browser evidence and remaining manual checks are distinguished below. A separately hosted secured staging backend is still unavailable. Earlier setup instructions remain historical reference. No paid resources, credentials or production configuration were created/changed by this verification. Frontend Preview is not a secured backend deployment.
 
+## Final release preparation — latest browser availability
+
+Owner accepted the reconstructed data/race limitations; that decision is resolved. Browser inventory was attempted ONCE for this preparation and timed out/reset before any current UI could be inspected. In accordance with the owner instruction, no repeated retry or new UI pass is claimed. Previous browser CRUD/auth/contact/assistant/desktop evidence remains preserved below. Staging was checked read-only and still has 9/3/4/3 with canonical cea8bec306fddf86df99f745e4b762fd15a157536d9175d53ddd29e1a1c900c1, verified TLS and limited runtime grants. No synthetic writes occurred in this preparation.
+
+### Owner manual setup (existing local workspace only)
+
+Use C:\xampp\htdocs\Portfolio in a fresh terminal. Existing ignored .local-state/release-gate-browser.mjs is the previously reviewed loopback-only fixture, not a production entry point or fresh-clone dependency. If it is missing, STOP and request a local mock fixture; do not substitute normal npm run dev with live provider configuration. Do not connect the static Cloudflare Preview to production DB or widen production CORS.
+
+```powershell
+node scripts/check-staging.js
+$env:VITE_API_BASE_URL='http://localhost:3018'
+npm run build
+Remove-Item Env:\VITE_API_BASE_URL
+$env:STAGING_SESSION_MS='1800000'
+node .local-state/release-gate-browser.mjs
+```
+
+Stop if preflight/build fails. Open http://localhost:3016 and the mock inbox/controls at http://localhost:3017 on the same computer. Frontend calls local API 3018; actual DB remains verified Neon STAGING only. Mail/AI are injected mocks, no real keys/sends. Bindings are loopback; do not expose ports/tunnels or submit actual private data. For natural expiry do NOT press advance-hour, shorten session, alter clock or reload while measuring. The frontend must be built for local API BEFORE testing. These setup commands were prepared, not executed by the unavailable browser in this task.
+
+### Responsive test record — all pending
+
+At each actual browser DevTools viewport, confirm window.innerWidth matches the requested WIDTH (an override request is not evidence), then inspect navigation/project details, all CMS forms/modal, assistant and contact. Check no horizontal overflow, clipping/overlap, unreadable text or unreachable controls. Record browser/version, light/dark, actual width/height and outcome; no redesign required.
+
+| Proposed viewport | Current result |
+| --- | --- |
+| 320x844 | PENDING manual |
+| 375x844 | PENDING manual |
+| 390x844 | PENDING manual |
+| 430x844 | PENDING manual |
+| 768x1024 | PENDING manual |
+| 1024x768 | PENDING manual |
+| 1440x900 | PENDING manual |
+
+### Simple manual flow checklist
+
+1. **Navigation/theme:** mobile menu opens/closes and selects correct section; project Details opens/closes; assistant/contact usable; both themes readable. Inspect each width above rather than resizing the screenshot only.
+2. **Keyboard/modal:** Tab/Shift+Tab/Enter operate controls with visible focus; modal opening moves focus inside, focus stays within active modal, Escape closes, focus returns to trigger. Verify labels associated with fields; record existing accessibility failures for relevant design/admin phases, and identify any release-critical regression separately. Toggle OS/browser reduced-motion preference and verify essential content/navigation stays usable with motion reduced. Do not change OS security settings.
+3. **CMS/form errors:** genuine mock OTP login, create only title-prefixed PHASE1A-MANUAL synthetic records; record their returned IDs privately. All four forms preserve editable metadata; required/invalid URL/date fields reject bad inputs and never display saved success on failed writes. Do not edit/delete baseline records. Prior baseline CRUD is already verified; focus this check on forms/accessibility/responsiveness.
+4. **Logout/sign-in:** normal logout confirms revocation; fresh sign-in succeeds and clears old logout/error status. Mock logoutFail may test honest unconfirmed revocation; restore control false afterwards. Reload requires reauthentication. No session/OTP/drafts in Application localStorage/sessionStorage/cookies (theme/other public preferences are allowed).
+5. **Natural expiry:** keep a genuine session open/foreground for 30 minutes with no clock controls/reload; verify UI signs out, private CMS state clears and an attempted protected write is rejected; request a fresh mock OTP and reauthenticate. Record actual elapsed time/result. Existing short real-timer unit test is not this browser pass.
+6. **Contact:** submit invalid input and confirm error; valid synthetic form reports mocked delivery success; submit the identical message again and expect duplicate rejection. For failure use a DIFFERENT synthetic message with mailFail=true, expect failure/no delivered claim, then restore false. Mock provider receipt is visible locally; never real email.
+7. **Assistant/drafts:** aiFail=true causes local fallback; restore false. API/mock tests already prove no paid retry; inspect Network for no direct provider traffic. Public/reloaded collections omit unpublished synthetic data; unauthenticated draft/protected requests reject. Do not paste bearer headers/storage dumps in chat.
+8. **Security/network:** inspect actual requests/preflights to localhost:3018, exact origin/CORS, CSP, DENY/frame-ancestors, Console and assets. No DB/provider secrets in JS/requests/storage; no unexpected production/mail/AI hosts. Local HTTP cannot prove hosted HTTPS/HSTS: record pending until a trusted local HTTPS arrangement or separately approved isolated Free staging is available. Do not bypass certificate warnings, install trust roots or expose mock OTP controls as a workaround.
+9. **Cleanup:** delete ONLY recorded synthetic IDs through authenticated CMS, restore mock toggles false, Ctrl+C fixture and remove only temporary shell test variables. Run read-only node .local-state/release-gate-drafts.mjs to compare the complete baseline/digest; investigate differences, never seed-overwrite to force 19 records. Record results and stopped ports. All tests remain pending until owner/browser evidence is supplied.
+
 ## Zero-cost continuation checkpoint (latest)
 
 Fresh production API reconstruction, all-field reconciliation and isolated Neon restore passed; details in PRODUCTION_DATA_RECONCILIATION.md. The recovered visible dataset and existing staging both retain 19 original records/digest. Existing staging was never overwritten. New tests cover deep field/absence/order differences without reporting values, and free-only AI/no paid fallback. Final core suite 22 PASS, actual Neon suite 8 PASS including parent, audit zero, production build/bundle/private-credential checks PASS. Client test observes a real short expiry timer without clock jumps; natural 30-minute browser expiry still pending. Timeline cleanup removes the unused import and renames the hook ref only; full lint and lint:phase1 now PASS with zero exceptions. Historical three-error results below remain historical.

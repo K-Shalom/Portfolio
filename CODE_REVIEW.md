@@ -1,6 +1,18 @@
 # Portfolio V2 code review
 
-## Zero-cost recovery continuation — latest review
+## Final release preparation — current review
+
+Owner's explicit source/risk acceptance is recorded as RESOLVED; no original-file/freeze claim or deployment permission inferred. This documentation-only update prepares production SQL/env/release/recovery/operator instructions; it does not change application/SQL migration code, dependencies, records or staging roles. Older review findings requiring source acceptance are historical and superseded, not remaining blockers.
+
+Reviewed current implementation consumers for accurate runtime versus CLI variable names/defaults/bounds; expected host/name/target/production guard apply to CLI, not normal runtime. Proposed NEW production roles use SQL basic privileges, distinct direct/pooled credentials, explicit PUBLIC revocation in an isolated new DB, no runtime CREATE/TEMP/admin/migration writes; grants/checks match existing schema/readiness. No role/password/schema/prod resource created to validate these instructions. Exact SQL is reviewed preparation, NOT a recorded production execution/pass.
+
+Private artifacts/eight raw hashes/backup/rehearsal checksums remain valid; staging auth/TLS/least-privilege/baseline matches read-only. No repeated capture/restore or synthetic writes warranted. Volume encryption status could not be established; owner-only NTFS access is not labeled encryption, no encryption password created. Future encrypted archive/extraction/hash verification instructions preserve originals.
+
+Browser inventory timed out once, no repeated calls/new UI pass; all seven requested widths/manual flows and HTTPS limitations explicitly pending. Fresh GitHub publication/DNS evidence does not identify the proxied origin; Pages role, deployed Render revision/queues/save effects/proxy topology/account Free quotas remain operator checks. Render Save only documented behavior is distinguished from actual account testing. One consolidated approval bundle covers only future concrete production actions; source acceptance is not requested again.
+
+Self-review, not independent approval. No new application correctness/security defect established; no speculative code edits. Complete nine-document diff reviewed for exact supported names/privileges, safer command ordering/failure stops, owner decision consistency, private artifacts, free-only limits, no hidden credential/actions and fail-closed recovery. Prepared SQL is not claimed executed. Fresh 22 core/security tests, full lint, production build, bundle inspection and actual private URI/password comparison across 90 candidate files PASS; online npm audit zero. Retained real Neon recovery/integration evidence not unnecessarily rerun; current staging integrity/grants checked read-only. Final new-head CI/Preview and commit/push results belong in PR #4/report after actual publication. Remaining manual/operator checks are not fabricated passes.
+
+## Zero-cost recovery continuation — historical pre-acceptance review
 
 Scope: actual API recovery/reconciliation and isolated restore; free-only model configuration; behavior-preserving legacy lint cleanup; focused regression tests and owner-required documentation. PR #4 remains stacked on PR #3; neither merges or deploys. Self-review only, not independent approval.
 

@@ -1,50 +1,61 @@
 # Data preservation and recovery
 
-## Zero-cost continuation — latest decision boundary
-Owner now explicitly authorizes public-API reconstruction/reconciliation and isolated restore, without support contact/upgrades. New capture A/B, prior snapshots, repository and Neon staging match all 19 visible records field-for-field/order; new API-reconstructed backup and restore rehearsal verified. See PRODUCTION_DATA_RECONCILIATION.md for timestamps/hashes/limits. Backups are retained outside Git/web root in an owner/SYSTEM-only NTFS directory; previous copies untouched. No original-file completeness or freeze claimed, and production use still requires explicit owner risk acceptance. Earlier support inquiry is historical advice, not an action to perform under the current instruction.
+## Owner acceptance — RESOLVED, November 28, 2026
 
-Free recovery option for owner decision: accept the tested API-visible dataset as the migration source, explicitly accepting inaccessible file/history and capture-to-cutover write risks; or retain the release block if that risk is unacceptable. Neither option authorizes silently discarding records. Final fresh reconciliation and separately approved publication/configuration controls remain mandatory. Logical backups can remain on owner-controlled local storage (retain a second free offline/encrypted copy where already available); no paid storage, automatic upload or overwrite was introduced. PostgreSQL must remain the durable source after an approved cutover; Render's ephemeral disk never becomes a backup.
+Owner explicitly accepts the API-reconstructed dataset as production migration source for the 19 verified API-visible records, subject to final reconciliation, acknowledging inaccessible original-file fields, previously lost ephemeral history, no original-file backup, no enforceable legacy freeze and capture-to-cutover writes. This replaces the strict original-file requirement for this migration. Do not request this decision again.
 
-## Verified status — November 28, 2026
+API-visible recovery VERIFIED; migration source ACCEPTED; original-file completeness NOT ESTABLISHED; legacy freeze NOT ESTABLISHED; residual risks ACKNOWLEDGED; production provisioning/settings/credentials/merge/deploy NOT AUTHORIZED. The accepted risk is not a claim that data cannot be lost or permission to discard new changes. No support contact/upgrade is part of this plan.
 
-Repository seed: 9 projects, 3 articles, 4 certificates, 3 events (19 total). Do not describe it as a live backup. Render dashboard: K-Shalom/Portfolio main, deployed 51e632e, Free Oregon, build npm install, start node server.js, Auto-Deploy On Commit. No persistent disk; UI explicitly gates disks behind paid compute. No disk snapshots exist for this service; external backup arrangements are unknown. These are read-only observations; no settings changed.
+## Retained evidence and current verification
 
-Read-only live API snapshots captured 2026-11-28T09:33:44Z outside Git in the private temporary directory reported to the owner. Endpoint counts: 9/3/4/3. Each original endpoint response has a SHA-256 manifest and timestamp. No record contents or credentials are published. Snapshots are non-atomic across collections and are NOT a verified byte-for-byte original data_store.json backup. The deployed revision's source returns all loaded entries from the four collection GETs without publication filtering; this is useful evidence but does not establish an unchanged runtime or original file completeness. No shell/export access to the actual live file was established; Render Free gates shell/SSH. Do not upgrade/restart/redeploy to obtain access before preserving current data.
+Private recovery root: C:\Users\Shalom\PortfolioBackups\phase1a-api-recovery-a1de146b02ca46438ae6a7b32c888a44 . It is outside Git AND the XAMPP web root, with owner/SYSTEM-only NTFS access. All eight raw capture hashes, API-reconstructed data/manifest, comparison/restore evidence and retained rehearsal export were rechecked and remain valid. No overwrite/recapture/repeated restore needed. Older private backups remain untouched.
 
-**Production release blocker:** owner must establish an authorized read-only method to retrieve the actual running file, or explicitly assess/resolve original-file completeness and consistency. A new public export endpoint/auth bypass is prohibited. Public snapshots must not be silently promoted to authoritative backups. Stop before any production restart/cutover if this gate is unresolved. Temporary storage is not long-term backup: owner must move a verified copy to an encrypted, access-controlled durable location without overwriting originals.
+Accepted data: 9 projects / 3 articles / 4 certificates / 3 events, original IDs/all available fields/ordering preserved. Canonical SHA-256 cea8bec306fddf86df99f745e4b762fd15a157536d9175d53ddd29e1a1c900c1; reconstructed data.json raw SHA-256 65db2d219dc8b0702721b73e566d3e427154159ae55bf0eee53e71a4abbfaa40, manifest time 2026-11-28T16:20:12.927Z. See PRODUCTION_DATA_RECONCILIATION.md for exact endpoint hashes/times/limits.
 
-## Original-file backup procedure (not executed)
+Earlier staging export 2026-11-28T14:56:21.148Z remains outside Git with raw SHA-256 33b5c8e8baec34a3c06804be5ecdec897d07eccb1a1dca441ad42e7c2de5a30f and same canonical digest. Prior public snapshots 09:33 UTC were non-atomic; both fresh captures and repository/staging matched every available value. Neither seed nor endpoint responses are labeled original-file backups.
 
-1. Arrange a true write freeze: stop all admin operators AND block unauthorized legacy API mutations through an approved existing access-control mechanism. The deployed legacy API has anonymous writes, so asking only the owner to stop editing is insufficient. Render Free has no supported maintenance mode. If a safe freeze/read-only export cannot be achieved without an unsafe redeploy, release is blocked; do not invent a bypass.
-2. Obtain the running file without restarting via separately approved secure operator/provider access. Keep it outside repository/public directories with owner-only access. Record source revision, export time and freeze interval; do not publish private content.
-3. Run `npm run db -- backup-json <ORIGINAL_FILE> <NEW_PRIVATE_DIRECTORY>` to retain exact raw bytes plus SHA-256, canonical digest, collection counts and timestamp. Original file and backup are never overwritten. File structure must validate; resolve unexpected metadata explicitly rather than discarding it.
-4. Rehearse restore into an isolated database, export again and run canonical verification. Compare original IDs/counts, all field values and array/collection order. Record pass evidence before releasing freeze or planning cutover.
-5. After cutover retain approved periodic full logical exports outside Neon and the frontend; test restores. Provider point-in-time history is short and is not a substitute for retained independent backups.
+Neon rehearsal already passed: first import 19, repeat unchanged 19, all-field/export checksum equality; duplicate/conflict/tamper refusal and later-collection rollback tested. Disposable DBs cleaned; existing staging retained. These facts do not require another migration just to update release documentation.
 
-## Secure recovery
+## Encryption and retention
 
-Failed import: transaction rollback leaves existing records untouched; inspect safe counts/checksums and retry only against the intended destination. Do not truncate or rerun with overwrite options. Database outage: preserve data, keep CMS writes closed, correct connectivity/TLS/configuration, then check health; never switch silently to JSON/seeds. Connection/auth/rate-limit state resets on backend restart, requiring a fresh admin login.
+Restricted NTFS access is verified; encryption at rest is NOT established. The read-only local volume query was inaccessible; do not infer BitLocker protection. No encryption password/key was created under the current no-credential-creation boundary.
 
-Post-cutover recovery: freeze writes, take a fresh full PostgreSQL export first, and preserve all new IDs/edits. Restore an older export only into a separate recovery database; compare/reconcile changes with owner approval. Never overwrite newer production records with a stale seed/snapshot. Frontend/backend incompatibility: restore only compatible secured revisions or hold publication; do not restore the unauthenticated pre-Phase-1 backend or browser provider keys.
+Owner-only local step: use an existing trusted free/open-source tool such as [7-Zip 7z AES-256](https://www.7-zip.org/7z.html), select encryption of filenames, and enter a strong owner-controlled passphrase interactively (never command line/chat/Git). Preserve the raw originals until a fresh extraction outside the web root passes ALL manifests/checksums. Retain an encrypted second local/offline copy on already available storage; no automatic cloud upload or paid backup product. Keep the decryption secret separately in owner-controlled storage. If the tool is unavailable, owner may install the official free release; no installation or encryption claimed here.
 
-No known-good production PostgreSQL application revision exists yet. Establish and record a tested secured release candidate and its immutable artifact before deployment. Forward-fix or fail closed if there is no tested safe application rollback. Schema migration is additive; no automatic down migration/destructive rollback is supplied. Neon PITR/snapshots require verifying the account's configured retention and effects before use. Rollback readiness remains a production release gate.
+Suggested lightweight retention: last 7 daily / 4 weekly verified exports while editing, plus immutable accepted-source/final-cutover artifacts; adjust for local capacity without deleting the only good copy. Occasional isolated restore validates recoverability. See maintenance/recovery table in PHASE_1A_RELEASE_PLAN.md.
 
-## Neon staging backup and restore evidence
-Authenticated Neon staging only: schema/import verified for 9 projects, 3 articles, 4 certificates, 3 events. Full consistent staging export made 2026-11-28T14:56:21.148Z with raw SHA-256 33b5c8e8baec34a3c06804be5ecdec897d07eccb1a1dca441ad42e7c2de5a30f and canonical SHA-256 cea8bec306fddf86df99f745e4b762fd15a157536d9175d53ddd29e1a1c900c1. Original export retained outside repository. Neon test-role restore into an independent disposable database passes exact comparison; tampered export checksum is rejected and existing backup directory overwrite refused. Later-collection import failure rolls back all earlier writes; retry into the empty destination succeeds. This establishes staging tooling/rehearsal, not a production file backup or production rollback approval.
+## Final read-only capture — prepared, NOT executed now
 
-## Final original-file backup gate assessment — November 28, 2026
+Run immediately before a future authorized import/backend switch, after publication controls/resources are ready, to minimize accepted race. Use a new private owner-only folder under USERPROFILE\PortfolioBackups, never the repository/web root or an existing backup directory. Record UTC start/end, source revision evidence and whether an approved freeze exists; otherwise explicitly note accepted NO-FREEZE risk.
 
-**No supported, authorized non-disruptive retrieval method has been established for this Render Free service. Release remains BLOCKED.** [Render Free documentation](https://render.com/docs/free) excludes shell/SSH/jobs/disks; ephemeral changes disappear on restart/redeploy/spin-down. Thus no deployment does not prove current file existence/completeness. No production file probe, exploit, deploy hook, new export endpoint or configuration change attempted.
+Only GET these exact existing endpoints, no admin/contact/AI/health mutation route or temporary export endpoint:
 
-[Shell documentation](https://render.com/docs/ssh) describes a paid ephemeral shell as a separate instance from the latest build, not the current process filesystem. [Platform maintenance](https://render.com/docs/platform-maintenance) says compute-plan changes replace instances. Upgrading to obtain shell is therefore not a safe rescue method. A later disk cannot prove recovery of the old root file. No paid operation authorized.
-
-| Owner option | Evidence / practical risk |
+| Collection | Endpoint |
 | --- | --- |
-| Ask Render support about private read-only capture from the CURRENT instance without replacement | Preferred inquiry, not guaranteed. Request explicit no-restart confirmation, source revision/timestamp/checksum and secure transfer; no credentials in ticket. Codex sent no support message. |
-| Locate an independently retained original export | Verify provenance/completeness/intervening edits and rehearse restore. None established; seed is insufficient. |
-| Deliberately reconstruct API snapshots | Requires explicit owner change to the source-of-truth requirement and acceptance of lost/private/unknown fields and non-atomic capture. NOT an original-file backup; does not pass this gate. No exception authorized. |
-| Upgrade/restart/disk/temporary job/service/export redeploy | Cannot be relied upon to preserve current ephemeral data; outside authorization. Do not use as a backup rescue procedure. |
+| projects | https://portfolio-backend-dvn5.onrender.com/api/projects |
+| articles | https://portfolio-backend-dvn5.onrender.com/api/articles |
+| certificates | https://portfolio-backend-dvn5.onrender.com/api/certificates |
+| events | https://portfolio-backend-dvn5.onrender.com/api/events |
 
-Capture also requires a real write freeze covering the directly reachable Render API. Frontend/DNS-only restrictions cannot establish that freeze; legacy anonymous writes mean stopping owner edits is insufficient. [Maintenance mode](https://render.com/docs/maintenance-mode) is paid-only. No safe existing Free freeze plus original-instance access was verified. Support must resolve capture and consistency, or the owner must explicitly decide another approach with its data-loss implications; neither gate is silently waived.
+Procedure:
+1. Verify accepted data.json against its adjacent manifest via existing loadSource/validate tooling; retain originals. Create a NEW owner/SYSTEM restricted directory before network capture.
+2. Fetch each response verbatim to a separate file without logging contents. Record endpoint, UTC response time, HTTP status, raw SHA-256, count and ordered IDs in a private capture manifest. Require HTTP 200 + valid JSON arrays; retain failure artifacts privately and stop on error. Do not follow a redirect to an unknown host or include credentials.
+3. Combine the four arrays offline without normalization/field projection/default insertion. Retain raw responses plus combined JSON; validate supported types/IDs/fields before any DB write. If unknown/new fields fail validation, preserve them and reconcile explicitly instead of deleting them.
+4. Use scripts/data-reconciliation.js compareDatasets against the accepted backup, previous captures, repository and current staging snapshot; keep detailed per-record field differences private. Compare every value, optional-field presence, IDs, arrays/collection ordering and canonical checksum, not only counts.
+5. Repeat the four GET captures to a second NEW directory and compare. Matching captures are observation, not proof of freeze. If any record/field/order/count differs, STOP the dependent import/release, preserve both versions, reconcile new changes and report the new final candidate/hash before proceeding.
+6. Once reconciled, use existing writeBackup outside Git to retain an exclusive new API-reconstructed data.json/manifest with explicit provenance and raw/canonical checksums. The accepted dataset is not an instruction to force the old checksum or overwrite a newer destination.
+7. Recheck the final checksum immediately before import and use db CLI dry-run/apply/verify. Keep final-capture-to-switch interval short; if known new writes appear, stop and reconcile again. The owner acceptance already covers residual unobserved race; do not silently ignore known changes.
+8. After approved cutover, full PostgreSQL export includes drafts consistently via read-only REPEATABLE READ. Preserve new records before rollback and protect retained files with owner-managed encryption.
 
-Staging tests/grants/cleanup pass again with the original 19-record digest. This does not establish a production backup or a deployed secured rollback revision.
+Existing command building blocks (read-only/offline; real paths stay private):
+~~~text
+node scripts/database-cli.js validate <PRIVATE_COMBINED_JSON>
+node scripts/database-cli.js backup-json <PRIVATE_COMBINED_JSON> <NEW_PRIVATE_BACKUP_DIRECTORY>
+~~~
+backup-json preserves raw bytes and never overwrites a directory. Its default provenance is generic owner-supplied JSON, so retain an adjacent capture/provenance record explicitly saying API-RECONSTRUCTED / NOT ORIGINAL-FILE and referencing owner acceptance. The reviewed workspace capture helper is .local-state/recover-api.mjs (ignored, not a fresh-clone dependency); if used, its first/second capture actions are read-only against production, and the restore action is staging-only. Do not run that restore unnecessarily or point it at production.
+
+## Recovery boundaries
+
+Render Free local changes disappear on restart/redeploy/spin-down; prior source falls back to seeds and endpoints expose loaded collections only. Accepted reconstruction does not retroactively recover inaccessible history. No file probe, provider shell, temporary public endpoint or support request was used.
+
+Schema/import failures roll back; nonempty mismatches refuse overwrite. DB outage/auth/TLS/configuration errors keep writes closed, never JSON/seed fallback. After cutover preserve a fresh export BEFORE rollback; restore older data only into a separate recovery DB and reconcile new edits. Use only tested secured compatible code/artifacts, or fail closed/forward-fix. Never return to anonymous mutations or frontend provider keys. Full practical failure responses and approved-release sequence are in PHASE_1A_RELEASE_PLAN.md.

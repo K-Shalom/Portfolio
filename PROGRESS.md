@@ -1,6 +1,18 @@
 # Portfolio V2 progress
 
-## Zero-cost recovery continuation — latest authoritative checkpoint
+## Final release preparation — latest authoritative status
+
+Owner decision RESOLVED on November 28, 2026: API-reconstructed 19-record migration source accepted with inaccessible original-file/history, no original-file backup/no established freeze and capture-to-cutover race risks, subject to final reconciliation. Do not ask again or keep original-file absence as an unresolved decision. This does NOT authorize production provisioning/credentials/settings/DNS/rotation/merges/deployment. Phase 1A IMPLEMENTED / UNDER REVIEW; production release pending remaining verification and explicit actions; Phase 2 PENDING.
+
+Retained private reconstruction/capture/restore evidence revalidated without recapture/restore: eight raw hashes and backup/rehearsal checksums match. Staging read-only auth/TLS/grants/integrity confirmed 9/3/4/3, digest cea8bec306fddf86df99f745e4b762fd15a157536d9175d53ddd29e1a1c900c1; no writes/test records introduced. Backup owner/SYSTEM ACL verified previously, encryption not established (volume query inaccessible); owner-controlled encrypted retention remains an operator step.
+
+One browser inventory attempt timed out; no repeated retry/new UI pass. Exact 320/375/390/430/768/1024/1440-width manual matrix, accessibility, natural expiry/reauth feedback, contact/provider failures and HTTPS/storage/network checklist prepared in STAGING_TEST_REPORT.md. No mock provider real sends, paid staging/tunnel or certificate changes.
+
+Prepared exact future Neon production SQL/initial-password/ignored-file/grant verification in NEON_SETUP.md; runtime vs CLI-only env matrix, remediation, 22-step backend-first sequence, three publication paths, failure/rollback and lightweight Free maintenance in PHASE_1A_RELEASE_PLAN.md. Render Save only documented as non-deploying, actual UI/queues/topology/runtime revision not freshly verified. Pages remains main/root enabled, cname null/no CNAME file; apex/www DNS Cloudflare-proxied, which does NOT prove Pages unnecessary. No DNS/Pages change before role verification/approval. No production resource/credential/settings action executed.
+
+Documentation-only preparation on existing Phase 1A branch/PR #4. Fresh core/security 22 PASS, full lint/build/bundle/actual credential scan PASS (90 candidates, zero private matches; env files ignored/untracked), online audit zero. Prior real Neon 8-test/restore evidence retained without repeating schema/import/recovery; read-only current staging checks passed. Complete doc self-review done, not independent approval. Exact new commit/check results reported after actual publication in PR/final response. PR #3/#4 stay open; no source code/dependencies/records or production action changed. Earlier source-decision blocks below are HISTORICAL and superseded by explicit acceptance above.
+
+## Previous zero-cost recovery checkpoint — historical before owner acceptance
 Phase 1A IMPLEMENTED / UNDER REVIEW; production release BLOCKED. Continue existing branch/PR #4 stacked onto Phase 1/PR #3; no merge/deploy/rotation/Phase 2. Owner requires free tiers/open-source local tools, no billable resources/upgrades/automatic paid use/support contact.
 
 Fresh public GET capture A/B (16:18–16:19 UTC) matches previous snapshots, repository and Neon staging for all actual values, optional fields, IDs and ordering: 9/3/4/3, canonical cea8bec306fddf86df99f745e4b762fd15a157536d9175d53ddd29e1a1c900c1. Private owner/SYSTEM-only API-reconstructed backup outside web root/Git plus full raw manifests/diff evidence retained; original-file completeness/freeze NOT established. Fresh isolated Neon recovery first import 19, repeat unchanged 19, exact export verified; disposable DB removed, existing staging unchanged. Source/risk acceptance required before production use; see PRODUCTION_DATA_RECONCILIATION.md.

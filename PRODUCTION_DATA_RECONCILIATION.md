@@ -1,6 +1,12 @@
 # Production API reconstruction — November 28, 2026
 
-Status: **VERIFIED API-value reconciliation and isolated recovery; original-file completeness PARTIALLY VERIFIED; production release BLOCKED / REQUIRES OWNER APPROVAL.** No production writes, support contact, upgrade, configuration change or deployment occurred. Only the four owner-authorized public collection GET endpoints were fetched.
+Status: **API-visible recovery VERIFIED; migration source ACCEPTED BY OWNER; original-file completeness NOT ESTABLISHED; legacy write freeze NOT ESTABLISHED; production deployment NOT AUTHORIZED.** No production writes, support contact, upgrade, configuration change or deployment occurred. Only the four owner-authorized public collection GET endpoints were fetched.
+
+## Official owner acceptance — November 28, 2026
+
+The owner explicitly accepted the API-reconstructed dataset as the production migration source for these 19 verified API-visible records, subject to final reconciliation. The owner acknowledged inaccessible original-file fields, previously lost ephemeral data, no verified original-file backup, concurrent capture-to-cutover writes and no established enforceable legacy freeze. For this specific migration, that decision replaces the strict original-file requirement and resolves the source/risk decision; do not request the same acceptance again. It does not establish missing evidence or authorize production provisioning/settings, credential creation/rotation, merges, DNS or deployment. Remaining release-critical checks and explicit production-action approval still apply.
+
+Existing private artifacts were rechecked during final preparation: all eight raw capture checksums, reconstructed data/manifest, retained rehearsal export and comparison/restore evidence remain available and valid. No recapture, overwrite or repeated restore was needed. Canonical digest and 9/3/4/3 counts remain as recorded below. Files are owner/SYSTEM restricted; encryption at rest has not been established (the local volume query was inaccessible), so they are not described as encrypted.
 
 ## Capture and provenance
 
@@ -42,8 +48,8 @@ Reconstructed backup manifest time: 2026-11-28T16:20:12.927Z; data.json raw SHA-
 
 Restored into a uniquely named NEW database owned by the existing restricted staging test role, never the application staging database. Schema applied, first import inserted 19, repeated import inserted 0 / unchanged 19 / conflicts 0, every field/ID/order/metadata and canonical digest matched export. New checksummed rehearsal-export retained privately. Disposable DB removed; separate metadata check found zero owned recovery-test databases remaining. Existing app staging still matches 9/3/4/3 and original digest. Initial rehearsal failed without a completed evidence artifact; safe retry passed. No prior failure is represented as success.
 
-## Owner decision, not release approval
+## Accepted residual risks and final-capture requirement
 
 API reconstruction offers a tested zero-cost recovery source for the 19 visible records. It cannot establish original-file completeness or an enforceable freeze. Legacy anonymous API writes remain reachable directly on Render; frontend restrictions alone cannot freeze them. No safe existing Free freeze was established without a production action. A matching second capture does not close the capture-to-cutover race.
 
-Before using this alternative, owner must explicitly accept: using the reconstructed visible dataset as the migration source; possible inaccessible/top-level/prior-lost fields; possible writes between final capture and cutover unless a separately approved freeze is proven; and retained backup limitations. No such acceptance or production import/deploy/merge is authorized by this assessment. A fresh final capture/reconciliation and approval-gated release procedure remain necessary. If zero-loss completeness/freeze is non-negotiable, release stays blocked; free future PostgreSQL durability does not retroactively recover inaccessible JSON history.
+The owner has now accepted those limitations for this migration. Their absence is no longer an unresolved owner decision. Before a separately authorized cutover, follow the final read-only capture procedure in DATA_BACKUP_AND_RECOVERY.md immediately before import/switch; compare all fields/IDs/order and retain a NEW private checksummed backup. If anything differs, preserve it and reconcile before proceeding; do not discard new writes or assume the previous checksum still applies. The accepted residual race must remain visible and its interval minimized. No production import/deploy/merge is authorized by source acceptance alone.
