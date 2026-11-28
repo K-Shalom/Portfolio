@@ -1,5 +1,8 @@
 # Portfolio V2 development instructions
 
+## Permanent zero-cost constraint (owner continuation)
+Use existing Cloudflare Pages Free, Render Free, Neon Free and GitHub Free; free/open-source local tooling and backups. No payments, upgrades, billable provisioning, auto top-ups or automatic paid fallback. Server AI defaults to openrouter/free and rejects non-free model configuration; missing/quota-failed remote AI uses local fallback. Staging recovery rehearsals may use only uniquely created disposable test databases, never overwrite existing staging. API-reconstructed backup is authorized for assessment/testing only: production use requires explicit owner risk acceptance, and does not prove original-file completeness or write freeze. No support contact requested; do not send one. PRs #3/#4 remain open; no merge/deploy/rotation/Phase 2.
+
 ## Project and source of truth
 Renovate the existing Shalom Kubwimbabazi portfolio in place. Stack: React/Vite/Tailwind with MUI icons, Express/Node, Resend and current JSON persistence. Preserve working public sections, CMS, contact delivery, themes, navigation and assistant fallback while progressively improving them.
 

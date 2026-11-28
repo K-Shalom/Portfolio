@@ -1,5 +1,10 @@
 # Data preservation and recovery
 
+## Zero-cost continuation — latest decision boundary
+Owner now explicitly authorizes public-API reconstruction/reconciliation and isolated restore, without support contact/upgrades. New capture A/B, prior snapshots, repository and Neon staging match all 19 visible records field-for-field/order; new API-reconstructed backup and restore rehearsal verified. See PRODUCTION_DATA_RECONCILIATION.md for timestamps/hashes/limits. Backups are retained outside Git/web root in an owner/SYSTEM-only NTFS directory; previous copies untouched. No original-file completeness or freeze claimed, and production use still requires explicit owner risk acceptance. Earlier support inquiry is historical advice, not an action to perform under the current instruction.
+
+Free recovery option for owner decision: accept the tested API-visible dataset as the migration source, explicitly accepting inaccessible file/history and capture-to-cutover write risks; or retain the release block if that risk is unacceptable. Neither option authorizes silently discarding records. Final fresh reconciliation and separately approved publication/configuration controls remain mandatory. Logical backups can remain on owner-controlled local storage (retain a second free offline/encrypted copy where already available); no paid storage, automatic upload or overwrite was introduced. PostgreSQL must remain the durable source after an approved cutover; Render's ephemeral disk never becomes a backup.
+
 ## Verified status — November 28, 2026
 
 Repository seed: 9 projects, 3 articles, 4 certificates, 3 events (19 total). Do not describe it as a live backup. Render dashboard: K-Shalom/Portfolio main, deployed 51e632e, Free Oregon, build npm install, start node server.js, Auto-Deploy On Commit. No persistent disk; UI explicitly gates disks behind paid compute. No disk snapshots exist for this service; external backup arrangements are unknown. These are read-only observations; no settings changed.

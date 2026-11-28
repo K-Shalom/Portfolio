@@ -1,5 +1,14 @@
 # Portfolio V2 progress
 
+## Zero-cost recovery continuation — latest authoritative checkpoint
+Phase 1A IMPLEMENTED / UNDER REVIEW; production release BLOCKED. Continue existing branch/PR #4 stacked onto Phase 1/PR #3; no merge/deploy/rotation/Phase 2. Owner requires free tiers/open-source local tools, no billable resources/upgrades/automatic paid use/support contact.
+
+Fresh public GET capture A/B (16:18–16:19 UTC) matches previous snapshots, repository and Neon staging for all actual values, optional fields, IDs and ordering: 9/3/4/3, canonical cea8bec306fddf86df99f745e4b762fd15a157536d9175d53ddd29e1a1c900c1. Private owner/SYSTEM-only API-reconstructed backup outside web root/Git plus full raw manifests/diff evidence retained; original-file completeness/freeze NOT established. Fresh isolated Neon recovery first import 19, repeat unchanged 19, exact export verified; disposable DB removed, existing staging unchanged. Source/risk acceptance required before production use; see PRODUCTION_DATA_RECONCILIATION.md.
+
+Scoped fixes: default paid AI model replaced with free-only router/config guard and no-paid-fallback test; reusable value-free reconciliation/deep-difference test; behavior-preserving Timeline import/ref rename resolves all three old lint errors. Lint comparator/CI now require clean results, no exceptions. Final core 22 PASS (including real short client timer), actual Neon 8 PASS including parent, full lint/strict lint/build/bundle/private-credential checks PASS, online audit zero. No dependency/schema/data changes. Browser rebind timed out twice before new UI evidence; remaining mobile/tablet/keyboard/reduced-motion/contact-errors/natural 30-minute expiry/reauth status/HTTPS network-storage tests PENDING with manual checklist. Previous successful checks not repeated or relabeled.
+
+Free production plan updated for source decision/freeze, separate production Neon roles, exact verified import, three publication paths (Render/Cloudflare/legacy Pages), backend-first switch, secret cleanup and approved rotation, quota limits/independent backups/secured rollback. Main/production unchanged; every production-impacting action still requires explicit approval. Complete self-review/tests before scoped commit/push; report exact final SHA/CI/Preview in existing PR #4, avoiding recursive tracking commits.
+
 Updated November 28, 2026 (Africa/Kigali). Phase 0 COMPLETED and synchronized via merged PRs #1/#2. **Current phase: Phase 1A — IMPLEMENTED, UNDER REVIEW; release BLOCKED; Phase 1 remains UNDER REVIEW**, branch portfolio-v2-phase-01a-neon-storage (stacked on portfolio-v2-phase-01-security). Final gate verification/scoped feedback fix complete for review; remaining manual/production gates below. Merge/production deployment NOT authorized. Phase 2 remains PENDING.
 
 ## Authoritative scope and decisions

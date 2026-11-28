@@ -1,5 +1,8 @@
 # Portfolio security — Phase 1
 
+## Zero-cost continuation policy
+Server AI now defaults to openrouter/free; configuration accepts only that router or an explicitly free :free model ID and rejects paid/auto models at startup. No fallback model list or paid retry exists. Quota/provider failures remain generic 503 and use the existing client local assistant. Verified with intercepted mock requests, never real provider calls. Owner must still confirm all hosting/mail/provider accounts remain Free with no automatic paid usage; application rate limits alone do not prove account billing controls or quota availability. Production model/env/credential changes and rotation still require separate authorization. See PHASE_1A_RELEASE_PLAN.md.
+
 This documents implemented controls on the Phase 1 branch, not a claim they are deployed. Production deployment and merge require separate owner authorization. Phase 2 architecture and Phase 9 assistant features are out of scope.
 
 ## Assessment and control boundaries

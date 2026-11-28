@@ -35,7 +35,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run test:database
-      - name: Verify no new lint failures (three documented baseline errors remain)
+      - name: Verify clean lint (legacy Timeline baseline resolved)
         run: npm run lint:phase1
       - run: npm run build
       - run: npm run check:client-secrets
