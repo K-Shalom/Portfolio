@@ -40,6 +40,7 @@
   --space-section: clamp(4.5rem, 8vw, 8rem);
   --radius: 6px;
   --page-width: 1240px;
+  --header-height: 88px;
   --physics-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
   --physics-ease: ease;
 }

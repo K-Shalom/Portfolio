@@ -991,11 +991,23 @@ em {
   padding: 1rem;
 }
 .preview-notice {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  z-index: 999;
   padding: 0.5rem 1rem;
   text-align: center;
   font: 0.65rem/1.6 var(--font-code);
-  background: var(--accent-soft);
+  background: var(--bg-surface);
   color: var(--text-primary);
+  border-bottom: 1px solid var(--border-surface);
+}
+.preview-notice ~ main .hero {
+  padding-top: calc(var(--header-height) + 5rem);
+}
+.preview-notice ~ main section[id] {
+  scroll-margin-top: calc(var(--header-height) + 64px);
 }
 .cms-dialog {
   inset: 0;
@@ -1370,6 +1382,9 @@ em {
   }
 }
 @media (max-width: 767px) {
+  :root {
+    --header-height: 76px;
+  }
   .wrap {
     width: calc(100% - 40px);
   }

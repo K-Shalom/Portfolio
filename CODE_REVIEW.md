@@ -2,6 +2,8 @@
 
 ## Combined Phases 2–4 modernization review — November 29, 2026
 
+Hosted follow-up: PR #5 initial head ff13e4a passed both security CI runs and Cloudflare Preview. Actual HTTPS preview returned 200 with exact API CSP and DENY; read-only notice/guard present in served build. Browser confirmed a new Low presentation defect: notice top=0 was covered by fixed 88px header. Scoped CSS correction places it below centralized header height with content/anchor spacing; no auth/API/data change. Wider hosted 1280px desktop now observed, while requested 320/768/1440 local overrides remained unreliable. All original data remains in PostgreSQL; hosted API unavailability may show the explicitly labeled legacy public fallback snapshot rather than the complete live dataset. Visual approval and full content reconciliation remain pending.
+
 Scope: backend composition and extracted routes/config/mail/security/errors; React feature modules and shared controls/hooks; indigo tokens/navigation/homepage/collections/contact/CMS; read-only hosted previews, tests and scoped workflow/documentation updates. Production release suspended. No schema, migration, dependency, record, seed or lockfile change; security/session/validation/database contracts retained.
 
 - **Medium, fixed:** owner-observed invisible fields/navigation; browser confirmed article search opacity 0 and header at negative viewport Y. Replaced reveal-dependent collection UI, fixed header positioning, added clear field surfaces and explicit labels. Retest: 390px header top=0, zero invisible/clipped fields, live article search works.
