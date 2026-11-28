@@ -1,28 +1,33 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+const query = "(prefers-color-scheme: dark)";
+const subscribe = (notify) => {
+  const media = window.matchMedia(query);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+};
+const getSystemDark = () => window.matchMedia(query).matches;
 
 export function useTheme() {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem("theme") || "system";
+      const saved = localStorage.getItem("theme");
+      return saved === "dark" || saved === "light" ? saved : "system";
     } catch {
       return "system";
     }
   });
+  const systemDark = useSyncExternalStore(subscribe, getSystemDark, () => false);
+  const resolvedTheme = theme === "system" ? (systemDark ? "dark" : "light") : theme;
   useEffect(() => {
-    const system = window.matchMedia("(prefers-color-scheme: dark)");
-    const apply = () => {
-      const dark = theme === "dark" || (theme === "system" && system.matches);
-      document.documentElement.classList.toggle("light-mode", !dark);
-      document.documentElement.style.colorScheme = dark ? "dark" : "light";
-    };
-    apply();
+    document.documentElement.classList.toggle("light-mode", resolvedTheme === "light");
+    document.documentElement.style.colorScheme = resolvedTheme;
     try {
-      localStorage.setItem("theme", theme);
+      if (theme !== "system") localStorage.setItem("theme", theme);
     } catch {
       /* Theme remains usable without storage. */
     }
-    system.addEventListener("change", apply);
-    return () => system.removeEventListener("change", apply);
-  }, [theme]);
-  return { theme, setTheme };
+  }, [theme, resolvedTheme]);
+  const toggleTheme = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
+  return { theme, resolvedTheme, toggleTheme };
 }

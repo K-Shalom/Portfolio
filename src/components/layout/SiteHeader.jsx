@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import LightModeOutlined from "@mui/icons-material/LightModeOutlined";
+import DarkModeOutlined from "@mui/icons-material/DarkModeOutlined";
+import MenuRounded from "@mui/icons-material/MenuRounded";
+import CloseRounded from "@mui/icons-material/CloseRounded";
 import { navigation } from "../../config/profile";
 import { useTheme } from "../../hooks/useTheme";
 
@@ -6,7 +10,8 @@ export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const header = useRef(null);
   const toggle = useRef(null);
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, toggleTheme } = useTheme();
+  const themeAction = `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} theme`;
   useEffect(() => {
     const dismiss = (event) => {
       if (event.key === "Escape") {
@@ -43,7 +48,9 @@ export default function SiteHeader() {
         onClick={() => setOpen(false)}
         aria-label="Shalom — home"
       >
-        <span className="monogram">s.</span>
+        <span className="brand-logo" aria-hidden="true">
+          <img src="/brand/ks-logo.png" alt="" width="64" height="64" />
+        </span>
         <span>
           SHALOM<span className="wordmark-caption">DEVELOPER & DESIGNER</span>
         </span>
@@ -60,18 +67,15 @@ export default function SiteHeader() {
         ))}
       </nav>
       <div className="header-actions">
-        <label className="theme-control">
-          <span className="sr-only">Color theme</span>
-          <select
-            value={theme}
-            onChange={(event) => setTheme(event.target.value)}
-            aria-label="Color theme"
-          >
-            <option value="system">System</option>
-            <option value="dark">Dark</option>
-            <option value="light">Light</option>
-          </select>
-        </label>
+        <button
+          type="button"
+          className="theme-toggle icon-button"
+          onClick={toggleTheme}
+          aria-label={themeAction}
+          title={themeAction}
+        >
+          {resolvedTheme === "dark" ? <LightModeOutlined /> : <DarkModeOutlined />}
+        </button>
         <button
           className="menu-toggle icon-button"
           ref={toggle}
@@ -80,7 +84,7 @@ export default function SiteHeader() {
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? "×" : "☰"}
+          {open ? <CloseRounded /> : <MenuRounded />}
         </button>
       </div>
     </header>

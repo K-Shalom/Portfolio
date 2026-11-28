@@ -44,8 +44,7 @@ export default function AIAssistant() {
           width: "56px",
           height: "56px",
           borderRadius: "50%",
-          background:
-            "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))",
+          background: "var(--action-primary)",
           border: "none",
           cursor: "pointer",
           display: "flex",
@@ -53,7 +52,7 @@ export default function AIAssistant() {
           justifyContent: "center",
           boxShadow: "0 8px 24px var(--accent-soft)",
           transition: "all 0.3s cubic-bezier(0.34,1.56,0.64,1)",
-          color: "var(--bg-primary)",
+          color: "var(--on-accent)",
           fontSize: "24px",
           transform: isOpen ? "scale(1.1)" : "scale(1)",
         }}
@@ -300,7 +299,7 @@ export default function AIAssistant() {
                 background: "var(--accent-soft)",
                 border: "0.5px solid var(--accent-soft)",
                 borderRadius: "6px",
-                color: "var(--accent-primary)",
+                color: "var(--accent-text)",
                 cursor:
                   loading || !inputValue.trim() ? "not-allowed" : "pointer",
                 display: "flex",

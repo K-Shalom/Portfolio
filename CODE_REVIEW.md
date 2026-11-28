@@ -1,5 +1,9 @@
 # Portfolio V2 code review
 
+## KS branding and compact navigation — November 29, 2026
+
+Reviewed scoped diff: header, theme hook, centralized tokens, assistant contrast, favicon and authentic logo asset. Owner orange/logo direction supersedes earlier indigo. Fixed potential orange/white contrast regression using dark foreground on filled orange controls and darker orange text in light mode; assistant action uses the same accessible solid fill. Retained 44px control targets, descriptive action labels, menu Escape/outside-click behavior, existing preference key and system-change subscription cleanup. Invalid stored theme values fall back to system; unavailable storage does not prevent switching. No auth/API/data/dependency changes or new credential exposure. Actual browser evidence: logo visible in both themes, desktop64/mobile60 heights, first-visit system dark, manual override after reload, mobile navigation closes after selection and no horizontal overflow. Full independent accessibility certification is not claimed. Self-review found no Critical/High blocker; owner visual approval remains pending.
+
 ## Combined Phases 2–4 modernization review — November 29, 2026
 
 Hosted follow-up: PR #5 initial head ff13e4a passed both security CI runs and Cloudflare Preview. Actual HTTPS preview returned 200 with exact API CSP and DENY; read-only notice/guard present in served build. Browser confirmed a new Low presentation defect: notice top=0 was covered by fixed 88px header. Scoped CSS correction places it below centralized header height with content/anchor spacing; no auth/API/data change. Wider hosted 1280px desktop now observed, while requested 320/768/1440 local overrides remained unreliable. All original data remains in PostgreSQL; hosted API unavailability may show the explicitly labeled legacy public fallback snapshot rather than the complete live dataset. Visual approval and full content reconciliation remain pending.

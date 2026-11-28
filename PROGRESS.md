@@ -1,5 +1,9 @@
 # Portfolio V2 progress
 
+## Logo and navigation revision — November 29, 2026
+
+IMPLEMENTED / UNDER REVIEW on existing PR #5: authentic owner-supplied KS logo and favicon; orange replaces indigo by explicit owner direction; 64px desktop / 60px mobile navigation, MUI menu and sun/moon icons. First visits follow system theme; manual dark/light selection persists. Real browser: 1280px both themes/logo, saved dark preference after reload, clean-origin system dark, 390px light/mobile menu navigation and no horizontal overflow observed. Original image preserved byte-for-byte; no records, database, dependencies or production settings changed. Lint/build passed; all 26 tests passed with localhost access after the initial sandbox-only EACCES failure. Production release stays suspended; PR #5 remains open for visual review.
+
 ## Combined Phases 2–4 modernization — current status (November 29, 2026)
 
 Published implementation ff13e4a7eee12b43b0e21c41882cca4c65a36e91; draft PR #5 https://github.com/K-Shalom/Portfolio/pull/5 targets Phase 1A and is OPEN/MERGEABLE. Initial push/PR security runs 46197071188 and 46197128749 and Cloudflare Preview 8885f427 SUCCESS. Follow-up fixes an actually observed hosted notice/header overlap; latest follow-up check/preview SHA will be reported directly after verification. Status remains UNDER REVIEW, with owner visual changes requested and no approval/merge implied. PR #3/#4 and main remain intact.

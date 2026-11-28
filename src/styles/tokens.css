@@ -3,13 +3,13 @@
   --bg-primary: #0b0d12;
   --bg-surface: #151821;
   --bg-elevated: #1e2230;
-  --accent-primary: #6366f1;
-  --action-primary: #4f46e5;
-  --action-hover: #4338ca;
-  --accent-secondary: #818cf8;
-  --accent-text: #818cf8;
+  --accent-primary: #ff9500;
+  --action-primary: #ff9500;
+  --action-hover: #ffad33;
+  --accent-secondary: #ffad33;
+  --accent-text: #ffad33;
   --accent-teal: var(--accent-secondary);
-  --deep-accent: #312e81;
+  --deep-accent: #7c2d12;
   --text-primary: #f8fafc;
   --text-heading: #f8fafc;
   --text-muted: #94a3b8;
@@ -26,7 +26,7 @@
   --warning: #fbbf24;
   --error: #fb7185;
   --info: #93c5fd;
-  --on-accent: #ffffff;
+  --on-accent: #0b0d12;
   --overlay: #000000b3;
   --font-heading: "Space Grotesk", sans-serif;
   --font-body: "Inter", sans-serif;
@@ -40,18 +40,19 @@
   --space-section: clamp(4.5rem, 8vw, 8rem);
   --radius: 6px;
   --page-width: 1240px;
-  --header-height: 88px;
+  --header-height: 64px;
   --physics-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
   --physics-ease: ease;
 }
 .light-mode {
+  --action-hover: #f58a00;
   color-scheme: light;
   --bg-primary: #f8fafc;
   --bg-surface: #ffffff;
-  --bg-elevated: #eef2ff;
-  --accent-primary: #4f46e5;
-  --accent-secondary: #6366f1;
-  --accent-text: #4f46e5;
+  --bg-elevated: #fff4e5;
+  --accent-primary: #ff9500;
+  --accent-secondary: #b45309;
+  --accent-text: #9a4500;
   --text-primary: #0f172a;
   --text-heading: #0f172a;
   --text-muted: #64748b;
