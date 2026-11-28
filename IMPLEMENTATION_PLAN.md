@@ -333,3 +333,8 @@ All 19 named projects, all technical skill categories/items and all 16 Developer
 - **Testing requirements:** Clean setup/config validation, production-mode local startup/deep links, migration/restore rehearsal on copies, secret scan and full relevant suite.
 
 - **Risks:** Hosting filesystem loss, dev-only Vite import, incorrect CORS/cookies/env, documentation drifting from actual deployment.
+
+## Phase 1A — durable storage prerequisite (owner-authorized)
+Inserted between Phase 1 release preparation and Phase 2. Branch portfolio-v2-phase-01a-neon-storage is based on reviewed Phase 1 commit 10fbea5449d1d12ef1115aa4631936676ea46e83; stacked PR must target portfolio-v2-phase-01-security. Scope: official pg driver, four lossless PostgreSQL collection tables, SQL version/checksum migrations, strict compatible APIs, safe import/export/backup/restore, isolated staging/real database testing, bounded TLS pool and release runbooks. No production cutover, automatic seed import, credentials in browser, paid resources, merge or Phase 2.
+
+Acceptance requires original IDs/fields/order preserved, 19 baseline records rehearsed, transaction rollback/idempotency/conflict refusal, restart persistence, backup/restore, retained Phase 1 protections, passing checks and stacked PR review. Production release additionally requires authoritative live backup/freeze, Neon role/environment isolation, real staging/browser validation, coordinated auto-deploy controls and explicit owner approval. Owner now has Neon account and will configure staging using NEON_SETUP.md; existing local DB evidence is not a Neon pass. Original master specification remains unchanged.

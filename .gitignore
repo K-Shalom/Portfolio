@@ -33,3 +33,7 @@ bun.lockpackage-lock.json
 .env.*
 !.env.example
 data_store.json.tmp
+backups/
+*.backup.json
+*.dump
+.local-state/

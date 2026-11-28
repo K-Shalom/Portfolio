@@ -1,0 +1,28 @@
+# Data preservation and recovery
+
+## Verified status — November 28, 2026
+
+Repository seed: 9 projects, 3 articles, 4 certificates, 3 events (19 total). Do not describe it as a live backup. Render dashboard: K-Shalom/Portfolio main, deployed 51e632e, Free Oregon, build npm install, start node server.js, Auto-Deploy On Commit. No persistent disk; UI explicitly gates disks behind paid compute. No disk snapshots exist for this service; external backup arrangements are unknown. These are read-only observations; no settings changed.
+
+Read-only live API snapshots captured 2026-11-28T09:33:44Z outside Git in the private temporary directory reported to the owner. Endpoint counts: 9/3/4/3. Each original endpoint response has a SHA-256 manifest and timestamp. No record contents or credentials are published. Snapshots are non-atomic across collections and are NOT a verified byte-for-byte original data_store.json backup. The deployed revision's source returns all loaded entries from the four collection GETs without publication filtering; this is useful evidence but does not establish an unchanged runtime or original file completeness. No shell/export access to the actual live file was established; Render Free gates shell/SSH. Do not upgrade/restart/redeploy to obtain access before preserving current data.
+
+**Production release blocker:** owner must establish an authorized read-only method to retrieve the actual running file, or explicitly assess/resolve original-file completeness and consistency. A new public export endpoint/auth bypass is prohibited. Public snapshots must not be silently promoted to authoritative backups. Stop before any production restart/cutover if this gate is unresolved. Temporary storage is not long-term backup: owner must move a verified copy to an encrypted, access-controlled durable location without overwriting originals.
+
+## Original-file backup procedure (not executed)
+
+1. Arrange a true write freeze: stop all admin operators AND block unauthorized legacy API mutations through an approved existing access-control mechanism. The deployed legacy API has anonymous writes, so asking only the owner to stop editing is insufficient. Render Free has no supported maintenance mode. If a safe freeze/read-only export cannot be achieved without an unsafe redeploy, release is blocked; do not invent a bypass.
+2. Obtain the running file without restarting via separately approved secure operator/provider access. Keep it outside repository/public directories with owner-only access. Record source revision, export time and freeze interval; do not publish private content.
+3. Run `npm run db -- backup-json <ORIGINAL_FILE> <NEW_PRIVATE_DIRECTORY>` to retain exact raw bytes plus SHA-256, canonical digest, collection counts and timestamp. Original file and backup are never overwritten. File structure must validate; resolve unexpected metadata explicitly rather than discarding it.
+4. Rehearse restore into an isolated database, export again and run canonical verification. Compare original IDs/counts, all field values and array/collection order. Record pass evidence before releasing freeze or planning cutover.
+5. After cutover retain approved periodic full logical exports outside Neon and the frontend; test restores. Provider point-in-time history is short and is not a substitute for retained independent backups.
+
+## Secure recovery
+
+Failed import: transaction rollback leaves existing records untouched; inspect safe counts/checksums and retry only against the intended destination. Do not truncate or rerun with overwrite options. Database outage: preserve data, keep CMS writes closed, correct connectivity/TLS/configuration, then check health; never switch silently to JSON/seeds. Connection/auth/rate-limit state resets on backend restart, requiring a fresh admin login.
+
+Post-cutover recovery: freeze writes, take a fresh full PostgreSQL export first, and preserve all new IDs/edits. Restore an older export only into a separate recovery database; compare/reconcile changes with owner approval. Never overwrite newer production records with a stale seed/snapshot. Frontend/backend incompatibility: restore only compatible secured revisions or hold publication; do not restore the unauthenticated pre-Phase-1 backend or browser provider keys.
+
+No known-good production PostgreSQL application revision exists yet. Establish and record a tested secured release candidate and its immutable artifact before deployment. Forward-fix or fail closed if there is no tested safe application rollback. Schema migration is additive; no automatic down migration/destructive rollback is supplied. Neon PITR/snapshots require verifying the account's configured retention and effects before use. Rollback readiness remains a production release gate.
+
+## Neon staging backup and restore evidence
+Authenticated Neon staging only: schema/import verified for 9 projects, 3 articles, 4 certificates, 3 events. Full consistent staging export made 2026-11-28T14:56:21.148Z with raw SHA-256 33b5c8e8baec34a3c06804be5ecdec897d07eccb1a1dca441ad42e7c2de5a30f and canonical SHA-256 cea8bec306fddf86df99f745e4b762fd15a157536d9175d53ddd29e1a1c900c1. Original export retained outside repository. Neon test-role restore into an independent disposable database passes exact comparison; tampered export checksum is rejected and existing backup directory overwrite refused. Later-collection import failure rolls back all earlier writes; retry into the empty destination succeeds. This establishes staging tooling/rehearsal, not a production file backup or production rollback approval.
