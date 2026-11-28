@@ -26,3 +26,20 @@ No known-good production PostgreSQL application revision exists yet. Establish a
 
 ## Neon staging backup and restore evidence
 Authenticated Neon staging only: schema/import verified for 9 projects, 3 articles, 4 certificates, 3 events. Full consistent staging export made 2026-11-28T14:56:21.148Z with raw SHA-256 33b5c8e8baec34a3c06804be5ecdec897d07eccb1a1dca441ad42e7c2de5a30f and canonical SHA-256 cea8bec306fddf86df99f745e4b762fd15a157536d9175d53ddd29e1a1c900c1. Original export retained outside repository. Neon test-role restore into an independent disposable database passes exact comparison; tampered export checksum is rejected and existing backup directory overwrite refused. Later-collection import failure rolls back all earlier writes; retry into the empty destination succeeds. This establishes staging tooling/rehearsal, not a production file backup or production rollback approval.
+
+## Final original-file backup gate assessment — November 28, 2026
+
+**No supported, authorized non-disruptive retrieval method has been established for this Render Free service. Release remains BLOCKED.** [Render Free documentation](https://render.com/docs/free) excludes shell/SSH/jobs/disks; ephemeral changes disappear on restart/redeploy/spin-down. Thus no deployment does not prove current file existence/completeness. No production file probe, exploit, deploy hook, new export endpoint or configuration change attempted.
+
+[Shell documentation](https://render.com/docs/ssh) describes a paid ephemeral shell as a separate instance from the latest build, not the current process filesystem. [Platform maintenance](https://render.com/docs/platform-maintenance) says compute-plan changes replace instances. Upgrading to obtain shell is therefore not a safe rescue method. A later disk cannot prove recovery of the old root file. No paid operation authorized.
+
+| Owner option | Evidence / practical risk |
+| --- | --- |
+| Ask Render support about private read-only capture from the CURRENT instance without replacement | Preferred inquiry, not guaranteed. Request explicit no-restart confirmation, source revision/timestamp/checksum and secure transfer; no credentials in ticket. Codex sent no support message. |
+| Locate an independently retained original export | Verify provenance/completeness/intervening edits and rehearse restore. None established; seed is insufficient. |
+| Deliberately reconstruct API snapshots | Requires explicit owner change to the source-of-truth requirement and acceptance of lost/private/unknown fields and non-atomic capture. NOT an original-file backup; does not pass this gate. No exception authorized. |
+| Upgrade/restart/disk/temporary job/service/export redeploy | Cannot be relied upon to preserve current ephemeral data; outside authorization. Do not use as a backup rescue procedure. |
+
+Capture also requires a real write freeze covering the directly reachable Render API. Frontend/DNS-only restrictions cannot establish that freeze; legacy anonymous writes mean stopping owner edits is insufficient. [Maintenance mode](https://render.com/docs/maintenance-mode) is paid-only. No safe existing Free freeze plus original-instance access was verified. Support must resolve capture and consistency, or the owner must explicitly decide another approach with its data-loss implications; neither gate is silently waived.
+
+Staging tests/grants/cleanup pass again with the original 19-record digest. This does not establish a production backup or a deployed secured rollback revision.

@@ -1,6 +1,6 @@
 # Phase 1A staging and verification report
 
-Status: Neon staging schema/import, roles/TLS and real integration/restore checks verified; final browser/delivery work remains in progress. The owner created the Neon project/roles and supplied ignored local credentials. A separately hosted secured staging backend is still unavailable. Earlier setup instructions remain below as a reference. No paid resources, accounts, credentials or production configuration created/changed. Existing frontend Preview is not a secured backend deployment. Do not claim hosted integration or browser success based on build/HTTP checks.
+Status: Phase 1A implementation and available release-gate verification completed for review; production release BLOCKED. Neon-backed localhost browser evidence and remaining manual checks are distinguished below. A separately hosted secured staging backend is still unavailable. Earlier setup instructions remain historical reference. No paid resources, credentials or production configuration were created/changed by this verification. Frontend Preview is not a secured backend deployment.
 
 ## Owner setup: Neon (not executed)
 
@@ -23,19 +23,19 @@ VITE_API_BASE_URL is public, not a secret. The build validates an exact HTTPS AP
 
 | Flow | Expected result | Status |
 | --- | --- | --- |
-| Homepage/projects/articles/certificates/events | Existing content and order, details/navigation usable | Pending |
-| OTP login | Controlled mock delivery; correct code succeeds; wrong/reused/expired codes fail | Pending |
-| CMS four collections | Create/edit/delete synthetic records only; verified/author/category/publication metadata preserved; failed writes do not show saved | Pending |
-| Draft access | Hidden publicly; authenticated draft read succeeds; anonymous mutation rejected | Pending |
-| Logout | Server token rejected afterwards; simulated network failure says revocation unconfirmed while clearing local session | Pending |
-| Session expiry/reload | Requires reauthentication; no token/draft browser-storage cache | Pending |
-| Contact | Mock receipt only; invalid/duplicate/oversized requests rejected; no real email | Pending |
-| Assistant | Mock response/local fallback, no paid calls or private/draft data access | Pending |
-| Themes/responsive navigation | Light/dark and narrow/wide layouts remain usable, keyboard access intact | Pending |
-| Console/network | No CSP/CORS/uncaught errors, no provider/DB credentials in requests or assets | Pending |
-| Restart | Created staging record survives backend restart; prior session is invalidated | Pending |
+| Homepage/projects/articles/certificates/events | Existing content and order, details/navigation usable | PASS localhost content/navigation spot checks; project details visually observed. Full mobile/keyboard review pending. |
+| OTP login | Controlled mock delivery; correct code succeeds; wrong/reused/expired codes fail | PASS browser success and rejection flows; API evidence confirms 200/401. Automated attempts/cooldown tests pass. |
+| CMS four collections | Create/edit/delete synthetic records only; verified/author/category/publication metadata preserved; failed writes do not show saved | PASS browser CRUD all four; full-record draft edits compared field-for-field; failed event write stayed unsaved. |
+| Draft access | Hidden publicly; authenticated draft read succeeds; anonymous mutation rejected | PASS browser anonymous/reload absence and authenticated four-collection visibility; API authorization tests pass. |
+| Logout | Server token rejected afterwards; simulated network failure says revocation unconfirmed while clearing local session | PASS browser normal confirmation and socket-failure warning; automated token revocation verified. |
+| Session expiry/reload | Requires reauthentication; no token/draft browser-storage cache | PASS server clock advanced through injected clock: UI write receives 401/sign-in prompt; authenticated reload hides drafts and requires login. Client timer/bearer-only automated checks pass; natural timer UI/storage inspection remains manual. |
+| Contact | Mock receipt only; invalid/duplicate/oversized requests rejected; no real email | PASS browser mock success; negative variants covered by API suite. Browser error variants remain manual. |
+| Assistant | Mock response/local fallback, no paid calls or private/draft data access | PASS browser mock answer then provider-failure local skills response; server public-context tests pass. |
+| Themes/responsive navigation | Light/dark and narrow/wide layouts remain usable, keyboard access intact | PASS desktop themes/navigation. Mobile override did not take effect; mobile/keyboard/reduced-motion checks remain manual. |
+| Console/network | No CSP/CORS/uncaught errors, no provider/DB credentials in requests or assets | Console reader returned no errors/warnings. Generated CSP served on localhost build; cross-origin OPTIONS/CRUD succeed; denied origin 403/no allow-origin. Hosted HTTPS and exhaustive network/storage inspection pending. |
+| Restart | Created staging record survives backend restart; prior session is invalidated | PASS previous actual Neon process-restart evidence; fresh DB suite verifies API restart/session invalidation. |
 
-Automated and browser execution evidence will be appended after the actual checks. If browser control fails, these remain open operator checks. The automated API suite does not establish a browser pass.
+Evidence below distinguishes execution environments. Automated API coverage does not establish a browser pass for unexecuted variants.
 
 ## Neon staging execution — verified latest checkpoint
 Initial credential failures above are historical and resolved by owner-entered existing passwords. All three SELECT-only preflights now PASS: expected hosts/files, verified TLS/authentication, limited role flags. Staging schema migration applied; 19 seed records imported (9/3/4/3), canonical SHA-256 cea8bec306fddf86df99f745e4b762fd15a157536d9175d53ddd29e1a1c900c1. Identical repeat import: inserted 0, unchanged 19, conflicts 0. Runtime grants verified for all four collections; schema CREATE false and migration-table write false. Export timestamp 2026-11-28T14:56:21.148Z, raw SHA-256 33b5c8e8baec34a3c06804be5ecdec897d07eccb1a1dca441ad42e7c2de5a30f, canonical digest as above; private export directory is reported separately, not committed.
@@ -48,3 +48,26 @@ Neon integration suite PASS: 8 tests including parent, real independent disposab
 - Actual Neon frontend browser: homepage/data load, mock-inbox OTP sign-in and project creation PASS. Browser control timed out during the subsequent project edit/article sequence; DB proves edits persisted, but UI confirmation is not claimed. Earlier local PostgreSQL browser CRUD/theme/navigation/contact/logout evidence remains separate. The table above is the full remaining manual matrix, not a statement that every row passed remotely.
 - Clean install: initial npm ci PASS; final retry Windows lock resolved by stopping fixture, network retries avoided with successful npm ci --offline --no-audit. Online audit separately reports zero known vulnerabilities. Build/bundle scan PASS; full lint baseline three Timeline.jsx errors only and lint:phase1 PASS.
 - No hosted backend provisioned, no production DB connection/deployment, no real mail/AI charges. Owner Neon account plan/quotas should remain Free; no billing upgrade performed. Remaining browser matrix and hosted cross-origin verification are release prerequisites, not silently checked off. Local mock fixture stopped after tests.
+
+## Final release-gate verification — November 28, 2026
+
+Used the production-built frontend at localhost:3016, separate secured API at localhost:3018, actual limited Neon app role and loopback-only mock mail/fault controls at 3017. All three staging endpoint/role/TLS preflights passed before test writes. No external mail/AI request made. Injected clock/failure controls existed only in the ignored local fixture, not a deployed route or authentication bypass.
+
+Browser create/edit/delete succeeded for all four collections with server-confirmed 201/200/200. Four additional synthetic drafts copied complete existing record structures; browser edits preserved every field except intended title changes, including certificate verified, article author, category and published=false. Anonymous DOM omitted drafts, administrator lists included all four, and authenticated reload removed administrator/draft access. Exact synthetic IDs cleaned; destination restored to 9/3/4/3, canonical SHA-256 **cea8bec306fddf86df99f745e4b762fd15a157536d9175d53ddd29e1a1c900c1**. Source seed/store unchanged.
+
+Wrong, consumed and expired OTPs were rejected; successful OTPs opened CMS. Advancing the injected server clock beyond session lifetime made a write return 401 and show expiry/sign-in feedback. Socket-failed logout retained the unconfirmed-revocation warning; normal logout confirmed revocation. Forced event POST 503 displayed failure without adding a record. Contact displayed mocked success. Assistant returned a mock answer, then fell back locally after injected provider failure (API 503). Both desktop theme states and Home/About/Projects/Articles/Certificates/Events/Skills/Contact navigation controls were exercised; headings and a project detail view were observed.
+
+Actual cross-origin browser preflights/CRUD were recorded. Allowed origin returned its exact origin without Access-Control-Allow-Credentials; negative-origin request returned 403 without allow-origin. Browser console reader returned zero errors/warnings; this is limited evidence, not an exhaustive network audit. Requested 390x844 override still reported document width 1275 and a desktop screenshot; override reset, mobile NOT marked passed. Snapshots sometimes lagged interactions; waits/fresh observations established CRUD outcomes. Windows hosting-window selection then stopped Computer Use because browser URL confidence was insufficient; no further UI control attempted.
+
+Low finding fixed: successful reauthentication retained the previous logout/failure status. AdminModal now clears old status only after successful authentication. Build/core checks cover this one-line change; final post-fix browser sign-in spot check remains manual because browser control stopped. No persistence defect established, SQL/schema/dependencies unchanged.
+
+Fresh checks: 20 core/security tests PASS after retry with authorized localhost access (restricted initial run failed EACCES); 8 actual Neon integration tests PASS including parent; online audit zero; production build/bundle scan PASS; lint comparator PASS with exactly three existing Timeline.jsx errors. Runtime grants rechecked read-only. Latest pushed-head CI/Preview results are reported in PR #4/final response without repeated tracker-only commits.
+
+### Remaining manual checklist
+
+1. Use isolated secured HTTPS staging with mocked providers; inspect exact Preview-origin CSP/CORS/preflights, Network/Console/Storage for credentials, draft caches and unexpected hosts.
+2. At actual 390x844 and desktop widths verify navigation/menu, CMS, modals/contact/assistant, keyboard focus, no overflow and reduced motion.
+3. Observe natural client-timer expiry/reload/sign-in; confirm reauthentication status is cleared in the final build.
+4. Exercise browser contact invalid/duplicate/provider-failure feedback (automated API variants passed), record outcomes and clean only synthetic records.
+
+These checks and production backup/configuration/approval gates remain open. Frontend Preview alone cannot satisfy them.

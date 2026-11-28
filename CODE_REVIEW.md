@@ -1,4 +1,24 @@
-# Phase 0 documentation review
+# Portfolio V2 code review
+
+## Phase 1A final release-gate verification — November 28, 2026
+
+Outcome: scoped verification/fix complete, UNDER REVIEW; production release BLOCKED. Reviewed existing connection/repository/schema/migration/transfer/CLI/tests and six changed files: AdminModal.jsx, STAGING_TEST_REPORT.md, PHASE_1A_RELEASE_PLAN.md, DATA_BACKUP_AND_RECOVERY.md, CODE_REVIEW.md and PROGRESS.md. Self-review is not independent approval; PRs #3/#4 stay open.
+
+| Severity | Finding / evidence | Disposition |
+| --- | --- | --- |
+| High release blocker | No authorized non-disruptive current JSON capture or complete freeze on Render Free. No supported shell/SSH/jobs/disks; separate paid shell has different filesystem; upgrade replaces instances. | No unsafe rescue. Support inquiry/independent original export/options documented; snapshots remain non-authoritative. |
+| Medium release blocker | Fresh GitHub Pages API confirms legacy main/root publishing, additional to Render/Cloudflare triggers. | Third publication-control gate added; no setting changed. |
+| Medium verification gap | Mobile override failed; hosted HTTPS/network/storage/natural timer/keyboard/error variants incomplete; Windows UI stopped at URL confidence. | Limitations/manual checklist explicit, no fabricated pass. |
+| Low — fixed | Successful login left previous logout/failure status visible. | Clear status only on successful authentication; truthful logout warning retained until then. One-line change plus final newline; build/core pass, post-fix browser spot check pending. |
+| Informational | Restricted core run failed EACCES to localhost before HTTP assertions. | Authorized-network retry passes 20/20; no tests weakened. Lint remains the known three Timeline.jsx errors. |
+
+Persistence review: parameterized SQL/fixed table allowlist; atomic validated field merges; complete import validation, fixed lock order and transaction rollback; identical repeat unchanged/nonempty mismatch refused. Export read-only REPEATABLE READ includes drafts and preserves order. Original IDs, optional metadata and date precision intact. Runtime per-table CRUD/schema USAGE/sequences/migration SELECT verified; no schema CREATE or migration writes. Limited role flags, verified TLS and endpoint/database isolation guards retained. No new grants, schema changes or production DB access. Failed writes do not report saved success. Outside-repository exclusive checksummed backups/tamper refusal/isolated restore pass again. No persistence defect established; no speculative SQL/dependency changes.
+
+Actual Neon browser CRUD all four, complete-record draft edits verified field-for-field and unpublished, anonymous/reload absence, OTP rejection/success, server expiry UI, both logout outcomes, failed write, mock contact/AI fallback and desktop themes/navigation observed. Exact-origin preflights/CRUD succeeded; denied origin 403 without allow-origin. Console reader returned no errors/warnings, not an exhaustive audit. Exact-ID cleanup restored original 19-record digest. Hosted HTTPS/mobile/manual checks remain open.
+
+Fresh verification: 20 core/security tests, 8 real Neon integration tests including parent, build, lint-baseline and bundle scan PASS; online audit zero. Full lint retains exactly three baseline errors. Seed/store/Timeline/dependencies unchanged in this follow-up. Compared actual private URI/password forms against 86 tracked-text/build candidates in-process: zero matches; all three credential files ignored/untracked. Ignored mock fixtures/controls excluded from commit; loopback ports 3016/3017/3018 confirmed stopped. Complete diff reviewed for data loss, auth/privacy, validation/errors, API compatibility, architecture, dependency churn, evidence accuracy and credential exposure. Production backup/configuration/rotation/publication/secured rollback gates unresolved. Latest head/check links reported in PR #4/final response after push; no merge/deploy/Phase 2.
+
+## Phase 0 documentation review
 
 Date: November 28, 2026. Reviewer: Codex self-review, not independent human approval. Phase: Repository inspection and baseline. Implementation review outcome: **PASS** after final scope reconciliation. GitHub merge readiness is separate and remains gated by actual checks/approvals and production deployment behavior.
 

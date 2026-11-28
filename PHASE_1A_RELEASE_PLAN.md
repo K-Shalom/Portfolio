@@ -25,3 +25,22 @@ Web3Forms legacy variable requires owner verification of its provider semantics 
 ## Recovery checkpoints
 
 Before import: preserve JSON artifact and freeze; transactional failures leave DB unchanged. Before backend switch: preserve verified SQL/JSON export and exact code revision. After cutover: take fresh export BEFORE rollback, preserve new records/edits and reconcile in an isolated recovery DB. Deploy only known secured compatible revisions; never restore anonymous CMS mutations/browser keys or silently switch to JSON. Hold writes closed if database/configuration fails. Rollback to a stale backup over new edits requires explicit reconciliation and approval. See DATA_BACKUP_AND_RECOVERY.md; full production rollback is not verified until a secured deployment/restore rehearsal exists.
+
+## Final read-only gate review — November 28, 2026
+
+Production release **BLOCKED**, PRs #3/#4 OPEN. Neon migration/restore/API evidence verified; remaining browser/operator checks are in STAGING_TEST_REPORT.md. No supported original-file capture/write-freeze method established on Render Free; owner options and risks in DATA_BACKUP_AND_RECOVERY.md. Public snapshots and a separate paid shell do not pass that gate.
+
+### Deployment controls — instructions only, separate approval required
+
+- **Render:** portfolio-backend > Settings > Auto-Deploy (Build & Deploy) > **Off** > save. [Documentation](https://render.com/docs/deploys) distinguishes Off from On Commit and After CI Checks Pass; the latter still auto-deploys and cannot guarantee backend-first order. Prior signed-in observation: main / On Commit. This pass could not freshly read account UI because Windows browser control stopped at URL-confidence checking. Do not claim it is paused. Do not press Manual Deploy/Restart or call deploy hooks. Review queued/active deploys separately; a policy change does not prove cancellation.
+- **Cloudflare:** Workers & Pages > portfolio > Settings > Build > Branch control > clear **Enable automatic production branch deployments** > save, keeping main and required Preview behavior. This is the current [documented control](https://developers.cloudflare.com/pages/configuration/branch-build-controls/); no save performed. Account/save-trigger behavior and queued builds require release-window inspection. Disabling Preview or a skip phrase does not substitute for controlled production publication.
+- **GitHub Pages:** fresh authenticated API confirms enabled, build_type legacy, source main / root, status built, configured URL http://shalomk.me/Portfolio/. This is an additional publication path; configured URL does not prove current DNS/routing. Before main merge, owner must approve and verify pausing/removing legacy publication or approve a verified arrangement. No Pages settings changed; Render/Cloudflare controls do not disable it.
+
+Auto-deploy Off does not freeze CMS writes, stop maintenance or block manual/hooks/API deployments. Control all publication paths and queued jobs, not only two Git integrations. Settings save side effects were not exercised; if the UI would restart/redeploy an unprepared service, stop before saving.
+
+### Remaining owner actions (defined, not authorized here)
+
+1. Ask Render support about current-instance capture AND write-freeze feasibility without replacement, or provide an independently retained verified original export. Explicitly decide recovery alternatives if impossible; snapshots stay non-authoritative.
+2. Arrange isolated secured HTTPS staging with staging-only credentials/mock providers; complete mobile/keyboard/network/client-timer checks.
+3. Separately authorize production resources/configuration, secret cleanup/rotation and publication controls including GitHub Pages. No paid provisioning in this phase.
+4. Approve backend-first release only after backup/restore/combined review gates pass. Keep PRs open until explicit merge authorization. Establish an immutable secured rollback artifact and preserve new post-cutover data before rollback.

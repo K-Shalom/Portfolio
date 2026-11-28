@@ -113,6 +113,7 @@ export default function AdminModal({ isOpen, onClose, cms }) {
         void cms.refreshAll();
         setAuthenticated(true);
         setVerifyError('');
+        setStatusMsg('');
       } else {
         setVerifyError(data.error || 'Invalid or expired passcode. Please request a new code.');
       }
