@@ -308,7 +308,7 @@ button, a, .btn-primary, .btn-outline, .hamburger-btn, .mobile-menu-button {
   transform: translateX(4px);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1024px) {
   .navbar-hamburger,
   .mobile-menu {
     display: none !important;

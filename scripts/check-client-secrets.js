@@ -9,7 +9,7 @@ function inspect(directory) {
     if (entry.isDirectory()) inspect(file)
     else if (/\.(js|html|css|map)$/.test(file)) {
       const content = fs.readFileSync(file, 'utf8')
-      if (/sk-or-v1-[a-zA-Z0-9_-]{12,}|ghp_[a-zA-Z0-9]{12,}|PRIVATE KEY-----|VITE_OPENROUTER_API_KEY|VITE_RESEND_API_KEY|SECRET_PROVIDER_SENTINEL/.test(content)) throw new Error('Client credential pattern detected; file details deliberately withheld.')
+      if (/sk-or-v1-[a-zA-Z0-9_-]{12,}|ghp_[a-zA-Z0-9]{12,}|PRIVATE KEY-----|VITE_OPENROUTER_API_KEY|VITE_RESEND_API_KEY|SECRET_PROVIDER_SENTINEL|SECRET_DATABASE_SENTINEL|postgres(?:ql)?:\/\/|VITE_DATABASE_URL/.test(content)) throw new Error('Client credential pattern detected; file details deliberately withheld.')
       count++
     }
   }
