@@ -6,7 +6,11 @@ export default function ProjectGallery({ projects, onSelect }) {
   const [query, setQuery] = useState("");
   const categories = [
     "All",
-    ...new Set(projects.flatMap((project) => project.categories || [])),
+    ...new Set(
+      projects
+        .filter((project) => project.published !== false)
+        .flatMap((project) => project.categories || []),
+    ),
   ];
   const visible = filterProjects(projects, category, query);
   return (
@@ -55,6 +59,9 @@ export default function ProjectGallery({ projects, onSelect }) {
                 <span className="cover-placeholder">
                   {project.title.charAt(0)}
                 </span>
+              )}
+              {project.coverImage && (
+                <small className="cover-caption">Editorial cover</small>
               )}
               <span className="cover-action" aria-hidden="true">
                 ↗

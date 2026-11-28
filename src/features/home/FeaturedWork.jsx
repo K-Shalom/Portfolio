@@ -1,3 +1,4 @@
+import { capstone } from "../projects/capstone";
 import SectionHeading from "../../components/ui/SectionHeading";
 
 export default function FeaturedWork({ projects, onSelect }) {
@@ -32,9 +33,9 @@ export default function FeaturedWork({ projects, onSelect }) {
             A timetable-aware attendance platform for Rwanda Polytechnic,
             connecting academic records with an ESP32 fingerprint workflow.
           </p>
-          <a className="text-link" href="#building">
-            Explore the project <span aria-hidden="true">↗</span>
-          </a>
+          <button className="text-link" onClick={() => onSelect(capstone)}>
+            Read the case study <span aria-hidden="true">↗</span>
+          </button>
         </div>
         <div
           className="architecture-preview"
@@ -76,6 +77,7 @@ export default function FeaturedWork({ projects, onSelect }) {
                 <img src={project.coverImage} loading="lazy" alt="" />
               )}
               <span>0{index + 2}</span>
+              <small className="cover-caption">Editorial cover</small>
             </div>
             <div>
               <p className="eyebrow">

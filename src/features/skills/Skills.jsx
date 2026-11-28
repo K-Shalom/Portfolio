@@ -32,9 +32,9 @@ export default function Skills() {
             <br />
             Arduino & ESP32 prototyping
           </p>
-          <span className="skill-footnote">
-            Learning through practical projects.
-          </span>
+          <a className="skill-footnote text-link" href="#building">
+            See what I’m learning ↗
+          </a>
         </article>
         {skillGroups.map((group, index) => (
           <article className="skill-module" key={group.category}>

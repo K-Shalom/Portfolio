@@ -1,5 +1,9 @@
 # Content verification tracker
 
+## November 29 presentation evidence
+
+Owner-confirmed RP Smart Attendance details are now presented in a static, separately identifiable case study without changing stored records or merging the older attendance entry. Working software / in-progress hardware distinction retained. Existing Unsplash cover assets are labeled editorial imagery; they are not authentic screenshots. Expandable cover media is implemented, but authentic multi-image screenshot galleries and CMS case-study management remain pending actual assets/content-model work. No screenshots, deployment adoption, live demo, privacy-control verification or completed qualification invented.
+
 Scope approved November 28, 2026. These are later-phase evidence tasks, not Phase 0 blockers. Full descriptions, technology lists and skills are retained in PORTFOLIO_MASTER_SPEC.md. No records have been inserted, deleted or merged during Phase 0.
 
 ## Stored inventory — preserve all nine records

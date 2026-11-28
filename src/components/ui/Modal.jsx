@@ -1,13 +1,13 @@
 import { useId } from "react";
 import { useDialog } from "../../hooks/useDialog";
 
-export default function Modal({ title, children, onClose }) {
+export default function Modal({ title, children, onClose, className = "" }) {
   const dialog = useDialog();
   const titleId = useId();
   return (
     <dialog
       ref={dialog}
-      className="project-dialog"
+      className={`project-dialog ${className}`}
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault();

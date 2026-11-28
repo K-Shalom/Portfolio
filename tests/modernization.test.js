@@ -156,3 +156,51 @@ test("hosted review mode blocks submissions and authenticated access before any 
     await vite.close();
   }
 });
+
+test("case-study routes preserve public visibility and reject malformed links", async () => {
+  const vite = await createServer({
+    server: { middlewareMode: true },
+    appType: "custom",
+  });
+  try {
+    const { projectAtHash } = await vite.ssrLoadModule(
+      "/src/features/projects/useProjectRoute.js",
+    );
+    const records = [
+      { id: "real project", title: "Public" },
+      { id: "draft", published: false },
+    ];
+    assert.equal(projectAtHash("#project/real%20project", records), records[0]);
+    assert.equal(projectAtHash("#project/draft", records), null);
+    assert.equal(projectAtHash("#project/%ZZ", records), null);
+    assert.equal(projectAtHash("#project/missing", records), null);
+    assert.equal(
+      projectAtHash("#project/rp-smart-attendance-preview", records).title,
+      "RP Smart Attendance",
+    );
+    const { default: CaseStudy } = await vite.ssrLoadModule(
+      "/src/features/projects/AttendanceCaseStudy.jsx",
+    );
+    const markup = renderToStaticMarkup(React.createElement(CaseStudy));
+    for (const score of ["0%", "50%", "95%", "100%", "80%"])
+      assert.ok(markup.includes(score));
+    assert.match(markup, /integration remains in progress/);
+    assert.match(markup, /not deployed across Rwanda Polytechnic/);
+    assert.match(markup, /not an application screenshot/);
+    assert.match(markup, /Backend repository/);
+    assert.match(markup, /Frontend repository/);
+    const { default: Media } = await vite.ssrLoadModule(
+      "/src/features/projects/ProjectMedia.jsx",
+    );
+    const media = renderToStaticMarkup(
+      React.createElement(Media, {
+        src: "/existing.png",
+        title: "Existing project",
+      }),
+    );
+    assert.match(media, /Expand cover image/);
+    assert.match(media, /not an application screenshot/);
+  } finally {
+    await vite.close();
+  }
+});

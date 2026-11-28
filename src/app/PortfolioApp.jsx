@@ -1,3 +1,4 @@
+import { useProjectRoute } from "../features/projects/useProjectRoute";
 import { lazy, Suspense, useState } from "react";
 import SiteHeader from "../components/layout/SiteHeader";
 import SiteFooter from "../components/layout/SiteFooter";
@@ -22,7 +23,9 @@ export default function PortfolioApp() {
   const cms = useCMSData();
   const [adminOpen, setAdminOpen] = useState(false);
   const [adminLoaded, setAdminLoaded] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
+  const { selectedProject, openProject, closeProject } = useProjectRoute(
+    cms.projects,
+  );
   return (
     <>
       {reviewPreview && (
@@ -38,12 +41,12 @@ export default function PortfolioApp() {
           error={cms.error}
           onRetry={cms.refreshAll}
         />
-        <FeaturedWork projects={cms.projects} onSelect={setSelectedProject} />
+        <FeaturedWork projects={cms.projects} onSelect={openProject} />
         <About />
         <Skills />
         <CurrentlyBuilding />
         <Journey />
-        <ProjectGallery projects={cms.projects} onSelect={setSelectedProject} />
+        <ProjectGallery projects={cms.projects} onSelect={openProject} />
         <div className="legacy-content">
           <Articles
             articles={cms.articles.filter((item) => item.published !== false)}
@@ -66,10 +69,7 @@ export default function PortfolioApp() {
         }}
       />
       {selectedProject && (
-        <ProjectDetails
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
+        <ProjectDetails project={selectedProject} onClose={closeProject} />
       )}
       <Suspense
         fallback={

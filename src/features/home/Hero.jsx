@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <section id="home" className="hero wrap" aria-labelledby="hero-title">
       <div className="hero-intro">
-        <span className="eyebrow">PORTFOLIO / SHALOM KUBWIMBABAZI</span>
+        <span className="eyebrow">SHALOM KUBWIMBABAZI / PORTFOLIO</span>
         <span className="location-label">
           Based in Rwanda <span aria-hidden="true">↗</span>
         </span>
@@ -12,18 +12,17 @@ export default function Hero() {
       <div className="hero-composition">
         <div className="hero-copy">
           <p className="hero-role">
-            Full-stack developer. UI/UX designer. Curious builder.
+            Full-stack development · UI/UX · Connected systems
           </p>
           <h1 id="hero-title">
-            From a good idea
+            Good ideas.
             <br />
-            to something
-            <br />
-            <em>that works.</em>
+            <em>Useful software.</em>
           </h1>
           <p className="hero-description">
-            I’m Shalom. I connect thoughtful interfaces, dependable software and
-            real-world hardware to build useful digital experiences.
+            I’m Shalom, a developer and final-year IT student in Rwanda. I bring
+            interfaces, APIs and connected hardware together to solve practical
+            problems.
           </p>
           <div className="action-row">
             <a href="#featured" className="button button-primary">
@@ -45,7 +44,9 @@ export default function Hero() {
         </div>
         <aside className="hero-aside" aria-label="A little about me">
           <div className="portrait-frame">
-            <span className="portrait-caption">THE PERSON BEHIND THE CODE</span>
+            <span className="portrait-caption">
+              DEVELOPER. DESIGNER. ALWAYS LEARNING.
+            </span>
             <img
               src="/profile.jpeg"
               alt="Shalom Kubwimbabazi"
@@ -53,7 +54,7 @@ export default function Hero() {
               height="480"
               fetchPriority="high"
             />
-            <span className="portrait-index">01 / BUILDER</span>
+            <span className="portrait-index">SHALOM K. / RWANDA</span>
           </div>
           <div className="hero-note">
             <span className="eyebrow">CURRENT FOCUS</span>
