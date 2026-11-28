@@ -1,0 +1,92 @@
+import { lazy, Suspense, useState } from "react";
+import SiteHeader from "../components/layout/SiteHeader";
+import SiteFooter from "../components/layout/SiteFooter";
+import ContentStatus from "../components/ui/ContentStatus";
+import Hero from "../features/home/Hero";
+import FeaturedWork from "../features/home/FeaturedWork";
+import About from "../features/home/About";
+import Skills from "../features/skills/Skills";
+import CurrentlyBuilding from "../features/home/CurrentlyBuilding";
+import Journey from "../features/journey/Journey";
+import ProjectGallery from "../features/projects/ProjectGallery";
+import ProjectDetails from "../features/projects/ProjectDetails";
+import Articles from "../features/articles/Articles";
+import Certificates from "../features/certificates/Certificates";
+import Events from "../features/events/Events";
+import Contact from "../features/contact/Contact";
+import { useCMSData } from "../hooks/useCMSData";
+import { reviewPreview } from "../config/runtime";
+const AdminModal = lazy(() => import("../features/admin/AdminModal"));
+const AIAssistant = lazy(() => import("../features/assistant/AIAssistant"));
+export default function PortfolioApp() {
+  const cms = useCMSData();
+  const [adminOpen, setAdminOpen] = useState(false);
+  const [adminLoaded, setAdminLoaded] = useState(false);
+  const [selectedProject, setSelectedProject] = useState(null);
+  return (
+    <>
+      {reviewPreview && (
+        <p className="preview-notice">
+          Design review preview · Submissions and CMS changes are disabled.
+        </p>
+      )}
+      <SiteHeader />
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <ContentStatus
+          loading={cms.loading}
+          error={cms.error}
+          onRetry={cms.refreshAll}
+        />
+        <FeaturedWork projects={cms.projects} onSelect={setSelectedProject} />
+        <About />
+        <Skills />
+        <CurrentlyBuilding />
+        <Journey />
+        <ProjectGallery projects={cms.projects} onSelect={setSelectedProject} />
+        <div className="legacy-content">
+          <Articles
+            articles={cms.articles.filter((item) => item.published !== false)}
+          />
+          <Certificates
+            certificates={cms.certificates.filter(
+              (item) => item.published !== false,
+            )}
+          />
+          <Events
+            events={cms.events.filter((item) => item.published !== false)}
+          />
+        </div>
+        <Contact />
+      </main>
+      <SiteFooter
+        onOpenAdmin={() => {
+          setAdminLoaded(true);
+          setAdminOpen(true);
+        }}
+      />
+      {selectedProject && (
+        <ProjectDetails
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
+      <Suspense
+        fallback={
+          <p role="status" className="content-status">
+            Loading tools…
+          </p>
+        }
+      >
+        <AIAssistant />
+        {adminLoaded && (
+          <AdminModal
+            isOpen={adminOpen}
+            onClose={() => setAdminOpen(false)}
+            cms={cms}
+          />
+        )}
+      </Suspense>
+    </>
+  );
+}

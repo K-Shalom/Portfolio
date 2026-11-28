@@ -13,6 +13,9 @@ export default defineConfig(({ mode }) => {
   const api = new URL(env.VITE_API_BASE_URL || 'https://portfolio-backend-dvn5.onrender.com')
   if (api.origin !== (env.VITE_API_BASE_URL || api.origin) || api.username || api.password || (api.protocol !== 'https:' && !(api.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(api.hostname)))) throw new Error('Invalid public API origin.')
   return {
+  define: {
+    'import.meta.env.VITE_REVIEW_PREVIEW': JSON.stringify(env.VITE_REVIEW_PREVIEW === 'true' || Boolean(env.CF_PAGES_BRANCH && env.CF_PAGES_BRANCH !== 'main') ? 'true' : 'false'),
+  },
   plugins: [
     react(),
     tailwindcss(),

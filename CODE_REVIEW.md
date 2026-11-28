@@ -1,5 +1,17 @@
 # Portfolio V2 code review
 
+## Combined Phases 2–4 modernization review — November 29, 2026
+
+Scope: backend composition and extracted routes/config/mail/security/errors; React feature modules and shared controls/hooks; indigo tokens/navigation/homepage/collections/contact/CMS; read-only hosted previews, tests and scoped workflow/documentation updates. Production release suspended. No schema, migration, dependency, record, seed or lockfile change; security/session/validation/database contracts retained.
+
+- **Medium, fixed:** owner-observed invisible fields/navigation; browser confirmed article search opacity 0 and header at negative viewport Y. Replaced reveal-dependent collection UI, fixed header positioning, added clear field surfaces and explicit labels. Retest: 390px header top=0, zero invisible/clipped fields, live article search works.
+- **Medium, fixed:** hosted redesign must not submit to the unfinished production backend. Non-main Cloudflare build mode blocks mutations/authenticated reads before fetch, with visible read-only notice; mock-backed local staging keeps real auth/CMS/contact behavior. Regression test verifies zero network calls for blocked requests. This guard is a review-safety measure, not server authorization.
+- **Medium, fixed:** module-move source inspection previously targeted the old admin file. Security test now scans actual admin logic and assistant fallback; shared server authorization/CORS/validation/rates/errors remain enforced. Public views always filter drafts; stale CMS mutation responses cannot repopulate cleared private state.
+- **Low, fixed:** hero initially used an abstract illustration as a portrait; restored existing authentic /profile.jpeg. Removed unsupported award/qualification claims from assistant fallback, retaining stored records without strengthening claims.
+- **Informational:** original component imports/root server exports remain compatibility entries; no microservices, new framework or dependency churn. Shared UI/native modal plus collection field definitions replace duplicated views. Self-review is not independent approval; visual changes remain under owner review.
+
+Executed evidence: 26 core/security/UI tests PASS; lint/build PASS; existing PostgreSQL implementation not re-migrated/rehearsed. Mock-only actual Neon staging browser create/edit/delete all four, login/logout, contact validation/success/duplicate/failure, project filter/details/focus restoration and 390px both-theme visibility PASS; original 19-record full checksum restored and restricted grants verified read-only. Browser viewport controls later stayed 390px; do not claim unobserved wider post-fix checks, full accessibility or natural timer pass. Hosted CI database suite and Cloudflare Preview must pass on the new head before any merge consideration. No unresolved Critical/High implementation finding in the reviewed diff; release/account gates and design approval remain separate. Existing production, PR #3/#4, original/encrypted backups untouched by modernization.
+
 ## Final release preparation — current review
 
 Owner's explicit source/risk acceptance is recorded as RESOLVED; no original-file/freeze claim or deployment permission inferred. This documentation-only update prepares production SQL/env/release/recovery/operator instructions; it does not change application/SQL migration code, dependencies, records or staging roles. Older review findings requiring source acceptance are historical and superseded, not remaining blockers.

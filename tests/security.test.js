@@ -194,7 +194,7 @@ test('assistant validates input/roles, isolates private content and limits paid 
 test('configuration fails closed and frontend cannot reference private provider credentials', () => {
   assert.throws(() => configuration({ NODE_ENV: 'production' }))
   assert.throws(() => configuration({ ALLOWED_ORIGINS: 'https://*.pages.dev' }))
-  for (const file of ['src/hooks/useAIChat.js', 'src/components/AdminModal.jsx', 'src/services/api.js']) {
+  for (const file of ['src/hooks/useAIChat.js', 'src/features/assistant/localResponses.js', 'src/features/admin/useAdminCMS.js', 'src/services/api.js']) {
     const content = fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8')
     assert.ok(!content.includes('VITE_OPENROUTER_API_KEY'))
     assert.ok(!content.includes('localStorage.setItem'))

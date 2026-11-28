@@ -1,0 +1,47 @@
+const common = [
+  ["title", "Title", "text"],
+  ["coverImage", "Cover image URL", "url"],
+  ["published", "Published", "checkbox"],
+];
+export const collectionFields = {
+  projects: [
+    ...common,
+    ["description", "Description", "textarea"],
+    ["tags", "Tags (comma separated)", "text"],
+    ["languages", "Languages (comma separated)", "text"],
+    ["categories", "Categories (comma separated)", "text"],
+    ["github", "Repository URL", "url"],
+    ["live", "Live URL (optional)", "url"],
+    ["featured", "Featured", "checkbox"],
+  ],
+  articles: [
+    ...common,
+    ["summary", "Summary", "textarea"],
+    ["content", "Content", "textarea"],
+    ["date", "Date", "date"],
+    ["readTime", "Reading time", "text"],
+    ["tags", "Tags (comma separated)", "text"],
+    ["author", "Author", "text"],
+    ["link", "Article URL", "url"],
+  ],
+  certificates: [
+    ...common,
+    ["issuer", "Issuer", "text"],
+    ["issueDate", "Issue month", "month"],
+    ["credentialId", "Credential ID", "text"],
+    ["credentialUrl", "Credential URL", "url"],
+    ["category", "Category", "text"],
+    ["skills", "Skills (comma separated)", "text"],
+    ["verified", "Verified (requires supporting evidence)", "checkbox"],
+  ],
+  events: [
+    ...common,
+    ["organization", "Organization", "text"],
+    ["location", "Location", "text"],
+    ["date", "Date", "date"],
+    ["role", "Role", "text"],
+    ["description", "Description", "textarea"],
+    ["highlights", "Highlights (comma separated)", "text"],
+    ["category", "Category", "text"],
+  ],
+};

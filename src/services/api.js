@@ -1,4 +1,5 @@
 // Bearer sessions are deliberately memory-only: no cookies, localStorage or URL tokens.
+import { reviewPreview } from '../config/runtime';
 export const API_BASE = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:3000' : 'https://portfolio-backend-dvn5.onrender.com')
 let adminSession = null
 let expiryTimer
@@ -23,6 +24,7 @@ export async function logoutAdmin() {
   }
 }
 export async function apiRequest(path, { method = 'GET', body, admin = false } = {}) {
+  if (reviewPreview && (method !== 'GET' || admin)) throw new Error('This design review preview is read-only. Use the secured staging application for submissions and CMS changes.');
   if (admin && !hasAdminSession()) {
     clearAdminSession()
     window.dispatchEvent(new Event('admin-session-expired'))
