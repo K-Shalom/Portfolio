@@ -152,7 +152,7 @@ export default function Navbar() {
       <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
         {/* Desktop Nav */}
         <nav aria-label="Main navigation" style={{ gap: '0.2rem', alignItems: 'center' }}
-          className="hidden md:flex"
+          className="hidden lg:flex"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
@@ -166,6 +166,7 @@ export default function Navbar() {
                   border: 'none',
                   cursor: 'pointer',
                   padding: '0.4rem 0.65rem',
+                  whiteSpace: 'nowrap',
                   fontFamily: 'var(--font-heading)',
                   fontSize: '0.8rem',
                   fontWeight: isActive ? 600 : 400,
@@ -232,7 +233,7 @@ export default function Navbar() {
         </button>
 
         {/* Mobile Hamburger */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
         <button
           className="navbar-hamburger inline-flex"
           onClick={() => setMenuOpen((o) => !o)}

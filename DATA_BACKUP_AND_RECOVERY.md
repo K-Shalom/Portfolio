@@ -56,6 +56,12 @@ backup-json preserves raw bytes and never overwrites a directory. Its default pr
 
 ## Recovery boundaries
 
+### Owner-assisted encrypted backup verification — November 28, 2026
+
+The existing private API-reconstruction recovery directory was archived locally with 7-Zip 26.06, AES-256 and encrypted filenames (`-mhe=on`). The owner entered the password privately; it was not supplied in chat, source, command arguments or documentation. The owner successfully tested and extracted the archive using interactive password prompts. Independent local comparison confirmed all 19 extracted files match the originals by relative path, size and SHA-256, with zero mismatches; extraction access is restricted to the owner and SYSTEM. Existing recovery manifests/captures and canonical dataset checksum remain valid. This verifies recovery of the accepted API reconstruction, not an original Render file backup.
+
+An initial test using a bare `-p` did not prompt and failed to open the archive; testing again without that switch prompted privately and passed. Use the interactive prompt rather than embedding passwords in commands. The original backup, encrypted archive and verification extraction are retained in their existing private locations. A separate off-device copy is **PENDING** because the owner has no external storage available; the owner instructed retaining the current copies and continuing sign-off. Same-device copies do not protect against device loss. No storage purchase or paid service is authorized.
+
 Render Free local changes disappear on restart/redeploy/spin-down; prior source falls back to seeds and endpoints expose loaded collections only. Accepted reconstruction does not retroactively recover inaccessible history. No file probe, provider shell, temporary public endpoint or support request was used.
 
 Schema/import failures roll back; nonempty mismatches refuse overwrite. DB outage/auth/TLS/configuration errors keep writes closed, never JSON/seed fallback. After cutover preserve a fresh export BEFORE rollback; restore older data only into a separate recovery DB and reconcile new edits. Use only tested secured compatible code/artifacts, or fail closed/forward-fix. Never return to anonymous mutations or frontend provider keys. Full practical failure responses and approved-release sequence are in PHASE_1A_RELEASE_PLAN.md.
