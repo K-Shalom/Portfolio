@@ -21,6 +21,10 @@ export function useAdminCMS(cms) {
     github: "",
     live: "",
     featured: false,
+    currentlyBuilding: false,
+    status: "",
+    role: "",
+    nextSteps: "",
   });
 
   const [articleForm, setArticleForm] = useState({
@@ -171,6 +175,10 @@ export function useAdminCMS(cms) {
       github: "",
       live: "",
       featured: false,
+      currentlyBuilding: false,
+      status: "",
+      role: "",
+      nextSteps: "",
     });
     setStatusMsg("✓ Project published successfully!");
   };

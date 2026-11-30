@@ -1,81 +1,43 @@
-import { profile } from "../../config/profile";
-
-export default function CurrentlyBuilding() {
+import { homepageProjects } from "./homeProjects";
+export default function CurrentlyBuilding({ projects = [], onSelect }) {
+  const { building } = homepageProjects(projects);
+  if (!building.length) return null;
   return (
     <section id="building" className="building-section">
       <div className="wrap section-block">
         <div className="building-heading">
           <p className="eyebrow">04 / ON MY WORKBENCH</p>
-          <span className="status-tag">BUILDING & LEARNING</span>
+          <span className="status-tag">CURRENTLY BUILDING</span>
         </div>
-        <div className="building-grid">
-          <div>
-            <h2>
-              Bringing software
-              <br />
-              into the <em>real world.</em>
-            </h2>
-            <p className="building-lead">RP Smart Attendance</p>
-            <p>
-              I’m the sole developer of this final-year capstone. The backend
-              and web dashboards are working; integrating the ESP32 fingerprint
-              hardware is the next development stage.
-            </p>
-            <p className="muted">
-              Designed for a multi-college context. Not deployed across Rwanda
-              Polytechnic, and hardware integration is not yet complete.
-            </p>
-            <div className="action-row">
-              <a
-                className="text-link"
-                href="https://github.com/K-Shalom/rp-smart-attendance"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Backend repository ↗
-              </a>
-              <a
-                className="text-link"
-                href="https://github.com/K-Shalom/rp-smart-attendance-frontend"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Frontend repository ↗
-              </a>
+        {building.map((project) => (
+          <article
+            className="building-grid cms-building-project"
+            key={project.id}
+          >
+            <div>
+              <h2>{project.title}</h2>
+              {project.status && (
+                <p className="building-lead">{project.status}</p>
+              )}
+              {project.role && <p className="eyebrow">{project.role}</p>}
+              <p>{project.description}</p>
+              <button className="text-link" onClick={() => onSelect(project)}>
+                Project details ↗
+              </button>
             </div>
-          </div>
-          <div className="learning-notes">
-            <span className="eyebrow">CURRENTLY EXPLORING</span>
-            <article>
-              <span>01</span>
-              <div>
-                <h3>Connected hardware</h3>
-                <p>
-                  ESP32 integration, fingerprint sensors and dependable
-                  device-to-API communication.
-                </p>
+            {project.nextSteps?.length > 0 && (
+              <div className="learning-notes">
+                <span className="eyebrow">NEXT STEPS & LEARNING</span>
+                {project.nextSteps.map((step, index) => (
+                  <article key={index}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <p>{step}</p>
+                  </article>
+                ))}
               </div>
-            </article>
-            <article>
-              <span>02</span>
-              <div>
-                <h3>Systems that respect boundaries</h3>
-                <p>
-                  College-scoped access, role-based workflows and responsible
-                  biometric data handling.
-                </p>
-              </div>
-            </article>
-            <a
-              className="text-link"
-              href={profile.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Follow the work on GitHub ↗
-            </a>
-          </div>
-        </div>
+            )}
+          </article>
+        ))}
       </div>
     </section>
   );

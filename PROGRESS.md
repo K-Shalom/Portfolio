@@ -1,5 +1,11 @@
 # Portfolio V2 progress
 
+## CMS-managed homepage projects — November 30, 2026
+
+IMPLEMENTED / UNDER REVIEW on PR #5: owner requested removal of fixed RP spotlight/workbench in favor of CMS-updatable content. Removed static capstone data/case-study component and architecture/workbench copy; stored projects and master specification preserved. Featured work now uses all public CMS featured records; current work and hero focus use public currentlyBuilding flags. Empty sections hide, and navigation/hero links fall back to Projects when no featured records exist. Admin supports currentlyBuilding, status, role and nextSteps; strict explicit frontend/server field allowlists retained, existing records without fields remain compatible. No database schema/migration/content edits or production action.
+
+29 tests, lint/build/client credential-pattern inspection PASS. Mock API verifies authenticated create/edit/delete, type/unknown-field rejection and metadata preservation; rendering tests verify add/update/unflag/delete/draft behavior. Actual local browser: static diagram/focus removed, no unselected current-work section, 9 projects and CMS sign-in entry observed. No actual mail requested and no data edited during browser check. Local backend restarted to load new validators. Full new-field browser CRUD with mocked providers not executed; automated API/render evidence is not mislabeled browser testing. Publication/check results reported after push.
+
 ## Homepage and project presentation refinement — November 29, 2026
 
 IMPLEMENTED / UNDER REVIEW on existing modernization branch / PR #5. Orange KS branding confirmed from current tokens; no new brand color. Tighter two-line hero, larger authentic portrait, compact capstone/product showcases, quieter skills bento, split editorial timeline and two-column project archive. New shareable hash links open accessible project details; RP Smart Attendance has an owner-confirmed case study with workflow, four scores, 80% eligibility threshold, contribution/status and separate repository actions. Legacy covers expand with explicit editorial-image labels; authentic screenshot galleries and CMS-managed full case-study fields remain pending, not invented or marked complete. No duplicate RP record inserted; all stored content, backend, authentication, CMS, contact and assistant contracts preserved.

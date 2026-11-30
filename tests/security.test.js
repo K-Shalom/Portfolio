@@ -222,3 +222,23 @@ test('provider errors are generic and missing provider configuration safely disa
   assert.equal(reply.status, 503)
   assert.ok(!JSON.stringify(reply.data).includes('PROVIDER_SECRET_SENTINEL'))
 })
+
+
+test('CMS homepage metadata is authenticated, strictly validated, persisted and backward compatible', async t => {
+ const f=await fixture(t), session=await f.login();
+ const body=cmsPayload('projects',{title:'Synthetic new work',featured:true,currentlyBuilding:true,status:'In progress',role:'Sole developer',nextSteps:'Integrate sensor, Test workflow',unknown:'excluded'});
+ assert.equal(Object.hasOwn(body,'unknown'),false);
+ assert.equal((await f.call('/api/projects',{method:'POST',body})).status,401);
+ const created=await f.call('/api/projects',{method:'POST',token:session.token,body});
+ assert.equal(created.status,201);
+ assert.deepEqual(created.data.nextSteps,['Integrate sensor','Test workflow']);
+ const path='/api/projects/'+created.data.id;
+ for (const payload of [{currentlyBuilding:'true'},{status:42},{role:{}},{nextSteps:[false]},{unknown:true}]) assert.equal((await f.call(path,{method:'PUT',token:session.token,body:payload})).status,400);
+ const edited=await f.call(path,{method:'PUT',token:session.token,body:{title:'Updated synthetic work',currentlyBuilding:false}});
+ assert.equal(edited.status,200);
+ assert.equal(edited.data.currentlyBuilding,false);
+ assert.equal(edited.data.status,'In progress');
+ assert.deepEqual(edited.data.nextSteps,created.data.nextSteps);
+ assert.equal((await f.call(path,{method:'DELETE',token:session.token,body:{}})).status,200);
+ assert.equal(fs.readFileSync(new URL('../data_store.json',import.meta.url),'utf8'),source);
+});

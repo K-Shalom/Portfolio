@@ -24,7 +24,7 @@ export function url(value) {
 }
 const common = { title: 'required', coverImage: 'url', published: 'bool' }
 const schemas = {
-  projects: { ...common, description: 'long', tags: 'list', languages: 'list', categories: 'list', github: 'url', live: 'url', featured: 'bool' },
+  projects: { ...common, description: 'long', tags: 'list', languages: 'list', categories: 'list', github: 'url', live: 'url', featured: 'bool', currentlyBuilding: 'bool', status: 'short', role: 'short', nextSteps: 'list' },
   articles: { ...common, summary: 'long', content: 'content', date: 'date', readTime: 'short', tags: 'list', author: 'short', link: 'url' },
   certificates: { ...common, issuer: 'short', issueDate: 'month', credentialId: 'short', credentialUrl: 'url', category: 'short', skills: 'list', verified: 'bool' },
   events: { ...common, organization: 'short', location: 'short', date: 'date', role: 'short', description: 'long', highlights: 'list', category: 'short' },

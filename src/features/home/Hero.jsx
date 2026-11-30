@@ -1,6 +1,6 @@
 import { profile } from "../../config/profile";
 
-export default function Hero() {
+export default function Hero({ currentProject, onSelectProject, hasFeatured = true }) {
   return (
     <section id="home" className="hero wrap" aria-labelledby="hero-title">
       <div className="hero-intro">
@@ -25,7 +25,7 @@ export default function Hero() {
             problems.
           </p>
           <div className="action-row">
-            <a href="#featured" className="button button-primary">
+            <a href={hasFeatured ? "#featured" : "#projects"} className="button button-primary">
               Explore my work <span aria-hidden="true">↗</span>
             </a>
             <a href="#contact" className="button button-secondary">
@@ -56,22 +56,25 @@ export default function Hero() {
             />
             <span className="portrait-index">SHALOM K. / RWANDA</span>
           </div>
-          <div className="hero-note">
-            <span className="eyebrow">CURRENT FOCUS</span>
-            <p>
-              Making attendance
-              <br />
-              <strong>a little smarter.</strong>
-            </p>
-            <a href="#building" className="text-link">
-              Meet my final-year capstone <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          {currentProject && (
+            <div className="hero-note">
+              <span className="eyebrow">CURRENT FOCUS</span>
+              <p>
+                <strong>{currentProject.title}</strong>
+              </p>
+              <button
+                className="text-link"
+                onClick={() => onSelectProject(currentProject)}
+              >
+                Explore the project <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          )}
         </aside>
       </div>
       <div className="hero-bottom">
         <span>DESIGN WITH INTENT. BUILD WITH CARE.</span>
-        <a href="#featured">SCROLL TO EXPLORE ↓</a>
+        <a href={hasFeatured ? "#featured" : "#projects"}>SCROLL TO EXPLORE ↓</a>
       </div>
     </section>
   );

@@ -12,7 +12,11 @@ export const collectionFields = {
     ["categories", "Categories (comma separated)", "text"],
     ["github", "Repository URL", "url"],
     ["live", "Live URL (optional)", "url"],
-    ["featured", "Featured", "checkbox"],
+    ["featured", "Show in homepage featured projects", "checkbox"],
+    ["currentlyBuilding", "Show in Currently building", "checkbox"],
+    ["status", "Project status (e.g. In progress or Completed)", "text"],
+    ["role", "My role", "text"],
+    ["nextSteps", "Next steps / learning goals (comma separated)", "text"],
   ],
   articles: [
     ...common,

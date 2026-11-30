@@ -4,7 +4,7 @@ const milestones = [
     date: "NOW → 2027",
     title: "Learning, building, connecting the dots.",
     subtitle: "RP Karongi College · Advanced Diploma in IT",
-    text: "Final year / Year 3. Developing RP Smart Attendance as a sole-developer capstone while continuing practical software and hardware work.",
+    text: "Final year / Year 3. Continuing practical software and hardware work.",
   },
   {
     date: "MAY — JUN 2026",

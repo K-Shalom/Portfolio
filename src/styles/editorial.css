@@ -547,3 +547,8 @@
     animation: none;
   }
 }
+
+.cms-featured-list { margin-top: 0; }
+button.selected-cover { border: 0; cursor: pointer; width: 100%; text-align: left; }
+.cms-building-project + .cms-building-project { border-top: 1px solid var(--border-surface); margin-top: 2rem; padding-top: 2rem; }
+.cms-building-project { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }

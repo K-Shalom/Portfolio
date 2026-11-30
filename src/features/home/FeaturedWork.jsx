@@ -1,10 +1,8 @@
-import { capstone } from "../projects/capstone";
 import SectionHeading from "../../components/ui/SectionHeading";
-
+import { homepageProjects } from "./homeProjects";
 export default function FeaturedWork({ projects, onSelect }) {
-  const selected = projects
-    .filter((project) => project.featured && project.published !== false)
-    .slice(0, 2);
+  const { featured } = homepageProjects(projects);
+  if (!featured.length) return null;
   return (
     <section id="featured" className="section-block wrap">
       <SectionHeading
@@ -14,76 +12,36 @@ export default function FeaturedWork({ projects, onSelect }) {
             Ideas made tangible<span className="accent">.</span>
           </>
         }
-        description="A closer look at the systems I’m building and the problems behind them."
+        description="Selected projects from my portfolio. Explore the work and the ideas behind it."
       />
-      <article className="capstone-showcase">
-        <div className="showcase-copy">
-          <span className="status-tag">IN PROGRESS · FINAL-YEAR CAPSTONE</span>
-          <h3>
-            RP Smart
-            <br />
-            Attendance
-          </h3>
-          <p>
-            Less time taking attendance.
-            <br />
-            More time for what matters.
-          </p>
-          <p className="muted">
-            A timetable-aware attendance platform for Rwanda Polytechnic,
-            connecting academic records with an ESP32 fingerprint workflow.
-          </p>
-          <button className="text-link" onClick={() => onSelect(capstone)}>
-            Read the case study <span aria-hidden="true">↗</span>
-          </button>
-        </div>
-        <div
-          className="architecture-preview"
-          aria-label="System concept, not an application screenshot"
-        >
-          <div className="architecture-caption">
-            <span>SYSTEM CONCEPT</span>
-            <span>IoT → API → WEB</span>
-          </div>
-          <div className="architecture-node hardware">
-            <span>01 / INTEGRATION IN PROGRESS</span>
-            <strong>Fingerprint sensor + ESP32</strong>
-            <small>Planned classroom check-in & check-out</small>
-          </div>
-          <span className="architecture-connector" aria-hidden="true">
-            ↓
-          </span>
-          <div className="architecture-node">
-            <span>02 / WORKING SOFTWARE</span>
-            <strong>Laravel API + PostgreSQL</strong>
-            <small>Timetables · scoring · academic records</small>
-          </div>
-          <span className="architecture-connector" aria-hidden="true">
-            ↓
-          </span>
-          <div className="architecture-node">
-            <span>03 / WORKING SOFTWARE</span>
-            <strong>React dashboards</strong>
-            <small>Role-based views for academic teams & students</small>
-          </div>
-          <p>Software working · Hardware integration next</p>
-        </div>
-      </article>
-      <div className="selected-work-list">
-        {selected.map((project, index) => (
+      <div className="selected-work-list cms-featured-list">
+        {featured.map((project, index) => (
           <article className="selected-work" key={project.id}>
-            <div className="selected-cover">
-              {project.coverImage && (
+            <button
+              className="selected-cover"
+              aria-label={"View " + project.title}
+              onClick={() => onSelect(project)}
+            >
+              {project.coverImage ? (
                 <img src={project.coverImage} loading="lazy" alt="" />
+              ) : (
+                <span className="cover-placeholder">
+                  {project.title.charAt(0)}
+                </span>
               )}
-              <span>0{index + 2}</span>
-              <small className="cover-caption">Editorial cover</small>
-            </div>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              {project.coverImage && (
+                <small className="cover-caption">Editorial cover</small>
+              )}
+            </button>
             <div>
               <p className="eyebrow">
-                {(project.categories || ["Software"]).join(" / ")}
+                {(project.categories || []).join(" / ")}
               </p>
               <h3>{project.title}</h3>
+              {project.status && (
+                <span className="status-tag">{project.status}</span>
+              )}
               <p className="muted">{project.description}</p>
               <button className="text-link" onClick={() => onSelect(project)}>
                 Project details <span aria-hidden="true">↗</span>
@@ -93,7 +51,7 @@ export default function FeaturedWork({ projects, onSelect }) {
         ))}
       </div>
       <a className="button button-secondary" href="#projects">
-        View the complete project archive <span aria-hidden="true">→</span>
+        View all projects →
       </a>
     </section>
   );

@@ -81,9 +81,7 @@ test("homepage tells the confirmed story and retains keyboard-accessible section
     assert.match(hero, /href="#featured"/);
     assert.match(hero, /href="#contact"/);
     const building = renderToStaticMarkup(React.createElement(Building));
-    assert.match(building, /hardware integration is not yet complete/);
-    assert.match(building, /Backend repository/);
-    assert.match(building, /Frontend repository/);
+    assert.equal(building, "");
     assert.match(renderToStaticMarkup(React.createElement(Journey)), /2027/);
     assert.doesNotMatch(
       renderToStaticMarkup(React.createElement(Skills)),
@@ -175,20 +173,9 @@ test("case-study routes preserve public visibility and reject malformed links", 
     assert.equal(projectAtHash("#project/%ZZ", records), null);
     assert.equal(projectAtHash("#project/missing", records), null);
     assert.equal(
-      projectAtHash("#project/rp-smart-attendance-preview", records).title,
-      "RP Smart Attendance",
+      projectAtHash("#project/rp-smart-attendance-preview", records),
+      null,
     );
-    const { default: CaseStudy } = await vite.ssrLoadModule(
-      "/src/features/projects/AttendanceCaseStudy.jsx",
-    );
-    const markup = renderToStaticMarkup(React.createElement(CaseStudy));
-    for (const score of ["0%", "50%", "95%", "100%", "80%"])
-      assert.ok(markup.includes(score));
-    assert.match(markup, /integration remains in progress/);
-    assert.match(markup, /not deployed across Rwanda Polytechnic/);
-    assert.match(markup, /not an application screenshot/);
-    assert.match(markup, /Backend repository/);
-    assert.match(markup, /Frontend repository/);
     const { default: Media } = await vite.ssrLoadModule(
       "/src/features/projects/ProjectMedia.jsx",
     );
@@ -200,6 +187,66 @@ test("case-study routes preserve public visibility and reject malformed links", 
     );
     assert.match(media, /Expand cover image/);
     assert.match(media, /not an application screenshot/);
+  } finally {
+    await vite.close();
+  }
+});
+
+test("homepage highlights and workbench reflect CMS flags, edits, removal and draft visibility", async () => {
+  const vite = await createServer({
+    server: { middlewareMode: true },
+    appType: "custom",
+  });
+  try {
+    const { homepageProjects } = await vite.ssrLoadModule(
+      "/src/features/home/homeProjects.js",
+    );
+    const { default: Building } = await vite.ssrLoadModule(
+      "/src/features/home/CurrentlyBuilding.jsx",
+    );
+    const { default: Featured } = await vite.ssrLoadModule(
+      "/src/features/home/FeaturedWork.jsx",
+    );
+    const project = {
+      id: "synthetic",
+      title: "New synthetic project",
+      description: "Owner-supplied summary",
+      featured: true,
+      currentlyBuilding: true,
+      status: "In progress",
+      role: "Developer",
+      nextSteps: ["Test device integration"],
+    };
+    const draft = {
+      ...project,
+      id: "private",
+      title: "Private draft",
+      published: false,
+    };
+    assert.deepEqual(homepageProjects([project, draft]).building, [project]);
+    const render = (Component, projects) =>
+      renderToStaticMarkup(
+        React.createElement(Component, { projects, onSelect: () => {} }),
+      );
+    for (const Component of [Building, Featured]) {
+      const markup = render(Component, [project, draft]);
+      assert.match(markup, /New synthetic project/);
+      assert.doesNotMatch(
+        markup,
+        /Private draft|RP Smart Attendance|Fingerprint sensor/,
+      );
+      assert.match(
+        render(Component, [{ ...project, title: "Updated project" }]),
+        /Updated project/,
+      );
+      assert.equal(render(Component, []), "");
+    }
+    assert.match(render(Building, [project]), /Test device integration/);
+    assert.equal(
+      render(Building, [{ ...project, currentlyBuilding: false }]),
+      "",
+    );
+    assert.equal(render(Featured, [{ ...project, featured: false }]), "");
   } finally {
     await vite.close();
   }

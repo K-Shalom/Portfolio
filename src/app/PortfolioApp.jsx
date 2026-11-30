@@ -1,3 +1,4 @@
+import { homepageProjects } from "../features/home/homeProjects";
 import { useProjectRoute } from "../features/projects/useProjectRoute";
 import { lazy, Suspense, useState } from "react";
 import SiteHeader from "../components/layout/SiteHeader";
@@ -21,6 +22,7 @@ const AdminModal = lazy(() => import("../features/admin/AdminModal"));
 const AIAssistant = lazy(() => import("../features/assistant/AIAssistant"));
 export default function PortfolioApp() {
   const cms = useCMSData();
+  const home = homepageProjects(cms.projects);
   const [adminOpen, setAdminOpen] = useState(false);
   const [adminLoaded, setAdminLoaded] = useState(false);
   const { selectedProject, openProject, closeProject } = useProjectRoute(
@@ -33,9 +35,10 @@ export default function PortfolioApp() {
           Design review preview · Submissions and CMS changes are disabled.
         </p>
       )}
-      <SiteHeader />
+      <SiteHeader hasFeatured={home.featured.length > 0} />
       <main id="main-content" tabIndex={-1}>
-        <Hero />
+        <Hero hasFeatured={home.featured.length > 0}
+          currentProject={home.building[0]} onSelectProject={openProject} />
         <ContentStatus
           loading={cms.loading}
           error={cms.error}
@@ -44,7 +47,7 @@ export default function PortfolioApp() {
         <FeaturedWork projects={cms.projects} onSelect={openProject} />
         <About />
         <Skills />
-        <CurrentlyBuilding />
+        <CurrentlyBuilding projects={cms.projects} onSelect={openProject} />
         <Journey />
         <ProjectGallery projects={cms.projects} onSelect={openProject} />
         <div className="legacy-content">

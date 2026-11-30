@@ -1,5 +1,9 @@
 # Content verification tracker
 
+## CMS content ownership correction — November 30, 2026
+
+Owner requested removal of static project-specific homepage blocks. The hardcoded RP feature, workbench/learning narrative, hero current-focus and special static case-study route are removed from rendering/source. No stored project is deleted or automatically merged, and confirmed RP documentation remains preserved. Public project details and featured/current-work selections now derive from editable CMS records. Adding new portfolio work no longer requires editing RP-specific frontend code. Admin chooses Featured / Currently building and supplies status, role and next steps. No current-work defaults are inferred for existing records.
+
 ## November 29 presentation evidence
 
 Owner-confirmed RP Smart Attendance details are now presented in a static, separately identifiable case study without changing stored records or merging the older attendance entry. Working software / in-progress hardware distinction retained. Existing Unsplash cover assets are labeled editorial imagery; they are not authentic screenshots. Expandable cover media is implemented, but authentic multi-image screenshot galleries and CMS case-study management remain pending actual assets/content-model work. No screenshots, deployment adoption, live demo, privacy-control verification or completed qualification invented.

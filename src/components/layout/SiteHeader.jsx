@@ -6,7 +6,7 @@ import CloseRounded from "@mui/icons-material/CloseRounded";
 import { navigation } from "../../config/profile";
 import { useTheme } from "../../hooks/useTheme";
 
-export default function SiteHeader() {
+export default function SiteHeader({ hasFeatured = true }) {
   const [open, setOpen] = useState(false);
   const header = useRef(null);
   const toggle = useRef(null);
@@ -61,7 +61,11 @@ export default function SiteHeader() {
         id="primary-navigation"
       >
         {navigation.map(([id, label]) => (
-          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+          <a
+            key={id}
+            href={`#${id === "featured" && !hasFeatured ? "projects" : id}`}
+            onClick={() => setOpen(false)}
+          >
             {label}
           </a>
         ))}
@@ -74,7 +78,11 @@ export default function SiteHeader() {
           aria-label={themeAction}
           title={themeAction}
         >
-          {resolvedTheme === "dark" ? <LightModeOutlined /> : <DarkModeOutlined />}
+          {resolvedTheme === "dark" ? (
+            <LightModeOutlined />
+          ) : (
+            <DarkModeOutlined />
+          )}
         </button>
         <button
           className="menu-toggle icon-button"

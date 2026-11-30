@@ -1,5 +1,4 @@
 import { useRef, useSyncExternalStore } from "react";
-import { capstone } from "./capstone";
 const subscribe = (notify) => {
   window.addEventListener("hashchange", notify);
   return () => window.removeEventListener("hashchange", notify);
@@ -10,7 +9,7 @@ export function projectAtHash(hash, projects) {
   try {
     const id = decodeURIComponent(hash.slice(9));
     return (
-      [capstone, ...projects].find(
+      projects.find(
         (project) => project.id === id && project.published !== false,
       ) || null
     );
