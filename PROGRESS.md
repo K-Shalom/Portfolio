@@ -1,5 +1,12 @@
 # Portfolio V2 progress
 
+## Step 3 — CMS-driven case-study systems — November 30, 2026
+
+IMPLEMENTED / UNDER REVIEW on PR #5: reusable architecture timeline with explicit Working software / Integration in progress / Planned / Not verified states; accessible score meters and optional adjustable eligibility threshold; current implementation, database architecture, multi-college design, privacy and role-permission sections. All rendered content derives from CMS fields, no project-name inference or automatic public RP block. RP draft starter includes owner-supplied0/50/95/100 scores,80 default,5 architecture nodes, workflow/roles and qualified security discussion. Actual RP saving/publication and authentic screenshots remain pending CMS content review; Step2 inventory is not falsely complete.
+
+35 core/security/UI tests, lint/build and built-client credential-pattern check PASS. Real isolated mock browser390dark/1280light: score layout one/two columns, zero dialog horizontal overflow, state labels,0/100 values visible, no observed console errors. Mock CMS login, inventory candidate preparation retaining RP ID,5 architecture/4 score controls, cancel edit and logout passed; fixture checksum unchanged. Fixture includes one clearly synthetic test project in memory (10/3/4/3); never confused with actual staging8/3/4/3. No Neon/provider writes, SQL migration, dependency or production change. CI/Preview results reported after push.
+
+
 ## Owner CMS cleanup — November 30, 2026
 
 Owner confirmed deleting jasjas (proj-1784927454107) manually in the staging CMS because it was a test record. Read-only staging SQL confirms8 total/published projects, zero project drafts and only that original project ID missing. Public health now8/3/4/3 (18 records). This is an intentional owner edit, not a migration loss or an agent deletion. Preserve original19-record source/fixtures/encrypted backups as historical recovery evidence; do not restore the deleted test record or silently rewrite backup files. Earlier19-record statements describe the prior baseline. Current content save/publication work remains pending review.

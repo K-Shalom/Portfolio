@@ -8,6 +8,14 @@ export const projectFields = Object.freeze({
   problemStatement: "long",
   solution: "long",
   architecture: "content",
+  architectureNodes: "architectureNodes",
+  scoringRules: "scoringRules",
+  eligibilityThreshold: "progress",
+  implementationStatus: "long",
+  databaseArchitecture: "long",
+  multiCollegeArchitecture: "long",
+  privacyConsiderations: "long",
+  rolePermissions: "projectList",
   contribution: "long",
   targetUsers: "projectList",
   workflow: "projectList",
@@ -23,6 +31,7 @@ export const projectFields = Object.freeze({
   seoDescription: "seoDescription",
   seoImage: "url",
 });
+export const architectureStates = ["Working software", "Integration in progress", "Planned", "Not verified"];
 export const screenshotTypes = [
   "screenshot",
   "prototype",

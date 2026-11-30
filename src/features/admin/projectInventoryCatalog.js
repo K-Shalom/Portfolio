@@ -6,6 +6,25 @@ const entry = (slug, title, description, extra = {}, candidates = []) => ({
 export const projectInventory = [
   entry("rp-smart-attendance", "RP Smart Attendance", "An IoT-based biometric attendance management system for Rwanda Polytechnic connecting ESP32 fingerprint attendance to academic timetables.", {
     status: "In progress — Final Year Capstone Project",
+    implementationStatus: "Backend and React web dashboards are working according to the developer. ESP32 fingerprint hardware integration is the next development stage. The platform is designed for all eight Rwanda Polytechnic colleges, but is not deployed across them.",
+    privacyConsiderations: "Biometric data needs careful protection: minimize collection, restrict retention and access, authenticate devices, verify role-based authorization and college-level isolation, and sanitize all screenshots. These are controls to verify against the actual implementation, not claims that every safeguard is already implemented. Never publish student identities, fingerprint templates, private attendance records or credentials.",
+    multiCollegeArchitecture: "The platform is designed for a multi-college context with college-scoped administration. Isolation and permission enforcement must be verified against the actual application before describing specific controls as implemented. Design scope does not imply adoption by all eight colleges.",
+    architectureNodes: [
+      { title: "Student fingerprint & sensor", status: "Integration in progress", detail: "R307 or AS608 sensor; hardware integration is not complete." },
+      { title: "ESP32 microcontroller", status: "Integration in progress", detail: "Planned classroom check-in and check-out communication with the REST API." },
+      { title: "Laravel REST API", status: "Working software", detail: "Working backend according to the developer; intended workflow includes device/room identification, timetable matching, scoring, duplicate protection, eligibility and email notifications." },
+      { title: "PostgreSQL database", status: "Working software", detail: "Database and backend designed by the sole developer. Detailed schema evidence is pending." },
+      { title: "React web dashboards", status: "Working software", detail: "Working web dashboards according to the developer; five user roles." },
+    ],
+    scoringRules: [
+      { label: "Absent", score: 0, detail: "No recorded attendance for the session." },
+      { label: "Check-in only", score: 50, detail: "Check-in without a complete check-out." },
+      { label: "Late or excused", score: 95, detail: "The session is recorded as late or excused." },
+      { label: "Full attendance", score: 100, detail: "Complete check-in and check-out." },
+    ],
+    eligibilityThreshold: 80,
+    rolePermissions: ["Super Admin — administration across colleges", "Quality Assurance — college-scoped attendance monitoring and reporting", "HOD — department-level academic and attendance management", "Lecturer — course attendance monitoring", "Student — personal attendance and exam eligibility information"],
+    workflow: ["Planned: student scans a fingerprint at the classroom device", "Planned integration: ESP32 sends the device and fingerprint event to the API", "Intended API workflow: identify room and match current timetable slot", "Intended API workflow: protect against duplicates and record check-in/check-out", "Calculate the session percentage and cumulative course attendance", "Display records, reports and exam eligibility in role-based dashboards"],
     role: "Sole developer",
     projectType: "Final-year capstone",
     categories: ["IoT", "Education Technology", "Full-Stack", "Biometric Systems"],

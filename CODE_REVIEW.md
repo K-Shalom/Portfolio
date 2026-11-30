@@ -1,5 +1,12 @@
 # Portfolio V2 code review
 
+## Step 3 — Architecture/scoring case-study review — November 30, 2026
+
+Reviewed additive shared contract, strict server nested validation, writable client conversion, structured CMS controls, dynamic presentation, responsive tokens, RP starter and tests. Scores/threshold bounded integer0–100 (threshold nullable); architecture states allowlisted, unknown nested keys rejected, arrays limited12, text bounded/React escaped. Missing fields hide visuals on legacy records; no name-based defaults, fabricated security verification or automatic data writes. Low fixed: generic structured editor now preserves numeric0 instead of displaying blank and associates labels with actual select fields; separate optional state options retain screenshot behavior. New fields persist in existing JSONB; no migration or deployment setting changed.
+
+35 automated tests and lint/build/client checks PASS; existing API-rich-field and PostgreSQL restart fixture now includes the new fields. Isolated browser mock login/inventory review/control rendering/cancel/logout/checksum,390dark and1280light presentation, no dialog overflow and no observed error console PASS. No real mail/AI/database operation. No Critical/High self-review finding; independent review not claimed. Content saving, genuine screenshots, exact RP database schema and independently verified security controls remain outstanding. Backend validators must match the new editor version; local server restart required to load changed backend modules.
+
+
 ## Step 2 — Inventory helper review — November 30, 2026
 
 Scoped self-review:19 owner-supplied editable starters, confirmed-ID mappings, candidate detection, safe form preparation, draft feedback, styles and validation/render regression tests. No automatic persistence, migrations, auth changes, dependencies, fabricated screenshots or new live demo. Existing prose/flags/metadata/IDs preserved; only owner-confirmed titles changed in the review form. New records explicitly unpublished; candidates include drafts. Candidate lookup is advisory, not a server uniqueness constraint. Medium fixed during verification: Windows case-insensitive module resolution confused ProjectInventory.jsx with projectInventory.js; renamed the catalog and made the component import explicit. Low fixed: reused actual centralized theme token names. Draft-save message now accurately says draft saved.

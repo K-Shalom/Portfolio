@@ -1,5 +1,6 @@
 import { useId } from "react";
 import FormField from "../../components/ui/FormField";
+import { architectureStates } from "../../../shared/projectFields.js";
 
 const sections = [
   [
@@ -22,6 +23,12 @@ const sections = [
       ["problemStatement", "Problem statement", "textarea"],
       ["solution", "Proposed solution", "textarea"],
       ["architecture", "System / database architecture", "textarea"],
+      ["databaseArchitecture", "Database architecture (verified details only)", "textarea"],
+      ["multiCollegeArchitecture", "Multi-college / tenant architecture", "textarea"],
+      ["implementationStatus", "Current implementation status", "textarea"],
+      ["privacyConsiderations", "Privacy & security (distinguish verified controls from plans)", "textarea"],
+      ["rolePermissions", "Roles & permissions", "lines"],
+      ["eligibilityThreshold", "Eligibility threshold (%, optional)", "number"],
       ["contribution", "My contribution", "textarea"],
       ["targetUsers", "Target users", "lines"],
       ["workflow", "Workflow steps", "lines"],
@@ -41,6 +48,16 @@ const sections = [
   ],
 ];
 const collections = [
+  ["architectureNodes", "Architecture flow", [
+    { name: "title", label: "Component name" },
+    { name: "status", label: "Implementation state", type: "select", options: architectureStates },
+    { name: "detail", label: "Component detail" },
+  ]],
+  ["scoringRules", "Scoring model", [
+    { name: "label", label: "Score label" },
+    { name: "score", label: "Score (%)", type: "number" },
+    { name: "detail", label: "Score explanation" },
+  ]],
   [
     "repositories",
     "Repository links",
@@ -94,7 +111,7 @@ function StructuredRows({ name, label, fields, values, setValues }) {
       return { ...previous, [name]: next };
     });
   const limit =
-    name === "screenshots" ? 12 : name === "technologyGroups" ? 12 : 10;
+    ["screenshots", "technologyGroups", "architectureNodes", "scoringRules"].includes(name) ? 12 : 10;
   return (
     <details className="project-editor-section">
       <summary>
@@ -116,22 +133,22 @@ function StructuredRows({ name, label, fields, values, setValues }) {
             {fields.map((field) =>
               field.type === "select" ? (
                 <div className="form-field" key={field.name}>
-                  <label htmlFor={id + index}>Image type</label>
+                  <label htmlFor={id + index + field.name}>{field.label}</label>
                   <select
-                    id={id + index}
-                    value={row.type || "screenshot"}
+                    id={id + index + field.name}
+                    value={row[field.name] || (field.options ? "Not verified" : "screenshot")}
                     onChange={(event) => {
-                      update(index, "type", event.target.value);
-                      if (event.target.value === "placeholder")
+                      update(index, field.name, event.target.value);
+                      if (field.name === "type" && event.target.value === "placeholder")
                         update(index, "url", "");
                     }}
                   >
-                    {[
+                    {(field.options || [
                       "screenshot",
                       "prototype",
                       "editorial",
                       "placeholder",
-                    ].map((type) => (
+                    ]).map((type) => (
                       <option key={type} value={type}>
                         {type}
                       </option>
@@ -146,9 +163,12 @@ function StructuredRows({ name, label, fields, values, setValues }) {
                   value={
                     Array.isArray(row[field.name])
                       ? row[field.name].join(", ")
-                      : row[field.name] || ""
+                      : (row[field.name] ?? "")
                   }
                   required={["label", "name", "title"].includes(field.name)}
+                  min={field.type === "number" ? 0 : undefined}
+                  max={field.type === "number" ? 100 : undefined}
+                  step={field.type === "number" ? 1 : undefined}
                   maxLength={
                     field.type === "url"
                       ? 2048
@@ -224,7 +244,11 @@ function StructuredRows({ name, label, fields, values, setValues }) {
                   }
                 : name === "technologyGroups"
                   ? { name: "", items: [] }
-                  : { label: "", url: "" },
+                  : name === "architectureNodes"
+                    ? { title: "", status: "Not verified", detail: "" }
+                    : name === "scoringRules"
+                      ? { label: "", score: "", detail: "" }
+                      : { label: "", url: "" },
             ],
           }))
         }
@@ -258,7 +282,7 @@ export default function ProjectContentFields({ values, setValues }) {
                 }
                 min={type === "number" ? 0 : undefined}
                 max={
-                  name === "developmentProgress"
+                  ["developmentProgress", "eligibilityThreshold"].includes(name)
                     ? 100
                     : name === "featuredOrder"
                       ? 9999

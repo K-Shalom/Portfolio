@@ -313,6 +313,20 @@ test("CMS case study renders editable content safely, retains legacy links and o
     assert.doesNotMatch(markup, /<script>/);
     assert.match(markup, /System &amp; database architecture/);
     assert.match(markup, /Test device/);
+    assert.match(markup, /Integration|Planned/);
+    assert.match(markup, /80% eligibility threshold/);
+    assert.match(markup, /value="0"/);
+    assert.match(markup, /Roles &amp; permissions/);
+    const { default: Systems } = await vite.ssrLoadModule("/src/features/projects/ProjectSystems.jsx");
+    assert.equal(renderToStaticMarkup(React.createElement(Systems, { project: { title: "RP Smart Attendance" } })), "");
+    const changed = renderToStaticMarkup(React.createElement(Systems, { project: {
+      architectureNodes: [{ title: "<script>unsafe</script>", status: "Planned" }],
+      scoringRules: [{ label: "Changed score", score: 25 }], eligibilityThreshold: 0,
+    } }));
+    assert.match(changed, /&lt;script&gt;/);
+    assert.doesNotMatch(changed, /<script>/);
+    assert.match(changed, /25%/);
+    assert.match(changed, /0% eligibility threshold/);
     const { default: Fields } = await vite.ssrLoadModule(
       "/src/features/admin/ProjectContentFields.jsx",
     );

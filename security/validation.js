@@ -1,4 +1,4 @@
-import { projectFields, screenshotTypes } from "../shared/projectFields.js"
+import { projectFields, screenshotTypes, architectureStates } from "../shared/projectFields.js"
 import { fail } from './controls.js'
 
 export function object(value, keys) {
@@ -38,7 +38,7 @@ export function record(kind, body, update = false) {
   const result = {}
   for (const [key, value] of Object.entries(body)) {
     const type = schema[key]
-    if (['order','progress','slug','projectList','links','technologyGroups','screenshots'].includes(type)) {
+    if (['order','progress','slug','projectList','links','technologyGroups','screenshots','architectureNodes','scoringRules'].includes(type)) {
       result[key] = projectValue(type, value)
     } else if (type === 'bool') {
       if (typeof value !== 'boolean') fail(400, 'Invalid boolean field.')
@@ -96,6 +96,18 @@ function projectValue(type, value) {
   }
   if (type === "projectList")
     return boundedItems(value, 30).map((item) => text(item, 300, true));
+  if (type === "architectureNodes")
+    return boundedItems(value, 12).map(item => {
+      object(item, ["title", "status", "detail"]);
+      if (!architectureStates.includes(item.status)) fail(400, "Invalid architecture status.");
+      return { title: text(item.title, 120, true), status: item.status, detail: text(item.detail ?? "", 500) };
+    });
+  if (type === "scoringRules")
+    return boundedItems(value, 12).map(item => {
+      object(item, ["label", "score", "detail"]);
+      if (!Number.isInteger(item.score) || item.score < 0 || item.score > 100) fail(400, "Invalid score.");
+      return { label: text(item.label, 120, true), score: item.score, detail: text(item.detail ?? "", 500) };
+    });
   if (type === "links")
     return boundedItems(value, 10).map((item) => {
       object(item, ["label", "url"]);

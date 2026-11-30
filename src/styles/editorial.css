@@ -723,3 +723,32 @@ button.selected-cover {
 .project-inventory p { margin: 1rem 0; color: var(--text-muted); }
 .project-inventory label { display: block; margin-bottom: 0.5rem; }
 .project-inventory select { width: 100%; max-width: 100%; padding: 0.75rem; background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border-surface); }
+
+/* CMS-owned system diagrams and scoring: readable without motion or hover. */
+.case-system-note { color: var(--text-muted); max-width: 65ch; font-size: 0.85rem; }
+.case-system-flow { list-style: none; padding: 0; margin: 1.75rem 0 0; }
+.case-system-flow > li { position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; padding: 0 0 2rem; }
+.case-system-flow > li:not(:last-child)::before { content: ""; position: absolute; top: 2.25rem; bottom: 0.25rem; left: 1.1rem; border-left: 1px solid var(--border-surface); }
+.system-sequence { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--accent-text); color: var(--accent-text); font: 0.7rem var(--font-code); }
+.system-pending .system-sequence { border-style: dashed; }
+.system-state { font: 0.65rem var(--font-code); color: var(--accent-text); }
+.case-system-flow h4 { margin: 0.4rem 0; font-size: 1.1rem; }
+.case-system-flow p, .case-score-list p { font-size: 0.85rem; color: var(--text-muted); overflow-wrap: anywhere; }
+.case-score-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; list-style: none; padding: 0; margin-top: 1.5rem; }
+.score-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.score-heading h4 { font-size: 0.95rem; }
+.score-heading strong { font: 500 1.8rem var(--font-heading); color: var(--accent-text); }
+.case-score-list meter { width: 100%; height: 0.65rem; margin: 0.75rem 0; background: var(--border-surface); }
+.case-score-list meter::-webkit-meter-bar { background: var(--border-surface); border: 0; }
+.case-score-list meter::-webkit-meter-optimum-value { background: var(--accent-primary); }
+.case-score-list meter::-moz-meter-bar { background: var(--accent-primary); }
+.eligibility-note { padding: 1.25rem 0 1.25rem 1.25rem; border-left: 3px solid var(--accent-primary); margin-top: 1.75rem; }
+.eligibility-note strong, .eligibility-note span { display: block; }
+.eligibility-note span { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem; }
+.case-workflow { list-style: decimal-leading-zero; }
+.case-workflow li { padding: 0.5rem 0 0.75rem 0.5rem; border-bottom: 1px solid var(--border-surface); }
+.case-workflow li::marker { color: var(--accent-text); font-family: var(--font-code); }
+@media (max-width: 600px) {
+  .case-score-list { grid-template-columns: minmax(0, 1fr); }
+  .case-system-flow > li { gap: 0.75rem; }
+}

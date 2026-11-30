@@ -1,11 +1,17 @@
+import ProjectSystems from "./ProjectSystems";
 const textSections = [
   ["problemStatement", "The problem"],
   ["solution", "The solution"],
   ["architecture", "System & database architecture"],
   ["contribution", "My contribution"],
+  ["implementationStatus", "Current implementation status"],
+  ["databaseArchitecture", "Database architecture"],
+  ["multiCollegeArchitecture", "Multi-college architecture"],
+  ["privacyConsiderations", "Privacy & security considerations"],
 ];
 const listSections = [
   ["targetUsers", "Target users"],
+  ["rolePermissions", "Roles & permissions"],
   ["workflow", "Workflow"],
   ["keyFeatures", "Key features"],
   ["hardwareComponents", "Hardware"],
@@ -29,13 +35,14 @@ export default function ProjectCaseStudy({ project }) {
             </section>
           ),
       )}
+      <ProjectSystems project={project} />
       {listSections.map(
         ([key, title]) =>
           project[key]?.length > 0 && (
             <section className="case-section" key={key}>
               <h3>{title}</h3>
               {key === "workflow" ? (
-                <ol className="case-list">
+                <ol className="case-list case-workflow">
                   {project[key].map((item, index) => (
                     <li key={index}>{item}</li>
                   ))}

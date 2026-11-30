@@ -74,7 +74,7 @@ export function cmsPayload(kind, form) {
         let value = form[key];
         if (
           kind === "projects" &&
-          ["featuredOrder", "developmentProgress"].includes(key)
+          ["featuredOrder", "developmentProgress", "eligibilityThreshold"].includes(key)
         ) {
           value = value === "" || value === null ? null : Number(value);
           if (value !== null && !Number.isFinite(value))
@@ -92,7 +92,7 @@ export function cmsPayload(kind, form) {
         if (
           kind === "projects" &&
           Array.isArray(value) &&
-          ["links", "technologyGroups", "screenshots"].includes(
+          ["links", "technologyGroups", "screenshots", "architectureNodes", "scoringRules"].includes(
             projectFields[key],
           )
         ) {
@@ -101,14 +101,18 @@ export function cmsPayload(kind, form) {
               ? ["label", "url"]
               : key === "technologyGroups"
                 ? ["name", "items"]
-                : ["title", "type", "url", "alt", "caption"];
+                : key === "architectureNodes"
+                  ? ["title", "status", "detail"]
+                  : key === "scoringRules"
+                    ? ["label", "score", "detail"]
+                    : ["title", "type", "url", "alt", "caption"];
           value = value.map((item) =>
             Object.fromEntries(
               keys
                 .filter((field) => Object.hasOwn(item, field))
                 .map((field) => [
                   field,
-                  field === "items" && Array.isArray(item[field])
+                  field === "score" ? (item[field] === "" ? null : Number(item[field])) : field === "items" && Array.isArray(item[field])
                     ? item[field].filter((tool) => tool.trim())
                     : item[field],
                 ]),

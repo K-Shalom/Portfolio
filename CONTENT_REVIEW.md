@@ -1,5 +1,10 @@
 # Content verification tracker
 
+## Case-study content controls — November 30, 2026
+
+RP starter now provides editable architecture components with working-software vs incomplete hardware labels, four supplied attendance scores,80% adjustable threshold, five role descriptions, intended workflow, current status and responsible privacy discussion. The UI is generic and consumes saved fields. No detailed database entities/relationships or implementation safeguards are invented; detailed schema remains absent pending evidence. Missing authentic screenshots remain placeholders. Existing record prose is not overwritten automatically by starter preparation. Actual saving/publication and remaining19-project content reconciliation are pending.
+
+
 ## Owner CMS cleanup — November 30, 2026
 
 Owner confirmed deleting jasjas (proj-1784927454107) manually in the staging CMS because it was a test record. Read-only staging SQL confirms8 total/published projects, zero project drafts and only that original project ID missing. Public health now8/3/4/3 (18 records). This is an intentional owner edit, not a migration loss or an agent deletion. Preserve original19-record source/fixtures/encrypted backups as historical recovery evidence; do not restore the deleted test record or silently rewrite backup files. Earlier19-record statements describe the prior baseline. Current content save/publication work remains pending review.
