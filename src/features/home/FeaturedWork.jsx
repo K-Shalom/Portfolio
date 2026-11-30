@@ -42,7 +42,7 @@ export default function FeaturedWork({ projects, onSelect }) {
               {project.status && (
                 <span className="status-tag">{project.status}</span>
               )}
-              <p className="muted">{project.description}</p>
+              <p className="muted">{project.summary || project.description}</p>
               <button className="text-link" onClick={() => onSelect(project)}>
                 Project details <span aria-hidden="true">↗</span>
               </button>

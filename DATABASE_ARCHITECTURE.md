@@ -1,5 +1,9 @@
 # Phase 1A database architecture
 
+## Additive Projects CMS fields — November 30, 2026
+
+Rich project metadata is stored losslessly in the existing JSONB document: repositories/documentation links, optional featuredOrder/developmentProgress, slug/type/summary, case-study text/lists, grouped technologies, screenshot metadata and SEO fields. These additions are explicitly type/bounds/nested-key validated at the authenticated API boundary; they do not add SQL generated columns or database-level constraints. Existing IDs, generated columns, position order and permissions are unchanged, and no migration/backfill/startup import is required. Omitted keys preserve old metadata; empty arrays clear structured content and null clears optional numeric fields. Legacy github/live remain supported. A synthetic isolated PostgreSQL test verifies restart persistence and restores the baseline by deleting only its newly created test record.
+
 Neon-compatible PostgreSQL through official `pg`; no ORM or Phase 2 renovation. Normal server startup requires DATABASE_URL and an already migrated database. Startup never imports seeds, migrates schemas or falls back to a local JSON file. Explicit injected memory repositories exist only for the retained isolated Phase 1 tests. PostgreSQL errors produce generic API failures; failed writes never claim success.
 
 ## Schema and compatibility

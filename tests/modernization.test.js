@@ -1,3 +1,4 @@
+import { projectContent } from "./fixtures/projectContent.js";
 /* global process */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -247,6 +248,100 @@ test("homepage highlights and workbench reflect CMS flags, edits, removal and dr
       "",
     );
     assert.equal(render(Featured, [{ ...project, featured: false }]), "");
+  } finally {
+    await vite.close();
+  }
+});
+
+test("CMS case study renders editable content safely, retains legacy links and orders without mutating records", async () => {
+  const vite = await createServer({
+    server: { middlewareMode: true },
+    appType: "custom",
+    cacheDir: ".local-state/test-case-cache",
+  });
+  try {
+    const { homepageProjects } = await vite.ssrLoadModule(
+      "/src/features/home/homeProjects.js",
+    );
+    const records = [
+      { id: "old", featured: true },
+      { id: "second", featured: true, featuredOrder: 2 },
+      { id: "first", featured: true, featuredOrder: 0 },
+      { id: "draft", featured: true, featuredOrder: 0, published: false },
+    ];
+    const original = JSON.stringify(records);
+    assert.deepEqual(
+      homepageProjects(records).featured.map((row) => row.id),
+      ["first", "second", "old"],
+    );
+    assert.equal(JSON.stringify(records), original);
+    const { projectLinks } = await vite.ssrLoadModule(
+      "/src/features/projects/projectModel.js",
+    );
+    const links = projectLinks({
+      ...projectContent,
+      github: projectContent.repositories[0].url,
+      live: projectContent.repositories[0].url,
+    });
+    assert.equal(links.repositories.length, 2);
+    assert.equal(links.live, null);
+    const legacyProfile=projectLinks({...projectContent,github:"https://example.test/profile",live:"https://example.test/profile"});
+    assert.equal(legacyProfile.repositories.length,2);assert.equal(legacyProfile.live,null);
+    assert.equal(
+      projectLinks({ github: "https://example.test/legacy" }).repositories[0]
+        .url,
+      "https://example.test/legacy",
+    );
+    assert.equal(
+      projectLinks({
+        repositories: [{ label: "Bad", url: "javascript:alert(1)" }],
+      }).repositories.length,
+      0,
+    );
+    const { default: Study } = await vite.ssrLoadModule(
+      "/src/features/projects/ProjectCaseStudy.jsx",
+    );
+    const markup = renderToStaticMarkup(
+      React.createElement(Study, {
+        project: {
+          ...projectContent,
+          problemStatement: "<script>alert(1)</script>",
+        },
+      }),
+    );
+    assert.match(markup, /&lt;script&gt;/);
+    assert.doesNotMatch(markup, /<script>/);
+    assert.match(markup, /System &amp; database architecture/);
+    assert.match(markup, /Test device/);
+    const { default: Fields } = await vite.ssrLoadModule(
+      "/src/features/admin/ProjectContentFields.jsx",
+    );
+    const editor = renderToStaticMarkup(
+      React.createElement(Fields, {
+        values: projectContent,
+        setValues: () => {},
+      }),
+    );
+    for (const label of [
+      "Repository links",
+      "Screenshot gallery",
+      "Featured order",
+      "Problem statement",
+      "SEO title",
+    ])
+      assert.ok(editor.includes(label));
+    const { default: Media } = await vite.ssrLoadModule(
+      "/src/features/projects/ProjectMedia.jsx",
+    );
+    const gallery = renderToStaticMarkup(
+      React.createElement(Media, {
+        screenshots: projectContent.screenshots,
+        title: projectContent.title,
+      }),
+    );
+    assert.match(gallery, /Authentic image not supplied yet/);
+    assert.match(gallery, /Choose project image/);
+    assert.doesNotMatch(gallery, /<img/);
   } finally {
     await vite.close();
   }

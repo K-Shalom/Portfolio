@@ -1,3 +1,4 @@
+import { projectContent } from "./fixtures/projectContent.js";
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -240,5 +241,31 @@ test('CMS homepage metadata is authenticated, strictly validated, persisted and 
  assert.equal(edited.data.status,'In progress');
  assert.deepEqual(edited.data.nextSteps,created.data.nextSteps);
  assert.equal((await f.call(path,{method:'DELETE',token:session.token,body:{}})).status,200);
+ assert.equal(fs.readFileSync(new URL('../data_store.json',import.meta.url),'utf8'),source);
+});
+
+
+test('rich project CMS contract rejects nested mass assignment and preserves all case-study fields', async t => {
+ const f=await fixture(t), session=await f.login();
+ const before=(await f.call('/api/projects?includeDrafts=true',{token:session.token})).data;
+ const body=cmsPayload('projects',{...projectContent,unexpected:'excluded'});
+ const created=await f.call('/api/projects',{method:'POST',token:session.token,body});
+ assert.equal(created.status,201);
+ for(const [key,value] of Object.entries(body)) assert.deepEqual(created.data[key],value);
+ const endpoint='/api/projects/'+created.data.id;
+ const invalid=[{featuredOrder:-1},{featuredOrder:1.5},{developmentProgress:101},{developmentProgress:'50'},{slug:'Bad Slug'},
+ {repositories:[{label:'Bad',url:'javascript:alert(1)'}]}, {repositories:[{label:'Bad',url:'https://user:password@example.test'}]},
+ {repositories:[{label:'Bad',url:'https://example.test',admin:true}]}, {technologyGroups:[{name:'Bad',items:['OK'],private:true}]},
+ {technologyGroups:[{name:'Bad',items:[false]}]}, {keyFeatures:['x'.repeat(301)]}, {screenshots:[{title:'Bad',type:'screenshot',url:'https://example.test/image'}]},
+ {screenshots:[{title:'Bad',type:'placeholder',url:'https://example.test/image'}]}, {screenshots:[{title:'Bad',type:'screenshot',url:'data:image/png,x',alt:'Bad'}]},
+ {screenshots:[{title:'Bad',type:'unknown',url:''}]}, {documentationLinks:[{label:'Bad',url:'#'}]}];
+ for(const fields of invalid) assert.equal((await f.call(endpoint,{method:'PUT',token:session.token,body:fields})).status,400);
+ assert.deepEqual((await f.call('/api/projects')).data.find(row=>row.id===created.data.id),created.data);
+ const edited=await f.call(endpoint,{method:'PUT',token:session.token,body:cmsPayload('projects',{...created.data,title:'Updated synthetic',featuredOrder:'2',developmentProgress:'0',screenshots:[],repositories:[projectContent.repositories[1]]})});
+ assert.equal(edited.status,200);assert.equal(edited.data.developmentProgress,0);assert.equal(edited.data.featuredOrder,2);assert.deepEqual(edited.data.screenshots,[]);
+ assert.equal(edited.data.problemStatement,body.problemStatement);
+ assert.equal((await f.call(endpoint,{method:'PUT',token:session.token,body:{featuredOrder:null,developmentProgress:null}})).status,200);
+ assert.equal((await f.call(endpoint,{method:'DELETE',token:session.token,body:{}})).status,200);
+ assert.deepEqual((await f.call('/api/projects?includeDrafts=true',{token:session.token})).data,before);
  assert.equal(fs.readFileSync(new URL('../data_store.json',import.meta.url),'utf8'),source);
 });

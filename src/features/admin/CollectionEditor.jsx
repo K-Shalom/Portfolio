@@ -1,3 +1,4 @@
+import ProjectContentFields from "./ProjectContentFields";
 import { useId, useState } from "react";
 import { collectionFields } from "./collectionFields";
 import FormField from "../../components/ui/FormField";
@@ -89,6 +90,12 @@ export default function CollectionEditor({ kind, editor, runAction }) {
           values={editor.editId ? editor.editForm : editor.form}
           setValues={editor.editId ? editor.setEditForm : editor.setForm}
         />
+        {kind === "projects" && (
+          <ProjectContentFields
+            values={editor.editId ? editor.editForm : editor.form}
+            setValues={editor.editId ? editor.setEditForm : editor.setForm}
+          />
+        )}
         <div className="action-row">
           <button className="button button-primary" disabled={pending}>
             {pending

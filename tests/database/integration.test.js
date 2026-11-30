@@ -1,3 +1,4 @@
+import { projectContent } from "../fixtures/projectContent.js";
 /* global process */
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -127,6 +128,20 @@ test('real isolated PostgreSQL migration, security APIs, restart persistence and
     assert.equal((await restarted.call('admin-session', 'GET', undefined, token)).status, 401)
     for (const kind of collections) assert.deepEqual((await restarted.call(kind)).data, source[kind])
     await stop()
+  })
+  await t.test('rich project JSONB fields survive pool restart and leave the baseline intact', async () => {
+    const value={...projectContent,id:'synthetic-content-project'};
+    assert.deepEqual(await repo.create('projects',value),value);
+    const reopenedURL=new URL(root); reopenedURL.pathname=new URL(pool.options.connectionString).pathname;
+    const reopened=createPool({ DATABASE_URL: reopenedURL.toString() });
+    try {
+      const restarted=postgresRepository(reopened);
+      assert.deepEqual((await restarted.list('projects')).find(row=>row.id===value.id),value);
+      const updated=await restarted.update('projects',value.id,{developmentProgress:0,screenshots:[]});
+      assert.equal(updated.developmentProgress,0);assert.deepEqual(updated.screenshots,[]);assert.deepEqual(updated.repositories,value.repositories);
+      await restarted.remove('projects',value.id);
+    } finally {await reopened.end();}
+    assert.deepEqual(await exportDataset(pool),source);
   })
   await t.test('full snapshot exported outside repo, checksummed and restored without changing original backup', async () => {
     const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'portfolio-restore-test-'))

@@ -38,8 +38,11 @@ export default function PortfolioApp() {
       )}
       <SiteHeader hasFeatured={home.featured.length > 0} />
       <main id="main-content" tabIndex={-1}>
-        <Hero hasFeatured={home.featured.length > 0}
-          currentProject={home.building[0]} onSelectProject={openProject} />
+        <Hero
+          hasFeatured={home.featured.length > 0}
+          currentProject={home.building[0]}
+          onSelectProject={openProject}
+        />
         <ContentStatus
           loading={cms.loading}
           error={cms.error}
@@ -74,7 +77,11 @@ export default function PortfolioApp() {
         }}
       />
       {selectedProject && (
-        <ProjectDetails project={selectedProject} onClose={closeProject} />
+        <ProjectDetails
+          key={selectedProject.id}
+          project={selectedProject}
+          onClose={closeProject}
+        />
       )}
       <Suspense
         fallback={

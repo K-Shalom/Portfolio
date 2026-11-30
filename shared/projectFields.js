@@ -1,0 +1,31 @@
+// Explicit additive project contract shared by the browser and server.
+export const projectFields = Object.freeze({
+  slug: "slug",
+  summary: "long",
+  projectType: "short",
+  featuredOrder: "order",
+  developmentProgress: "progress",
+  problemStatement: "long",
+  solution: "long",
+  architecture: "content",
+  contribution: "long",
+  targetUsers: "projectList",
+  workflow: "projectList",
+  keyFeatures: "projectList",
+  hardwareComponents: "projectList",
+  challenges: "projectList",
+  futureImprovements: "projectList",
+  repositories: "links",
+  documentationLinks: "links",
+  technologyGroups: "technologyGroups",
+  screenshots: "screenshots",
+  seoTitle: "short",
+  seoDescription: "seoDescription",
+  seoImage: "url",
+});
+export const screenshotTypes = [
+  "screenshot",
+  "prototype",
+  "editorial",
+  "placeholder",
+];

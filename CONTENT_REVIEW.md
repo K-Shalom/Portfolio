@@ -1,5 +1,9 @@
 # Content verification tracker
 
+## Extended Projects CMS available — November 30, 2026
+
+Case-study, multiple-repository, featured-order and gallery fields are now admin-manageable. Actual project inventory reconciliation remains pending; no RP/attendance merge, new real project, invented screenshot or project completion claim was inserted. Missing screenshots use explicit owner-managed placeholders. Existing covers retain editorial labels; uploaded/hosted asset authenticity and sanitization remain owner content checks. Galleries reference HTTP(S) URLs; no file-upload storage service is introduced. SEO fields are stored for later route/head integration. Next content step starts with matching the nine existing projects against the19 named requirements.
+
 ## CMS content ownership correction — November 30, 2026
 
 Owner requested removal of static project-specific homepage blocks. The hardcoded RP feature, workbench/learning narrative, hero current-focus and special static case-study route are removed from rendering/source. No stored project is deleted or automatically merged, and confirmed RP documentation remains preserved. Public project details and featured/current-work selections now derive from editable CMS records. Adding new portfolio work no longer requires editing RP-specific frontend code. Admin chooses Featured / Currently building and supplies status, role and next steps. No current-work defaults are inferred for existing records.
