@@ -180,7 +180,7 @@ export function useAdminCMS(cms) {
       role: "",
       nextSteps: "",
     });
-    setStatusMsg("✓ Project published successfully!");
+    setStatusMsg(projectForm.published === false ? "✓ Project draft saved successfully!" : "✓ Project published successfully!");
   };
 
   const handleAddArticle = async (e) => {

@@ -330,6 +330,15 @@ test("CMS case study renders editable content safely, retains legacy links and o
       "SEO title",
     ])
       assert.ok(editor.includes(label));
+    const { default: Inventory } = await vite.ssrLoadModule("/src/features/admin/ProjectInventory.jsx");
+    const inventory = renderToStaticMarkup(React.createElement(Inventory, {
+      pending: false,
+      editor: { items: [{ id: "proj-7", title: "Smart Attendance System (IoT)" }] },
+    }));
+    assert.match(inventory, /Owner-confirmed identity/);
+    assert.match(inventory, /Review existing: Smart Attendance/);
+    assert.doesNotMatch(inventory, /Prepare unpublished draft/);
+    assert.equal((inventory.match(/<option /g) || []).length, 19);
     const { default: Media } = await vite.ssrLoadModule(
       "/src/features/projects/ProjectMedia.jsx",
     );

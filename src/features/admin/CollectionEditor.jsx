@@ -1,4 +1,5 @@
 import ProjectContentFields from "./ProjectContentFields";
+import ProjectInventory from "./ProjectInventory.jsx";
 import { useId, useState } from "react";
 import { collectionFields } from "./collectionFields";
 import FormField from "../../components/ui/FormField";
@@ -83,6 +84,7 @@ export default function CollectionEditor({ kind, editor, runAction }) {
   };
   return (
     <div className="cms-editor">
+      {kind === "projects" && <ProjectInventory editor={editor} pending={pending} />}
       <form onSubmit={submit}>
         <h3>{editor.editId ? "Edit record" : "Create record"}</h3>
         <Fields

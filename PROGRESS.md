@@ -1,5 +1,12 @@
 # Portfolio V2 progress
 
+## Step 2 — Project inventory reconciliation — November 30, 2026
+
+IN PROGRESS / UNDER REVIEW on PR #5. Owner confirmed proj-7 is RP Smart Attendance and proj-4 is Chattova; C++ and PHP OOP Library projects are distinct. Added an authenticated CMS inventory helper covering all19 supplied project names. It prepares editable unpublished drafts or fills empty fields of candidate records, preserves stored IDs/content/flags/metadata, and applies confirmed titles only to the two confirmed IDs. RP includes two authentic repository URLs, accurate working-software/pending-hardware status and11 explicit screenshot placeholders. No import, migration, automatic publish or database write; actual content saving/publication remains pending owner CMS review. Other identities/statuses/screenshots remain unverified; business and E-Portfolio matches are candidates only. Existing19-record baseline is not replaced by19 project templates.
+
+Owner reports real local passcode login now succeeds after configuring local Resend; no key recorded. Email visual design improvement requested and deferred to communication/UI refinement. 34 core/security/UI tests, lint, production build and client credential-pattern inspection PASS locally. GitHub/Cloudflare results reported after push; nonfatal HMR port warnings during SSR tests do not represent a failed test. Browser check only confirmed local CMS sign-in renders, not new inventory interactions. Production remains suspended; no merge.
+
+
 ## Step 1 — Extended Projects CMS — November 30, 2026
 
 IMPLEMENTED / UNDER REVIEW on existing PR #5. Shared additive project contract covers multiple labeled repositories/documentation links, featured order, type/progress/slug/summary, problem/solution/architecture/contribution, users/workflow/features/hardware/challenges/improvements, grouped technologies, screenshot galleries and SEO fields. Grouped admin controls support structured add/remove/reorder rows; all details render from records, with honest placeholders, captions/alt text, gallery selection and legacy github/live fallback. Featured sorting is stable; no inferred completion/progress. Existing IDs/order/content remain intact. Data uses existing JSONB; no SQL migration/import/recovery or production action. This completes the approved CMS step, not all19-project content work or final SEO.

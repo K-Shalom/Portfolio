@@ -1,5 +1,12 @@
 # Portfolio V2 code review
 
+## Step 2 — Inventory helper review — November 30, 2026
+
+Scoped self-review:19 owner-supplied editable starters, confirmed-ID mappings, candidate detection, safe form preparation, draft feedback, styles and validation/render regression tests. No automatic persistence, migrations, auth changes, dependencies, fabricated screenshots or new live demo. Existing prose/flags/metadata/IDs preserved; only owner-confirmed titles changed in the review form. New records explicitly unpublished; candidates include drafts. Candidate lookup is advisory, not a server uniqueness constraint. Medium fixed during verification: Windows case-insensitive module resolution confused ProjectInventory.jsx with projectInventory.js; renamed the catalog and made the component import explicit. Low fixed: reused actual centralized theme token names. Draft-save message now accurately says draft saved.
+
+No Critical/High issue identified in scoped self-review; independent approval not claimed. Tests validate every starter against strict backend schema and preserve baseline objects; render test covers all19 choices and confirmed existing-record action. 34 tests, lint/build and built-client credential-pattern check PASS. New interactive browser inventory test remains pending; existing sign-in rendering checked without email send. Production remains suspended and existing PR #5 stays open.
+
+
 ## Step 1 — Projects CMS contract and case-study editor — November 30, 2026
 
 Full scoped self-review includes shared contract, strict server types/nested-key validation, client writable conversion, grouped/structured admin editor, public details/gallery/actions, ordering and API/render/PostgreSQL tests. Medium fixed: preserve relative same-origin legacy cover assets while rejecting scheme-relative/backslash/control paths; structured repository actions take precedence over legacy github without discarding stored legacy data or inventing a live demo. Numbers are bounded integers, optional cleared values null; unknown root/nested keys and unsafe/protected-credential URLs rejected. Images require alt text; placeholders cannot carry a URL. All narratives use escaped React text, not HTML or executable diagram markup. Existing authorization, memory-only sessions,64KiB request limit, private config and failed-save errors retained.

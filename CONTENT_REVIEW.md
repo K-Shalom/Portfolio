@@ -1,5 +1,12 @@
 # Content verification tracker
 
+## Owner identity confirmation — November 30, 2026
+
+Confirmed by owner: Smart Attendance System (IoT), proj-7, is RP Smart Attendance; Local Chat App, proj-4, is Chattova. Preserve both IDs when updating. Existing C++ Library, proj-6, and specified PHP OOP Library are distinct; the PHP project must be a separate record. This supersedes pending identity questions below for those three cases only. Implementation completeness, actual screenshots and Chattova feature/technology differences still require review.
+
+All19 named projects now have editable draft starters in the authenticated CMS inventory helper. These are owner-supplied scope, not newly verified implementations or automatically saved records. Unknown statuses are explicit, four concepts stay concepts, no inferred completion percentages/live demos. Candidate detection checks private and public CMS records, known legacy IDs, exact normalized titles/slugs and structured repository URLs. This is an assistive check, not an enforceable global duplicate constraint. Actual content reconciliation/saving/publication remains in progress.
+
+
 ## Extended Projects CMS available — November 30, 2026
 
 Case-study, multiple-repository, featured-order and gallery fields are now admin-manageable. Actual project inventory reconciliation remains pending; no RP/attendance merge, new real project, invented screenshot or project completion claim was inserted. Missing screenshots use explicit owner-managed placeholders. Existing covers retain editorial labels; uploaded/hosted asset authenticity and sanitization remain owner content checks. Galleries reference HTTP(S) URLs; no file-upload storage service is introduced. SEO fields are stored for later route/head integration. Next content step starts with matching the nine existing projects against the19 named requirements.
