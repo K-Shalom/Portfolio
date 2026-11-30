@@ -160,6 +160,8 @@ All 19 named projects, all technical skill categories/items and all 16 Developer
 
 ## Phase 2 — Modular architecture and data persistence
 
+Latest owner scope: coordinate Phases 2, 3 and 4 as ONE modernization milestone from secured Phase 1A, with a stacked review Preview. Do not wait for production release. PostgreSQL migration/recovery is already implemented and is excluded from repeat work. Focus on practical frontend/backend module boundaries, centralized tokens/shared components, responsive navigation and distinctive homepage. Preserve legacy collection content/editor workflows. Broader 19-project reconciliation/CMS extensions and full case studies remain Phase 5 content work. Production release is suspended; merge only when stack dependencies and required checks permit.
+
 - **Objectives:** Establish maintainable modules and reliable persistence without data loss.
 
 - **Tasks:** Apply R2 incrementally; central API/config/errors, reusable UI boundaries, routing/lazy loading where beneficial; isolate server bootstrap/routes/services/repositories; choose persistent storage based on confirmed deployment constraints; back up, migrate and verify all data; eliminate misleading local-only admin success.

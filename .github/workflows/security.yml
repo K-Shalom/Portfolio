@@ -1,9 +1,9 @@
 name: Phase 1 security verification
 on:
   pull_request:
-    branches: [main, portfolio-v2-phase-01-security]
+    branches: [main, portfolio-v2-phase-01-security, portfolio-v2-phase-01a-neon-storage]
   push:
-    branches: [portfolio-v2-phase-01-security, portfolio-v2-phase-01a-neon-storage]
+    branches: [portfolio-v2-phase-01-security, portfolio-v2-phase-01a-neon-storage, portfolio-v2-milestone-02-04-modernization]
 permissions:
   contents: read
 jobs:
