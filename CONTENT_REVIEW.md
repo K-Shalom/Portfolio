@@ -1,5 +1,10 @@
 # Content verification tracker
 
+## Owner CMS cleanup — November 30, 2026
+
+Owner confirmed deleting jasjas (proj-1784927454107) manually in the staging CMS because it was a test record. Read-only staging SQL confirms8 total/published projects, zero project drafts and only that original project ID missing. Public health now8/3/4/3 (18 records). This is an intentional owner edit, not a migration loss or an agent deletion. Preserve original19-record source/fixtures/encrypted backups as historical recovery evidence; do not restore the deleted test record or silently rewrite backup files. Earlier19-record statements describe the prior baseline. Current content save/publication work remains pending review.
+
+
 ## Owner identity confirmation — November 30, 2026
 
 Confirmed by owner: Smart Attendance System (IoT), proj-7, is RP Smart Attendance; Local Chat App, proj-4, is Chattova. Preserve both IDs when updating. Existing C++ Library, proj-6, and specified PHP OOP Library are distinct; the PHP project must be a separate record. This supersedes pending identity questions below for those three cases only. Implementation completeness, actual screenshots and Chattova feature/technology differences still require review.

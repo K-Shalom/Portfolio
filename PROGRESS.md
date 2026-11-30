@@ -1,5 +1,10 @@
 # Portfolio V2 progress
 
+## Owner CMS cleanup — November 30, 2026
+
+Owner confirmed deleting jasjas (proj-1784927454107) manually in the staging CMS because it was a test record. Read-only staging SQL confirms8 total/published projects, zero project drafts and only that original project ID missing. Public health now8/3/4/3 (18 records). This is an intentional owner edit, not a migration loss or an agent deletion. Preserve original19-record source/fixtures/encrypted backups as historical recovery evidence; do not restore the deleted test record or silently rewrite backup files. Earlier19-record statements describe the prior baseline. Current content save/publication work remains pending review.
+
+
 ## Step 2 — Project inventory reconciliation — November 30, 2026
 
 IN PROGRESS / UNDER REVIEW on PR #5. Owner confirmed proj-7 is RP Smart Attendance and proj-4 is Chattova; C++ and PHP OOP Library projects are distinct. Added an authenticated CMS inventory helper covering all19 supplied project names. It prepares editable unpublished drafts or fills empty fields of candidate records, preserves stored IDs/content/flags/metadata, and applies confirmed titles only to the two confirmed IDs. RP includes two authentic repository URLs, accurate working-software/pending-hardware status and11 explicit screenshot placeholders. No import, migration, automatic publish or database write; actual content saving/publication remains pending owner CMS review. Other identities/statuses/screenshots remain unverified; business and E-Portfolio matches are candidates only. Existing19-record baseline is not replaced by19 project templates.
