@@ -38,11 +38,11 @@ export default function AIAssistant() {
         aria-label={isOpen ? "Close AI Assistant" : "Open AI Assistant"}
         style={{
           position: "fixed",
-          bottom: "2rem",
-          right: "2rem",
+          bottom: "calc(var(--floating-offset) + env(safe-area-inset-bottom, 0px))",
+          right: "var(--floating-offset)",
           zIndex: 9999,
-          width: "56px",
-          height: "56px",
+          width: "var(--floating-control-size)",
+          height: "var(--floating-control-size)",
           borderRadius: "50%",
           background: "var(--action-primary)",
           border: "none",
@@ -77,11 +77,11 @@ export default function AIAssistant() {
         <div
           style={{
             position: "fixed",
-            bottom: "120px",
-            right: "2rem",
+            bottom: "calc(var(--floating-offset) + var(--floating-control-size) + var(--floating-control-size) + var(--floating-control-gap) + var(--floating-control-gap) + env(safe-area-inset-bottom, 0px))",
+            right: "var(--floating-offset)",
             zIndex: 9998,
             width: "min(420px, 90vw)",
-            maxHeight: "600px",
+            maxHeight: "min(600px, calc(100dvh - 200px))",
             borderRadius: "12px",
             background: "var(--bg-surface)",
             border: "1px solid var(--accent-soft)",

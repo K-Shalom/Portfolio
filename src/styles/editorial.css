@@ -108,7 +108,7 @@
   overflow: hidden;
 }
 .selected-cover {
-  height: 280px;
+  height: 220px;
 }
 .cover-caption {
   position: absolute;
@@ -192,12 +192,12 @@
   margin-top: 0.75rem;
 }
 .project-gallery {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5rem 2rem;
 }
 .gallery-cover {
-  aspect-ratio: 1.65;
-  height: auto;
+  aspect-ratio: auto;
+  height: 200px;
 }
 .gallery-project {
   border-bottom: 1px solid var(--border-surface);
@@ -480,7 +480,7 @@
     order: 0;
   }
   .selected-cover {
-    height: 230px;
+    height: 180px;
   }
   .skills-bento {
     grid-template-columns: 1fr 1fr;
@@ -552,3 +552,25 @@
 button.selected-cover { border: 0; cursor: pointer; width: 100%; text-align: left; }
 .cms-building-project + .cms-building-project { border-top: 1px solid var(--border-surface); margin-top: 2rem; padding-top: 2rem; }
 .cms-building-project { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+
+.back-to-top {
+  position: fixed;
+  right: var(--floating-offset);
+  bottom: calc(var(--floating-offset) + var(--floating-control-size) + var(--floating-control-gap) + env(safe-area-inset-bottom, 0px));
+  width: var(--floating-control-size);
+  height: var(--floating-control-size);
+  border-radius: 50%;
+  z-index: 9997;
+  box-shadow: 0 4px 16px var(--overlay);
+}
+.back-to-top:hover { color: var(--accent-text); border-color: var(--accent-text); }
+@media (min-width: 768px) and (max-width: 1099px) {
+  .project-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery-cover { height: 180px; }
+}
+@media (max-width: 767px) {
+  .gallery-cover { height: 175px; }
+}
+
+/* Leave the footer CMS entry clear of the fixed action column. */
+.footer-bottom .admin-access { margin-inline-end: calc(var(--floating-control-size) + var(--floating-control-gap)); }

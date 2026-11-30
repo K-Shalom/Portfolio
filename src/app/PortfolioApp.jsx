@@ -1,3 +1,4 @@
+import BackToTop from "../components/layout/BackToTop";
 import { homepageProjects } from "../features/home/homeProjects";
 import { useProjectRoute } from "../features/projects/useProjectRoute";
 import { lazy, Suspense, useState } from "react";
@@ -65,6 +66,7 @@ export default function PortfolioApp() {
         </div>
         <Contact />
       </main>
+      <BackToTop />
       <SiteFooter
         onOpenAdmin={() => {
           setAdminLoaded(true);

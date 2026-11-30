@@ -12,9 +12,6 @@ export default function SiteFooter({ onOpenAdmin }) {
           <br />
           Built with purpose, in Rwanda.
         </p>
-        <a className="text-link" href="#home">
-          Back to top ↑
-        </a>
       </div>
       <nav className="footer-links" aria-label="More portfolio sections">
         <a href="#projects">All projects</a>

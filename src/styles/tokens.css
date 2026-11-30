@@ -41,6 +41,9 @@
   --radius: 6px;
   --page-width: 1240px;
   --header-height: 64px;
+  --floating-offset: clamp(1rem, 2.5vw, 2rem);
+  --floating-control-size: 56px;
+  --floating-control-gap: 12px;
   --physics-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
   --physics-ease: ease;
 }

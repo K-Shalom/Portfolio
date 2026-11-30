@@ -1,5 +1,11 @@
 # Portfolio V2 progress
 
+## Compact project images / floating Back to top — November 30, 2026
+
+IMPLEMENTED / UNDER REVIEW on PR #5: desktop archive uses three columns with 200px covers, tablet two/180px, mobile one/175px; featured covers reduced to 220px desktop / 180px mobile. Replaced footer Back to top text with a keyboard-labeled floating arrow button above the assistant, using shared offset/size/gap tokens and safe-area insets. Click returns scroll to zero and focuses main content; reduced-motion preference selects instant scrolling. Assistant panel repositioned above both buttons, bounded to viewport height; footer CMS access reserves space beside the floating column. No CMS/data/auth/backend changes.
+
+29 tests, lint/build/client credential-pattern inspection PASS. Browser1280: three columns/200px, 56px buttons aligned with12px gap, actual Back to top scrollY0/main focus; mobile390 one column/175px/no horizontal overflow. Local Vite duplicate-React cache error observed after dependency optimization; regenerated only verified node_modules/.vite cache and restarted the local server, resolving page rendering. No dependency change. Production remains suspended; no merge.
+
 ## CMS-managed homepage projects — November 30, 2026
 
 IMPLEMENTED / UNDER REVIEW on PR #5: owner requested removal of fixed RP spotlight/workbench in favor of CMS-updatable content. Removed static capstone data/case-study component and architecture/workbench copy; stored projects and master specification preserved. Featured work now uses all public CMS featured records; current work and hero focus use public currentlyBuilding flags. Empty sections hide, and navigation/hero links fall back to Projects when no featured records exist. Admin supports currentlyBuilding, status, role and nextSteps; strict explicit frontend/server field allowlists retained, existing records without fields remain compatible. No database schema/migration/content edits or production action.
