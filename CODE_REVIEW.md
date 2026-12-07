@@ -1,5 +1,10 @@
 # Portfolio V2 code review
 
+## December 7 security-check follow-up
+
+The first Step4 preview built successfully, but both CI security runs failed npm audit: cross-spawn7.0.6 (critical Windows command injection, including GHSA-ghv9-86vm-4v8m / GHSA-m6qr-m48x-3xhh / GHSA-w3gc-668g-rf8f) and minimatch11.0.9 (low cache-key issue GHSA-3924-r96c-gp9w). Both are transitive development dependencies of ESLint. Targeted npm update resolved cross-spawn7.1.2 and minimatch11.0.10 within existing dependency ranges. Only their version/resolved/integrity lock entries changed; package.json is unchanged. No force upgrade, overrides, paid service or check bypass. Clean npm ci, all38 tests, lint, build, client credential-pattern check and audit PASS with0 advisories. New CI/Preview results reported after push; the initial failed checks remain historical evidence.
+
+
 ## Step 4 — Profile/skills/journey review — December 7, 2026
 
 Scoped self-review covers master inventory, evidence-aware classification/filter model, compatibility export, reusable professional facts, About/Journey rendering and theme/responsive CSS. Medium fixed: completeness test caught omitted legacy Bootstrap; restored it without dropping any of the29 original searchable names. No arbitrary proficiency percentages; unconfirmed topics remain Not rated and proposal technologies never imply production experience. Case-insensitive query searches category, canonical topic and legacy aliases, combines classification, and does not mutate source. Native details retain keyboard behavior, search opens matching disciplines, status reports empty results, source text renders escaped. CSS uses established tokens; no dependency/backend/auth/storage changes.

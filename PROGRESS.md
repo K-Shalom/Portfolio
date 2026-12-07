@@ -1,5 +1,10 @@
 # Portfolio V2 progress
 
+## December 7 security-check follow-up
+
+The first Step4 preview built successfully, but both CI security runs failed npm audit: cross-spawn7.0.6 (critical Windows command injection, including GHSA-ghv9-86vm-4v8m / GHSA-m6qr-m48x-3xhh / GHSA-w3gc-668g-rf8f) and minimatch11.0.9 (low cache-key issue GHSA-3924-r96c-gp9w). Both are transitive development dependencies of ESLint. Targeted npm update resolved cross-spawn7.1.2 and minimatch11.0.10 within existing dependency ranges. Only their version/resolved/integrity lock entries changed; package.json is unchanged. No force upgrade, overrides, paid service or check bypass. Clean npm ci, all38 tests, lint, build, client credential-pattern check and audit PASS with0 advisories. New CI/Preview results reported after push; the initial failed checks remain historical evidence.
+
+
 ## Step 4 — Professional profile, skills and journey presentation — December 7, 2026
 
 IMPLEMENTED / UNDER REVIEW on existing PR #5. All13 master-spec disciplines and every supplied topic represented in a searchable, expandable skills inventory. Narrow owner-confirmed project/attachment topics marked Practical Experience, ongoing fingerprint integration Currently Learning, all other topics Not rated pending classification. Familiar is supported but no unsupported classification invented. Removed legacy percentage ratings; all29 old skill names remain searchable by canonical names/aliases. Added profile fact rows, centralized confirmed education/attachment/leadership facts and expanded attachment activities. No qualification awarded/senior/expert claim or fabricated dates/photos.
