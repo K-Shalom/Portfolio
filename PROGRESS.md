@@ -1,5 +1,12 @@
 # Portfolio V2 progress
 
+## Step 4 — Professional profile, skills and journey presentation — December 7, 2026
+
+IMPLEMENTED / UNDER REVIEW on existing PR #5. All13 master-spec disciplines and every supplied topic represented in a searchable, expandable skills inventory. Narrow owner-confirmed project/attachment topics marked Practical Experience, ongoing fingerprint integration Currently Learning, all other topics Not rated pending classification. Familiar is supported but no unsupported classification invented. Removed legacy percentage ratings; all29 old skill names remain searchable by canonical names/aliases. Added profile fact rows, centralized confirmed education/attachment/leadership facts and expanded attachment activities. No qualification awarded/senior/expert claim or fabricated dates/photos.
+
+Presentation and source-content step only: CMS administration of profile, skills, journey and authentic supporting assets remains pending a later admin milestone. Existing project content reconciliation remains tracked; not silently complete. No persistence, records, backups, authentication, dependency or production changes.38 tests, lint/build/client-pattern check run locally; browser isolated fixture verifies search, combined experience filter, empty result, keyboard topic expansion, attachment disclosure, light/dark and390/768/1280 width/no overflow. Final GitHub/Cloudflare evidence reported after push.
+
+
 ## Step 3 — CMS-driven case-study systems — November 30, 2026
 
 IMPLEMENTED / UNDER REVIEW on PR #5: reusable architecture timeline with explicit Working software / Integration in progress / Planned / Not verified states; accessible score meters and optional adjustable eligibility threshold; current implementation, database architecture, multi-college design, privacy and role-permission sections. All rendered content derives from CMS fields, no project-name inference or automatic public RP block. RP draft starter includes owner-supplied0/50/95/100 scores,80 default,5 architecture nodes, workflow/roles and qualified security discussion. Actual RP saving/publication and authentic screenshots remain pending CMS content review; Step2 inventory is not falsely complete.

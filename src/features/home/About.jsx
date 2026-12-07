@@ -1,3 +1,4 @@
+import { education, leadership } from "../../config/professional.js";
 export default function About() {
   return (
     <section id="about" className="about-editorial section-block wrap">
@@ -24,6 +25,11 @@ export default function About() {
             communicating and solving practical problems.
           </p>
         </div>
+        <dl className="profile-facts">
+          <div><dt>Studying</dt><dd>{education.qualification}<span>{education.institution}</span></dd></div>
+          <div><dt>Current stage</dt><dd>{education.level}<span>{education.completion}</span></dd></div>
+          <div><dt>Beyond the code</dt><dd>{leadership.role}<span>{leadership.description}</span></dd></div>
+        </dl>
         <a className="text-link" href="#journey">
           Follow my journey <span aria-hidden="true">↗</span>
         </a>

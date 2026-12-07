@@ -1,5 +1,12 @@
 # Content verification tracker
 
+## Professional content reconciliation — December 7, 2026
+
+All13 specified skills disciplines and supplied topic names now included; legacy29 names preserved through direct topics or searchable aliases. Source inventory is not a proficiency claim. Only narrow owner-confirmed RP/attachment experience classified practical; fingerprint sensors/hardware-to-API integration classified currently learning; remaining levels Not rated. Familiar remains available in the model but no unconfirmed level assigned. No production machine learning/networking expertise claimed.
+
+Education remains final year/Year3 Advanced Diploma in IT at RP Karongi, expected2027; attachment TAJYIRE Electronics/Group, Kigali, May4–June19 2026, seven weeks, with exact supplied prototype activities; Class Representative coordination retained. Central source modules support presentation, but these fields are not yet CMS-editable. Authentic attachment images/CV and remaining proficiency confirmation stay pending. Existing project records and historical backups unchanged.
+
+
 ## Case-study content controls — November 30, 2026
 
 RP starter now provides editable architecture components with working-software vs incomplete hardware labels, four supplied attendance scores,80% adjustable threshold, five role descriptions, intended workflow, current status and responsible privacy discussion. The UI is generic and consumes saved fields. No detailed database entities/relationships or implementation safeguards are invented; detailed schema remains absent pending evidence. Missing authentic screenshots remain placeholders. Existing record prose is not overwritten automatically by starter preparation. Actual saving/publication and remaining19-project content reconciliation are pending.

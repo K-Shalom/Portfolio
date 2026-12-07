@@ -1,5 +1,12 @@
 # Portfolio V2 code review
 
+## Step 4 — Profile/skills/journey review — December 7, 2026
+
+Scoped self-review covers master inventory, evidence-aware classification/filter model, compatibility export, reusable professional facts, About/Journey rendering and theme/responsive CSS. Medium fixed: completeness test caught omitted legacy Bootstrap; restored it without dropping any of the29 original searchable names. No arbitrary proficiency percentages; unconfirmed topics remain Not rated and proposal technologies never imply production experience. Case-insensitive query searches category, canonical topic and legacy aliases, combines classification, and does not mutate source. Native details retain keyboard behavior, search opens matching disciplines, status reports empty results, source text renders escaped. CSS uses established tokens; no dependency/backend/auth/storage changes.
+
+38 automated checks include all13 categories/every master topic, all29 legacy names, classifications/alias/empty filtering/source preservation and exact education/attachment facts. Isolated browser search/filter/empty/Enter expansion/disclosure and390/768/1280 layouts/no horizontal overflow observed in light/dark, no console errors at check. No production, Neon or provider writes; fixture uses historical19-record clone only. Full profile/skills/journey CMS controls remain pending, not represented as implemented. No unresolved Critical/High issue in self-review; independent approval not claimed.
+
+
 ## Step 3 — Architecture/scoring case-study review — November 30, 2026
 
 Reviewed additive shared contract, strict server nested validation, writable client conversion, structured CMS controls, dynamic presentation, responsive tokens, RP starter and tests. Scores/threshold bounded integer0–100 (threshold nullable); architecture states allowlisted, unknown nested keys rejected, arrays limited12, text bounded/React escaped. Missing fields hide visuals on legacy records; no name-based defaults, fabricated security verification or automatic data writes. Low fixed: generic structured editor now preserves numeric0 instead of displaying blank and associates labels with actual select fields; separate optional state options retain screenshot behavior. New fields persist in existing JSONB; no migration or deployment setting changed.

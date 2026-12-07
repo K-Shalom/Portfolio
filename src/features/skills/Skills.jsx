@@ -1,51 +1,71 @@
-import { skillGroups } from "../../data/skills";
+import { useState } from "react";
+import { skillGroups, skillStatuses, filterSkills } from "./skillModel.js";
 import SectionHeading from "../../components/ui/SectionHeading";
 
 export default function Skills() {
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState("All");
+  const groups = filterSkills(skillGroups, query, status);
+  const hasQuery = Boolean(query.trim());
+  const availableStatuses = skillStatuses.filter(value =>
+    skillGroups.some(group => group.skills.some(skill => skill.status === value)),
+  );
   return (
     <section id="skills" className="section-block wrap">
       <SectionHeading
         eyebrow="03 / MY TOOLKIT"
-        title={
-          <>
-            Different disciplines.
-            <br />
-            One connected approach.
-          </>
-        }
-        description="Practical experience, familiar tools and things I’m still exploring. Learning is part of the work."
+        title={<>Different disciplines.<br />One connected approach.</>}
+        description="Tools from hands-on projects and topics I’m exploring. Open a discipline to take a closer look."
       />
+      <div className="skills-controls">
+        <label className="form-field">
+          Find a tool or discipline
+          <input
+            type="search"
+            value={query}
+            onChange={event => setQuery(event.target.value)}
+            placeholder="Try Laravel, networking or ESP32"
+          />
+        </label>
+        <div className="filter-list" role="group" aria-label="Skill experience level">
+          {["All", ...availableStatuses].map(value => (
+            <button key={value} type="button" aria-pressed={status === value} onClick={() => setStatus(value)}>
+              {value}
+            </button>
+          ))}
+        </div>
+        <p className="skills-rating-note">
+          Practical Experience comes from confirmed project or attachment work.
+          Currently Learning reflects ongoing integration. Not rated topics carry no proficiency claim.
+        </p>
+      </div>
+      <p className="skills-results" role="status">
+        {groups.length
+          ? `${groups.length} ${groups.length === 1 ? "discipline" : "disciplines"} shown`
+          : "No matching skills. Try another search or experience level."}
+      </p>
       <div className="skills-bento">
-        <article className="skill-statement">
-          <span className="eyebrow">PRACTICAL EXPERIENCE</span>
-          <h3>
-            From interface
-            <br />
-            to API.
-            <br />
-            <em>And beyond.</em>
-          </h3>
-          <p>
-            React & Laravel · REST APIs
-            <br />
-            PostgreSQL & MySQL · UI/UX
-            <br />
-            Arduino & ESP32 prototyping
-          </p>
-          <a className="skill-footnote text-link" href="#projects">
-            Explore practical projects ↗
-          </a>
-        </article>
-        {skillGroups.map((group, index) => (
-          <article className="skill-module" key={group.category}>
-            <span className="module-number">0{index + 1}</span>
-            <h3>{group.category}</h3>
+        {status === "All" && !hasQuery && (
+          <article className="skill-statement">
+            <span className="eyebrow">PRACTICAL EXPERIENCE</span>
+            <h3>From interface<br />to API.<br /><em>And beyond.</em></h3>
+            <p>React & Laravel · REST APIs<br />PostgreSQL · UI/UX<br />Arduino & ESP32 prototyping</p>
+            <a className="skill-footnote text-link" href="#projects">Explore practical projects ↗</a>
+          </article>
+        )}
+        {groups.map(group => (
+          <details className="skill-module skill-discipline" key={group.category + status + query} open={hasQuery ? true : undefined}>
+            <summary>
+              <span className="module-number">{String(skillGroups.findIndex(item => item.category === group.category) + 1).padStart(2, "0")}</span>
+              <h3>{group.category}</h3>
+              <span className="skill-expand-label">Explore topics <span aria-hidden="true">⌄</span></span>
+            </summary>
             <ul>
-              {group.skills.map((skill) => (
-                <li key={skill.name}>{skill.name}</li>
+              {group.skills.map(skill => (
+                <li key={skill.name}><span>{skill.name}</span><small>{skill.status}</small></li>
               ))}
             </ul>
-          </article>
+          </details>
         ))}
       </div>
     </section>

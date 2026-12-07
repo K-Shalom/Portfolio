@@ -88,6 +88,18 @@ test("homepage tells the confirmed story and retains keyboard-accessible section
       renderToStaticMarkup(React.createElement(Skills)),
       /\d+%/,
     );
+    const skills = renderToStaticMarkup(React.createElement(Skills));
+    assert.match(skills, /Find a tool or discipline/);
+    assert.match(skills, /13 disciplines shown/);
+    assert.match(skills, /Cybersecurity/);
+    assert.match(skills, /Currently Learning/);
+    assert.match(skills, /Not rated/);
+    assert.doesNotMatch(skills, /<progress|<meter/);
+    const journey = renderToStaticMarkup(React.createElement(Journey));
+    assert.match(journey, /May 4–June 19, 2026/);
+    assert.match(journey, /TAJYIRE Electronics\/Group/);
+    assert.match(journey, /LCD 20x4 I2C/);
+    assert.match(journey, /Class Representative/);
     const articles = renderToStaticMarkup(
       React.createElement(Articles, {
         articles: [
