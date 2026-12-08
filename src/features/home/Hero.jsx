@@ -16,6 +16,7 @@ export default function Hero({ currentProject, onSelectProject, hasFeatured = tr
             {profile.heroRole}
           </p>
           <h1 id="hero-title">
+            <span className="sr-only">{profile.name} — </span>
             {profile.heroLineOne}
             <br />
             <em>{profile.heroLineTwo}</em>

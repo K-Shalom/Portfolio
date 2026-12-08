@@ -22,11 +22,13 @@ import { useCMSData } from "../hooks/useCMSData";
 import { reviewPreview } from "../config/runtime";
 import { useSiteContent } from "../features/site-content/useSiteContent.js";
 import { buildAssistantKnowledge } from '../../shared/assistantKnowledge.js';
+import { useProfileSeo } from '../features/seo/useProfileSeo.js';
 const AdminModal = lazy(() => import("../features/admin/AdminModal"));
 const AIAssistant = lazy(() => import("../features/assistant/AIAssistant"));
 export default function PortfolioApp() {
   const cms = useCMSData();
   const site = useSiteContent();
+  useProfileSeo(site.profile);
   const home = homepageProjects(cms.projects);
   const [adminOpen, setAdminOpen] = useState(false);
   const [adminLoaded, setAdminLoaded] = useState(false);

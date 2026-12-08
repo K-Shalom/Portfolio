@@ -1,5 +1,13 @@
 # Portfolio V2 code review
 
+## SEO foundation review — December 9, 2026
+
+Self-review: index template/build transform, public identity projection and runtime metadata, preview indexing safeguards, homepage semantic name, sitemap and static404. Medium defects fixed: nonexistent OG/profile placeholders, empty initial crawlable body, stale unverified lastmod and preview indexability. SEO graph uses explicit public fields, sanitized HTTP(S) links, escaped attributes/HTML and script-safe JSON; no raw CMS profile/assistant metadata, credentials, invented awards, graduation or expert claims. Existing CSP and provider-secret build guards retained; no dependency changes. Preview header emitted in the same CSP write hook to avoid write-order races.
+
+70 tests, lint/build and separate preview artifact checks pass. Actual browser metadata and public graph inspected; one canonical and no console errors. No unresolved Critical/High scoped finding. Limits: confirmed-source initial profile vs runtime CMS refresh, hash-only case studies, no indexing/ranking or rich-result validation claim, no webmaster ownership verified. Production suspended; self-review is not independent approval.
+
+Final SEO checks:70 full tests plus3 final targeted SEO tests PASS; lint/build/client-pattern check PASS, actual credential comparison206 files0 matches. No dependencies changed. Existing PR #5 is OPEN/CLEAN; no merge authorized.
+
 ## Assistant urgent UI/performance review — December 9, 2026
 
 Scoped self-review covers compact UI, transport/provider SSE framing, bounded prompt/cache/repository reads, invalidation hooks and tests. Fixed weak FAQ word-overlap false positives with conservative matching; fixed unrelated project selection in unknown follow-ups, cancelled-request stale replies, provider requests after client disconnect, and incompatible SSR icon dependency. Existing allowlisted tables/parameterization/auth/TLS remain intact; no schema or credential changes. Streams render escaped text, source labels distinguish AI/FAQ/knowledge/fallback, malformed/incomplete streams use fallback, and provider remains free-only. Cache is single-process/60s; external-instance writes may remain stale until TTL, not a shared invalidation claim. No independent human approval or real-device keyboard guarantee. See ASSISTANT_PERFORMANCE.md for actual before/after and provider timeout evidence.
