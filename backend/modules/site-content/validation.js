@@ -16,7 +16,33 @@ export function siteDocument(section, content) {
     fields(content, profileFields.map(([name]) => name), ["name"]);
     return Object.fromEntries(Object.entries(content).map(([name, value]) => {
       const type = profileFields.find(([key]) => key === name)[2];
-      return [name, type === "url" ? url(value) : type === "email" && value ? email(value) : text(value, type === "long" ? 5000 : 240, name === "name")];
+      if (name === "assistantEnabled") {
+        if (typeof value !== "boolean") fail(400, "Invalid assistant enabled status.");
+        return [name, value];
+      }
+      if (name === "assistantFaqs") {
+        const raw = text(value, 20000);
+        let faqs;
+        try { faqs = JSON.parse(raw || "[]"); } catch { fail(400, "Assistant FAQs must be valid JSON."); }
+        if (!Array.isArray(faqs) || faqs.length > 100) fail(400, "Invalid assistant FAQ list.");
+        const ids = new Set();
+        return [name, JSON.stringify(faqs.map(faq => {
+          fields(faq, ["id", "question", "answer", "alternatives", "category", "keywords", "priority", "published"], ["id", "question", "answer"]);
+          const id = text(faq.id, 128, true);
+          if (ids.has(id)) fail(400, "Duplicate assistant FAQ ID.");
+          ids.add(id);
+          if (typeof faq.published !== "boolean") fail(400, "Invalid FAQ publication status.");
+          if (!Number.isInteger(faq.priority) || faq.priority < 0 || faq.priority > 100) fail(400, "Invalid FAQ priority.");
+          return {
+            id, question: text(faq.question, 500, true), answer: text(faq.answer, 5000, true),
+            alternatives: list(optional(faq.alternatives, []), 20).map(item => text(item, 500, true)),
+            category: text(optional(faq.category, "General"), 120),
+            keywords: list(optional(faq.keywords, []), 30).map(item => text(item, 120, true)),
+            priority: faq.priority, published: faq.published,
+          };
+        }))];
+      }
+      return [name, type === "url" ? url(value) : type === "email" && value ? email(value) : text(value, type === "long" ? 5000 : type === "json" ? 20000 : 240, name === "name")];
     }));
   }
   if (section === "skills") {

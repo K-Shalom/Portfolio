@@ -14,4 +14,13 @@ export const profileFields = [
   ["educationInstitution", "Institution"], ["educationQualification", "Qualification / program"],
   ["educationLevel", "Current academic level"], ["educationCompletion", "Completion status / expected year"],
   ["leadershipRole", "Leadership role"], ["leadershipDescription", "Leadership description", "long"],
+  ["assistantEnabled", "Assistant enabled", "boolean"],
+  ["assistantName", "Assistant name"], ["assistantWelcome", "Welcome message", "long"],
+  ["assistantPersonality", "Assistant personality"], ["assistantTone", "Communication tone"],
+  ["assistantResponseLength", "Response length"], ["assistantLanguages", "Supported languages"],
+  ["assistantSuggestedQuestions", "Suggested questions (one per line)", "long"],
+  ["assistantUnrelatedResponse", "Unrelated-question response", "long"],
+  ["assistantUnknownResponse", "Unknown-answer response", "long"],
+  ["assistantFallbackResponse", "Provider-unavailable response", "long"],
+  ["assistantFaqs", "Published FAQs (JSON)", "json"],
 ];

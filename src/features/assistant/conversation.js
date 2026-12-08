@@ -20,7 +20,7 @@ export function createConversation({ request, publish, local = localAnswer }) {
       try {
         const response = await request({ message, history, language });
         if (typeof response.content !== 'string' || !response.content.trim()) throw new Error('Empty answer');
-        answer = { content: response.content.slice(0, 6000), actions: fallback.actions, source: 'ai' };
+        answer = { content: response.content.slice(0, 6000), actions: fallback.actions, source: response.source === 'faq' ? 'faq' : 'ai' };
       } catch { notice = 'fallback'; }
     }
     if (current !== generation) return false;

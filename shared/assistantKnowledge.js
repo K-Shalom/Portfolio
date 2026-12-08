@@ -14,8 +14,29 @@ export const capstoneStatus = {
 export function buildAssistantKnowledge({ projects = [], articles = [], certificates = [], events = [], profile = siteContentDefaults.profile, skills = siteContentDefaults.skills, journey = siteContentDefaults.journey, snapshot = false } = {}) {
   const biography = Object.fromEntries(['name', 'role', 'location', 'email', 'educationInstitution', 'educationQualification', 'educationLevel', 'educationCompletion', 'leadershipRole', 'leadershipDescription', 'aboutIntro', 'aboutDescription'].map(key => [key, string(profile[key], key.startsWith('about') ? 1000 : 240)]));
   for (const key of ['github', 'linkedin', 'cvUrl']) biography[key] = externalUrl(profile[key]) || '';
+  let faqs;
+  try { faqs = typeof profile.assistantFaqs === 'string' ? JSON.parse(profile.assistantFaqs || '[]') : []; } catch { faqs = []; }
   return {
     profile: biography, snapshot: Boolean(snapshot),
+    assistant: {
+      name: string(profile.assistantName || 'Shalom AI', 120),
+      enabled: profile.assistantEnabled !== false,
+      welcome: string(profile.assistantWelcome || '', 500),
+      personality: string(profile.assistantPersonality || '', 240),
+      tone: string(profile.assistantTone || '', 240),
+      responseLength: string(profile.assistantResponseLength || 'Concise', 120),
+      languages: list(profile.assistantLanguages ? profile.assistantLanguages.split(',') : ['English', 'Kinyarwanda']).slice(0, 10).map(value => string(value.trim(), 60)).filter(Boolean),
+      suggestedQuestions: list(typeof profile.assistantSuggestedQuestions === 'string' ? profile.assistantSuggestedQuestions.split(/\r?\n/) : []).slice(0, 8).map(value => string(value.trim(), 240)).filter(Boolean),
+      unrelatedResponse: string(profile.assistantUnrelatedResponse || '', 1000),
+      unknownResponse: string(profile.assistantUnknownResponse || '', 1000),
+      fallbackResponse: string(profile.assistantFallbackResponse || '', 1000),
+    },
+    faqs: list(faqs).filter(faq => faq.published !== false).slice(0, 100).map(faq => ({
+      id: string(faq.id, 128), question: string(faq.question, 500), answer: string(faq.answer, 5000),
+      alternatives: list(faq.alternatives).slice(0, 20).map(value => string(value, 500)),
+      category: string(faq.category, 120), keywords: list(faq.keywords).slice(0, 30).map(value => string(value, 120)),
+      priority: Number.isInteger(faq.priority) ? faq.priority : 0,
+    })),
     publications: [['articles', articles], ['certificates', certificates], ['events', events]].flatMap(([collection, entries]) => list(entries).filter(item => item.published !== false).slice(0, 30).map(item => ({ collection, title: string(item.title, 240), description: string(item.summary || item.description, 600), content: collection === 'articles' ? string(item.content, 1200) : '', issuer: string(item.issuer, 240), date: string(item.date || item.issueDate, 120), organization: string(item.organization, 240), role: string(item.role, 240) }))),
     skills: list(skills.groups).slice(0, 24).map(group => ({ category: string(group.category, 120), skills: list(group.skills).slice(0, 100).map(skill => ({ name: string(skill.name, 120), status: ['Practical Experience', 'Familiar', 'Currently Learning', 'Not rated'].includes(skill.status) ? skill.status : 'Not rated' })) })),
     journey: list(journey.milestones).slice(0, 30).map(item => ({ date: string(item.date, 120), title: string(item.title, 240), subtitle: string(item.subtitle), text: string(item.text, 600), activities: list(item.activities).slice(0, 8).map(activity => ({ title: string(activity.title, 120), text: string(activity.text, 240) })) })),
@@ -42,7 +63,7 @@ export function matchingProjects(knowledge, question) {
 
 export function assistantPromptKnowledge(knowledge, question) {
   const selected = [...new Set([...matchingProjects(knowledge, question), ...knowledge.projects])].slice(0, 6);
-  const result = { profile: knowledge.profile, publications: knowledge.publications, skills: knowledge.skills.map(group => ({ ...group, skills: group.skills.slice(0, 8) })), journey: knowledge.journey.slice(0, 3), projects: selected, projectTitles: knowledge.projects.map(project => project.title), capstoneContext: selected.some(isAttendance) ? capstoneStatus.en : undefined };
+  const result = { profile: knowledge.profile, assistant: knowledge.assistant, faqs: knowledge.faqs.slice(0, 20), publications: knowledge.publications, skills: knowledge.skills.map(group => ({ ...group, skills: group.skills.slice(0, 8) })), journey: knowledge.journey.slice(0, 3), projects: selected, projectTitles: knowledge.projects.map(project => project.title), capstoneContext: selected.some(isAttendance) ? capstoneStatus.en : undefined };
   // Keep valid JSON while bounding provider context; no hidden metadata or gallery payloads.
   while (JSON.stringify(result).length > 20000 && result.publications.length) result.publications.pop();
   while (JSON.stringify(result).length > 20000 && result.projects.length > 1) result.projects.pop();

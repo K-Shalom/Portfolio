@@ -5,7 +5,9 @@ import RowsEditor from "./RowsEditor";
 
 export function ProfileForm({ value, onChange }) {
   return <div className="cms-fields">
-    {profileFields.map(([name, label, type]) => <FormField key={name} label={label} type={type === "url" || type === "email" ? type : "text"} multiline={type === "long"} rows={4} value={value[name] || ""} required={name === "name"} maxLength={type === "long" ? 5000 : type === "url" ? 2048 : type === "email" ? 254 : 240} onChange={event => onChange({ ...value, [name]: event.target.value })} />)}
+    {profileFields.map(([name, label, type]) => type === "boolean"
+      ? <div className="form-field" key={name}><label><input type="checkbox" checked={value[name] !== false} onChange={event => onChange({ ...value, [name]: event.target.checked })} /> {label}</label></div>
+      : <FormField key={name} label={label} type={type === "url" || type === "email" ? type : "text"} multiline={type === "long"} rows={4} value={name === "assistantFaqs" ? (value[name] || "[]") : (value[name] || "")} required={name === "name"} maxLength={type === "long" ? 5000 : type === "url" ? 2048 : type === "email" ? 254 : name === "assistantFaqs" ? 20000 : 240} onChange={event => onChange({ ...value, [name]: event.target.value })} />)}
   </div>;
 }
 function ExperienceField({ value, onChange }) {

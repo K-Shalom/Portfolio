@@ -17,6 +17,19 @@ test('site documents reject malformed optional values, duplicate topics and unex
   assert.throws(() => validateSiteBackup({ format: 1, sections: [{ section: 'profile', revision: 0, document: { name: 'Test' } }] }));
 });
 
+test('profile documents validate assistant settings and published FAQ JSON', () => {
+  const valid = siteDocument('profile', {
+    ...siteContentDefaults.profile,
+    assistantEnabled: true,
+    assistantFaqs: JSON.stringify([{ id: 'faq-1', question: 'How to contact?', answer: 'Use the contact form.', alternatives: ['Reach Shalom'], category: 'Contact', keywords: ['email'], priority: 80, published: true }]),
+  });
+  assert.equal(valid.assistantEnabled, true);
+  assert.match(valid.assistantFaqs, /How to contact/);
+  assert.throws(() => siteDocument('profile', { ...siteContentDefaults.profile, assistantEnabled: 'yes' }));
+  assert.throws(() => siteDocument('profile', { ...siteContentDefaults.profile, assistantFaqs: '{bad json' }));
+  assert.throws(() => siteDocument('profile', { ...siteContentDefaults.profile, assistantFaqs: JSON.stringify([{ id: 'faq-1', question: 'One', answer: 'Two', published: 'yes' }]) }));
+});
+
 test('saved content changes actual public profile, education, skills, journey and optional CV rendering', async () => {
   const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
   try {

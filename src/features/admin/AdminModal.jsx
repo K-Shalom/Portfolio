@@ -3,6 +3,7 @@ import { useDialog } from "../../hooks/useDialog";
 import CollectionEditor from "./CollectionEditor";
 import SiteContentManager from "./site-content/SiteContentManager";
 import { siteSections } from "../../../shared/siteContent.js";
+import AIStudioManager from "./AIStudioManager";
 export default function AdminModal({ isOpen, onClose, cms, onSiteUpdated }) {
   const model = useAdminCMS(cms);
   const dialog = useDialog(isOpen);
@@ -109,7 +110,7 @@ export default function AdminModal({ isOpen, onClose, cms, onSiteUpdated }) {
                 role="group"
                 aria-label="CMS collection"
               >
-                {[...definitions.map(([kind]) => kind), ...siteSections].map((kind) => (
+                {[...definitions.map(([kind]) => kind), ...siteSections, "ai-studio"].map((kind) => (
                   <button
                     key={kind}
                     aria-pressed={model.activeTab === kind}
@@ -123,8 +124,8 @@ export default function AdminModal({ isOpen, onClose, cms, onSiteUpdated }) {
                 Log out
               </button>
             </div>
-            <SiteContentManager section={model.activeTab} onSaved={onSiteUpdated} />
-            {!siteSections.includes(model.activeTab) && <CollectionEditor
+            {model.activeTab === "ai-studio" ? <AIStudioManager onSaved={onSiteUpdated} /> : <SiteContentManager section={model.activeTab} onSaved={onSiteUpdated} />}
+            {!siteSections.includes(model.activeTab) && model.activeTab !== "ai-studio" && <CollectionEditor
               key={model.activeTab}
               kind={model.activeTab}
               editor={editors[model.activeTab]}

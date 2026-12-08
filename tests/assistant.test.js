@@ -59,6 +59,30 @@ test('local answers use current public records and experience levels in English/
   assert.match(localAnswer('Explain an unpublished invention', info).content, /don.t have enough information/);
 });
 
+test('AI Studio settings and published FAQs enter local/public knowledge safely', () => {
+  const info = buildAssistantKnowledge({
+    profile: {
+      name: 'Shalom',
+      assistantName: 'Shalom AI',
+      assistantEnabled: true,
+      assistantWelcome: 'Configured welcome',
+      assistantSuggestedQuestions: 'Explore projects\nDiscover skills',
+      assistantFaqs: JSON.stringify([
+        { id: 'faq-1', question: 'How can I contact you?', answer: 'Use the contact form.', alternatives: ['Get in touch'], category: 'Contact', keywords: ['email'], priority: 90, published: true },
+        { id: 'faq-2', question: 'Private draft FAQ', answer: 'Hidden', alternatives: [], category: 'Private', keywords: [], priority: 50, published: false },
+      ]),
+    },
+  });
+  assert.equal(info.assistant.name, 'Shalom AI');
+  assert.equal(info.assistant.welcome, 'Configured welcome');
+  assert.deepEqual(info.assistant.suggestedQuestions, ['Explore projects', 'Discover skills']);
+  assert.equal(info.faqs.length, 1);
+  assert.equal(localAnswer('Get in touch', info).content, 'Use the contact form.');
+  assert.doesNotMatch(JSON.stringify(info), /Private draft FAQ|Hidden/);
+  const disabled = buildAssistantKnowledge({ profile: { assistantEnabled: false } });
+  assert.equal(disabled.assistant.enabled, false);
+});
+
 test('clear chat discards in-flight replies, permits a new request and prevents duplicate sends', async () => {
   let state, calls = 0; const resolve = [];
   const chat = createConversation({ publish: value => { state = value; }, request: () => { calls++; return new Promise(done => resolve.push(done)); } });

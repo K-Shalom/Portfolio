@@ -1,5 +1,13 @@
 # Portfolio V2 code review
 
+## AI Studio practical implementation review — December 8, 2026
+
+Scoped review: AI Studio CMS UI, profile-document settings/FAQ validation, shared public knowledge projection, server FAQ retrieval/status tracking, assistant UI rendering and conversation source labels.
+
+No unresolved Critical/High scoped finding. Medium fixes: FAQ JSON is now strictly validated, published-only FAQs enter public/local knowledge, assistant enablement is checked server-side and client-side, and stale/draft knowledge remains excluded. Unanswered questions are redacted and capped in memory; no conversation transcript is persisted. Existing provider controls, bounded context/history/output, server-only credentials and free-model policy remain unchanged. No database migration was introduced.
+
+Review limitations: PDF/DOCX import, dedicated knowledge/FAQ PostgreSQL tables, persistent analytics, French language support, streaming/retry and independent browser approval remain outside this implementation. Browser viewport and native-device testing were not performed in this pass.
+
 ## Step 9 correction review — December 8, 2026
 
 Scoped self-review: assistant UI/CSS, shared knowledge projection, conversation/fallback, backend prompt, app wiring and regression tests. Medium usability defect: natural contact paraphrases fell through to unknown; fixed and regression-tested including the owner screenshot typo. Medium usability defect: cramped modeless popup; replaced with responsive native modal and verified focus restoration, both themes and embedded390/768 widths. Follow-up history now reaches local resolver; actual public article schema summary/content fields used.

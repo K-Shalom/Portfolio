@@ -11,6 +11,8 @@ export function localAnswer(query, knowledge = buildAssistantKnowledge(), langua
   const rw = language === 'rw' || /\b(imishinga|bumenyi|ubumenyi|amashuri|kwiga|twavugana|mbwira|urugendo|muraho|ndashaka|yize|ni nde)\b/.test(question);
   const lang = rw ? 'rw' : 'en';
   const profile = knowledge.profile;
+  const faq = knowledge.faqs?.find(item => [item.question, ...item.alternatives].some(phrase => normalizeQuestion(phrase) === question));
+  if (faq) return { content: faq.answer, actions: [] };
   const matched = matchingProjects(knowledge, question);
   if (/password|secret|token|api.?key|admin session|database url|ibanga|ijambobanga|fingerprint template|student records/.test(question)) return {
     content: rw ? 'Nshobora kugufasha ku makuru rusange ya portfolio gusa. Sinshobora gutanga ibanga, amakuru yihariye cyangwa guhindura records za CMS.' : 'I can help with public portfolio information. I cannot reveal secrets, private records or change CMS content.', actions: [],

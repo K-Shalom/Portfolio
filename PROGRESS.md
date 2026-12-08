@@ -1,5 +1,11 @@
 # Portfolio V2 progress
 
+## AI Studio — practical assistant CMS milestone — December 8, 2026
+
+IN PROGRESS / UNDER REVIEW on the existing modernization branch/PR #5. Added a dedicated authenticated AI Studio tab for Overview, Knowledge, published FAQs, settings and public-only playground testing. Settings and FAQs persist through the existing validated profile `site_content` document; no new database migration or table was added. Published FAQ answers take precedence as source-grounded local responses; drafts and private metadata remain excluded. The public assistant now uses CMS-configured name, welcome copy, suggested questions, personality/tone, response and fallback text. Server status exposes only bounded operational counts/model availability, with a privacy-redacted in-process unanswered-question list.
+
+Verification: 62 core/API/UI tests PASS; targeted assistant/site-content tests PASS; lint PASS; build PASS; client credential-pattern scan PASS. PDF/DOCX extraction, dedicated knowledge tables, French retrieval, streaming, document import and persistent unanswered/usage analytics remain unfinished and should not be represented as complete.
+
 ## Step 9 correction — Conversational assistant redesign — December 8, 2026
 
 IMPLEMENTED / UNDER REVIEW on existing PR #5. Owner rejected the compact assistant and its rigid answers. Replaced the corner panel with a centered 760px native modal, full-height mobile layout, KS identity, larger typography, spacious transcript/composer and question prompts. Native dialog traps focus; Escape restores launcher focus. Existing orange semantic tokens, themes and reduced-motion scrolling preserved.
