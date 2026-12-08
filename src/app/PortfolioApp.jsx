@@ -20,10 +20,12 @@ import Events from "../features/events/Events";
 import Contact from "../features/contact/Contact";
 import { useCMSData } from "../hooks/useCMSData";
 import { reviewPreview } from "../config/runtime";
+import { useSiteContent } from "../features/site-content/useSiteContent.js";
 const AdminModal = lazy(() => import("../features/admin/AdminModal"));
 const AIAssistant = lazy(() => import("../features/assistant/AIAssistant"));
 export default function PortfolioApp() {
   const cms = useCMSData();
+  const site = useSiteContent();
   const home = homepageProjects(cms.projects);
   const [adminOpen, setAdminOpen] = useState(false);
   const [adminLoaded, setAdminLoaded] = useState(false);
@@ -40,20 +42,21 @@ export default function PortfolioApp() {
       <SiteHeader hasFeatured={home.featured.length > 0} />
       <main id="main-content" tabIndex={-1}>
         <Hero
+          profile={site.profile}
           hasFeatured={home.featured.length > 0}
           currentProject={home.building[0]}
           onSelectProject={openProject}
         />
         <ContentStatus
           loading={cms.loading}
-          error={cms.error}
-          onRetry={cms.refreshAll}
+          error={cms.error || site.error}
+          onRetry={() => { void cms.refreshAll(); void site.refresh(); }}
         />
         <FeaturedWork projects={cms.projects} onSelect={openProject} />
-        <About />
-        <Skills />
+        <About content={site.profile} />
+        <Skills groups={site.skills.groups} />
         <CurrentlyBuilding projects={cms.projects} onSelect={openProject} />
-        <Journey />
+        <Journey content={site.journey} />
         <ProjectGallery projects={cms.projects} onSelect={openProject} />
         <DeveloperLab projects={cms.projects} onSelect={openProject} />
         <div className="legacy-content">
@@ -69,10 +72,11 @@ export default function PortfolioApp() {
             events={cms.events.filter((item) => item.published !== false)}
           />
         </div>
-        <Contact />
+        <Contact profile={site.profile} />
       </main>
       <BackToTop />
       <SiteFooter
+        profile={site.profile}
         onOpenAdmin={() => {
           setAdminLoaded(true);
           setAdminOpen(true);
@@ -95,6 +99,7 @@ export default function PortfolioApp() {
         <AIAssistant />
         {adminLoaded && (
           <AdminModal
+            onSiteUpdated={site.refresh}
             isOpen={adminOpen}
             onClose={() => setAdminOpen(false)}
             cms={cms}

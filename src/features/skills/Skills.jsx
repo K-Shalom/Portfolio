@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { skillGroups, skillStatuses, filterSkills } from "./skillModel.js";
+import { skillGroups as defaultSkillGroups, skillStatuses, filterSkills } from "./skillModel.js";
 import SectionHeading from "../../components/ui/SectionHeading";
 
-export default function Skills() {
+export default function Skills({ groups: skillGroups = defaultSkillGroups }) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("All");
   const groups = filterSkills(skillGroups, query, status);
+  const practicalTools = [...new Set(skillGroups.flatMap(group => group.skills).filter(skill => skill.status === "Practical Experience").map(skill => skill.name))].slice(0, 8);
   const hasQuery = Boolean(query.trim());
   const availableStatuses = skillStatuses.filter(value =>
     skillGroups.some(group => group.skills.some(skill => skill.status === value)),
@@ -36,7 +37,7 @@ export default function Skills() {
         </div>
         <p className="skills-rating-note">
           Practical Experience comes from confirmed project or attachment work.
-          Currently Learning reflects ongoing integration. Not rated topics carry no proficiency claim.
+          Currently Learning reflects ongoing study and integration. Not rated topics carry no proficiency claim.
         </p>
       </div>
       <p className="skills-results" role="status">
@@ -45,11 +46,11 @@ export default function Skills() {
           : "No matching skills. Try another search or experience level."}
       </p>
       <div className="skills-bento">
-        {status === "All" && !hasQuery && (
+        {status === "All" && !hasQuery && practicalTools.length > 0 && (
           <article className="skill-statement">
             <span className="eyebrow">PRACTICAL EXPERIENCE</span>
             <h3>From interface<br />to API.<br /><em>And beyond.</em></h3>
-            <p>React & Laravel · REST APIs<br />PostgreSQL · UI/UX<br />Arduino & ESP32 prototyping</p>
+            <p>{practicalTools.join(" · ")}</p>
             <a className="skill-footnote text-link" href="#projects">Explore practical projects ↗</a>
           </article>
         )}

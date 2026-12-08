@@ -1,21 +1,6 @@
 import SectionHeading from "../../components/ui/SectionHeading";
-import { education, attachment, leadership } from "../../config/professional.js";
-const milestones = [
-  {
-    date: "NOW → 2027",
-    title: "Learning, building, connecting the dots.",
-    subtitle: `${education.institution} · ${education.qualification}`,
-    text: `${education.level}. ${education.completion}. Continuing practical software and hardware work.`,
-  },
-  {
-    date: "MAY — JUN 2026",
-    title: "Taking ideas off the screen.",
-    subtitle: `${attachment.organization} · ${attachment.location}`,
-    text: `${attachment.duration} of industrial attachment, ${attachment.dates}. Practical hardware and software prototyping.`,
-    activities: attachment.activities,
-  },
-];
-export default function Journey() {
+import { siteContentDefaults } from "../site-content/defaults.js";
+export default function Journey({ content = siteContentDefaults.journey }) {
   return (
     <section id="journey" className="section-block wrap journey-section">
       <SectionHeading
@@ -30,19 +15,19 @@ export default function Journey() {
         description="The experiences shaping how I approach technology, collaboration and practical problem-solving."
       />
       <ol className="journey-list">
-        {milestones.map((item) => (
-          <li key={item.date}>
+        {content.milestones.map((item, index) => (
+          <li key={index}>
             <span className="journey-date">{item.date}</span>
             <div>
               <h3>{item.title}</h3>
               <p className="journey-subtitle">{item.subtitle}</p>
               <p className="muted">{item.text}</p>
-              {item.activities && <details className="attachment-details"><summary>Explore the practical work</summary><dl>{item.activities.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl></details>}
+              {item.activities?.length > 0 && <details className="attachment-details"><summary>Explore the practical work</summary><dl>{item.activities.map(({title, text}, i) => <div key={i}><dt>{title}</dt><dd>{text}</dd></div>)}</dl></details>}
             </div>
           </li>
         ))}
       </ol>
-      <aside className="journey-leadership"><p className="eyebrow">ALONGSIDE MY STUDIES</p><h3>{leadership.role}</h3><p>{leadership.description}</p></aside>
+      {(content.leadershipRole || content.leadershipDescription) && <aside className="journey-leadership"><p className="eyebrow">ALONGSIDE MY STUDIES</p><h3>{content.leadershipRole}</h3><p>{content.leadershipDescription}</p></aside>}
     </section>
   );
 }

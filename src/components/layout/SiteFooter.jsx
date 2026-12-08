@@ -1,6 +1,7 @@
-import { profile } from "../../config/profile";
+import { profile as defaultProfile } from "../../config/profile";
+import { externalUrl } from "../../utils/urls.js";
 
-export default function SiteFooter({ onOpenAdmin }) {
+export default function SiteFooter({ onOpenAdmin, profile = defaultProfile }) {
   return (
     <footer className="site-footer wrap">
       <div className="footer-top">
@@ -19,12 +20,12 @@ export default function SiteFooter({ onOpenAdmin }) {
         <a href="#articles">Articles</a>
         <a href="#certificates">Certifications</a>
         <a href="#events">Events</a>
-        <a href={profile.github} target="_blank" rel="noreferrer">
+        {externalUrl(profile.github) && <a href={externalUrl(profile.github)} target="_blank" rel="noreferrer">
           GitHub ↗
-        </a>
-        <a href={profile.linkedin} target="_blank" rel="noreferrer">
+        </a>}
+        {externalUrl(profile.linkedin) && <a href={externalUrl(profile.linkedin)} target="_blank" rel="noreferrer">
           LinkedIn ↗
-        </a>
+        </a>}
       </nav>
       <div className="footer-bottom">
         <p>

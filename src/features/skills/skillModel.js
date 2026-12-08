@@ -1,6 +1,6 @@
 import { skillInventory } from "../../data/skillInventory.js";
 
-export const skillStatuses = ["Practical Experience", "Familiar", "Currently Learning", "Not rated"];
+export { skillStatuses } from "../../../shared/siteContent.js";
 // Classifications are limited to owner-confirmed RP work and attachment facts.
 const practical = new Set(["React", "Laravel", "PHP", "PostgreSQL", "REST API development", "Arduino", "ESP32", "RFID RC522", "SIM800L GSM", "FC-28 soil moisture sensor", "Servo motors", "Relay modules", "Sensor data collection", "WebSocket communication"]);
 const learning = new Set(["Hardware-to-API integration", "R307 fingerprint sensor", "AS608 fingerprint sensor"]);

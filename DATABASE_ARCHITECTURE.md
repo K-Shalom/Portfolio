@@ -1,5 +1,9 @@
 # Phase 1A database architecture
 
+## Professional content extension — December 8, 2026
+
+Explicit migration002 adds portfolio.site_content(section PK allowlisted profile/skills/journey, document JSONB object, revision positive integer, updated_at). Existing four collection tables/order/counts and migration001 are unchanged. No startup migration/import. New backend requires001+002. Updates use revision-conditional SQL; first Save inserts only if absent, stale writes409. Runtime needs SELECT/INSERT/UPDATE only, no DELETE/DDL/migration writes. Public validated documents are immediately published on explicit admin Save; no draft/private fields belong here. Empty sections use explicit frontend defaults without claiming administrative persistence. Additive staging migration/grants verified; production not changed.
+
 ## Lab records reuse projects — December 8, 2026
 
 Lab presentation uses additive project JSONB fields labEntry (boolean), labCategory (fixed taxonomy), codeLanguage/codeSnippet and lessonsLearned. Existing repository ordering, IDs, transactions, grants, migrations and backups unchanged. No new collection/table/startup import. Existing secured project CRUD manages entries; old records without labEntry are excluded from Lab but remain in the project archive. Synthetic rich-field API and isolated PostgreSQL CI fixture cover the extended payload.

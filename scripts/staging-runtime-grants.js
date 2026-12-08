@@ -14,6 +14,7 @@ try {
       await transaction(migrationPool, async client => {
         await client.query('GRANT USAGE ON SCHEMA portfolio TO portfolio_staging_app')
         await client.query('GRANT SELECT, INSERT, UPDATE, DELETE ON portfolio.projects, portfolio.articles, portfolio.certificates, portfolio.events TO portfolio_staging_app')
+        await client.query('GRANT SELECT, INSERT, UPDATE ON portfolio.site_content TO portfolio_staging_app')
         await client.query('GRANT SELECT ON portfolio.schema_migrations TO portfolio_staging_app')
         await client.query('GRANT USAGE ON ALL SEQUENCES IN SCHEMA portfolio TO portfolio_staging_app')
       })
@@ -31,6 +32,8 @@ try {
       tables.push(kind)
     }
     if (!schema.usage || schema.create || !schema.migrations_read || schema.migrations_write) throw new Error('Unsafe or incomplete runtime schema privileges.')
+    const { rows: [site] } = await pool.query("SELECT has_table_privilege(current_user, 'portfolio.site_content', 'SELECT') AND has_table_privilege(current_user, 'portfolio.site_content', 'INSERT') AND has_table_privilege(current_user, 'portfolio.site_content', 'UPDATE') AS write, has_table_privilege(current_user, 'portfolio.site_content', 'DELETE') AS delete")
+    if (!site.write || site.delete) throw new Error('Unsafe or incomplete site-content privileges.')
     console.log(JSON.stringify({ runtimeCollectionsVerified: tables, schemaUsage: true, schemaCreate: false, migrationTableRead: true, migrationTableWrite: false }))
   } finally { await pool.end() }
 } catch {

@@ -4,8 +4,42 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { createApp, configuration } from '../server.js'
 import { cmsPayload } from '../src/services/cmsPayload.js'
+import { siteContentDefaults } from '../src/features/site-content/defaults.js'
+import { siteDocument } from '../backend/modules/site-content/validation.js'
 
 const source = fs.readFileSync(new URL('../data_store.json', import.meta.url), 'utf8')
+test('profile skills and journey require authorization, reject stale/invalid writes and preserve existing collections', async t => {
+ const f=await fixture(t),session=await f.login();
+ const before=(await f.call('/api/projects?includeDrafts=true',{token:session.token})).data;
+ assert.equal((await f.call('/api/admin/site-content')).status,401);
+ for(const section of ['profile','skills','journey']) {
+   const content=siteContentDefaults[section];
+   assert.equal((await f.call('/api/admin/site-content/'+section,{method:'PUT',body:{revision:0,content}})).status,401);
+   const first=await f.call('/api/admin/site-content/'+section,{method:'PUT',token:session.token,body:{revision:0,content}});
+   assert.equal(first.status,200);assert.equal(first.data.revision,1);
+   assert.deepEqual(first.data.document,siteDocument(section,content));
+   assert.equal((await f.call('/api/admin/site-content/'+section,{method:'PUT',token:session.token,body:{revision:0,content}})).status,409);
+   const updated=await f.call('/api/admin/site-content/'+section,{method:'PUT',token:session.token,body:{revision:1,content}});
+   assert.equal(updated.data.revision,2);
+   assert.deepEqual((await f.call('/api/site-content')).data[section],updated.data.document);
+ }
+ for(const [section,content] of [
+   ['profile',{name:'Valid',RESEND_API_KEY:'rejected'}],['profile',{name:'Valid',cvUrl:'javascript:alert(1)'}],
+   ['skills',{groups:[{category:'Test',skills:[{name:'Test',status:'Expert',aliases:[]}]}]}],
+   ['skills',{groups:[{category:'Test',skills:[{name:'Test',status:'Not rated',level:100}]}]}],
+   ['journey',{milestones:[{date:'Now',title:'Test',privateKey:'rejected'}]}],
+ ]) assert.equal((await f.call('/api/admin/site-content/'+section,{method:'PUT',token:session.token,body:{revision:2,content}})).status,400);
+ assert.equal((await f.call('/api/admin/site-content/profile',{method:'PUT',token:session.token,body:{revision:-1,content:{name:'Test'}}})).status,400);
+ assert.deepEqual((await f.call('/api/projects?includeDrafts=true',{token:session.token})).data,before);
+ assert.equal((await f.call('/api/logout',{method:'POST',token:session.token,body:{}})).status,200);
+ assert.equal((await f.call('/api/admin/site-content',{token:session.token})).status,401);
+});
+test('failed site-content persistence never reports a saved profile or substitutes a local write', async t => {
+ const f=await fixture(t,{persist:()=>{throw new Error('PRIVATE_STORAGE_FAILURE')}}),session=await f.login();
+ const failed=await f.call('/api/admin/site-content/profile',{method:'PUT',token:session.token,body:{revision:0,content:{name:'Synthetic'}}});
+ assert.equal(failed.status,500);assert.ok(!JSON.stringify(failed.data).includes('PRIVATE_STORAGE_FAILURE'));
+ assert.equal((await f.call('/api/site-content')).data.profile,null);
+});
 for (const kind of ['projects', 'articles', 'certificates', 'events']) {
   test(`actual stored ${kind}: supported form payloads create/edit/delete without losing metadata`, async t => {
     const f = await fixture(t), session = await f.login()

@@ -821,3 +821,11 @@ button.selected-cover {
   .lab-experiment { grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.75rem; }
   .lab-image { grid-column: 2; height: 160px; }
 }
+
+.site-content-editor { max-width: 100%; }
+.site-content-editor > p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.8; margin-block: 1rem; }
+.site-content-editor > form > fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.site-content-editor select { width: 100%; padding: 0.75rem; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-surface); }
+.site-rows .site-rows { padding-left: 0.75rem; border-left: 1px solid var(--border-surface); }
+.site-content-editor .cms-fields { margin-block: 1rem; }
+.about-columns p { white-space: pre-line; }

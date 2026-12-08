@@ -1,7 +1,9 @@
 import { useAdminCMS } from "./useAdminCMS";
 import { useDialog } from "../../hooks/useDialog";
 import CollectionEditor from "./CollectionEditor";
-export default function AdminModal({ isOpen, onClose, cms }) {
+import SiteContentManager from "./site-content/SiteContentManager";
+import { siteSections } from "../../../shared/siteContent.js";
+export default function AdminModal({ isOpen, onClose, cms, onSiteUpdated }) {
   const model = useAdminCMS(cms);
   const dialog = useDialog(isOpen);
   if (!isOpen) return null;
@@ -107,7 +109,7 @@ export default function AdminModal({ isOpen, onClose, cms }) {
                 role="group"
                 aria-label="CMS collection"
               >
-                {definitions.map(([kind]) => (
+                {[...definitions.map(([kind]) => kind), ...siteSections].map((kind) => (
                   <button
                     key={kind}
                     aria-pressed={model.activeTab === kind}
@@ -121,12 +123,13 @@ export default function AdminModal({ isOpen, onClose, cms }) {
                 Log out
               </button>
             </div>
-            <CollectionEditor
+            <SiteContentManager section={model.activeTab} onSaved={onSiteUpdated} />
+            {!siteSections.includes(model.activeTab) && <CollectionEditor
               key={model.activeTab}
               kind={model.activeTab}
               editor={editors[model.activeTab]}
               runAction={model.runAction}
-            />
+            />}
           </>
         )}
       </div>

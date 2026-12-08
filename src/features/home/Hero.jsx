@@ -1,28 +1,27 @@
-import { profile } from "../../config/profile";
+import { siteContentDefaults } from "../site-content/defaults.js";
+import { externalUrl } from "../../utils/urls.js";
 
-export default function Hero({ currentProject, onSelectProject, hasFeatured = true }) {
+export default function Hero({ currentProject, onSelectProject, hasFeatured = true, profile = siteContentDefaults.profile }) {
   return (
     <section id="home" className="hero wrap" aria-labelledby="hero-title">
       <div className="hero-intro">
-        <span className="eyebrow">SHALOM KUBWIMBABAZI / PORTFOLIO</span>
+        <span className="eyebrow">{profile.name.toUpperCase()} / PORTFOLIO</span>
         <span className="location-label">
-          Based in Rwanda <span aria-hidden="true">↗</span>
+          Based in {profile.location} <span aria-hidden="true">↗</span>
         </span>
       </div>
       <div className="hero-composition">
         <div className="hero-copy">
           <p className="hero-role">
-            Full-stack development · UI/UX · Connected systems
+            {profile.heroRole}
           </p>
           <h1 id="hero-title">
-            Good ideas.
+            {profile.heroLineOne}
             <br />
-            <em>Useful software.</em>
+            <em>{profile.heroLineTwo}</em>
           </h1>
           <p className="hero-description">
-            I’m Shalom, a developer and final-year IT student in Rwanda. I bring
-            interfaces, APIs and connected hardware together to solve practical
-            problems.
+            {profile.heroIntro}
           </p>
           <div className="action-row">
             <a href={hasFeatured ? "#featured" : "#projects"} className="button button-primary">
@@ -31,30 +30,31 @@ export default function Hero({ currentProject, onSelectProject, hasFeatured = tr
             <a href="#contact" className="button button-secondary">
               Let’s talk <span aria-hidden="true">→</span>
             </a>
+            {externalUrl(profile.cvUrl) && <a className="text-link" href={externalUrl(profile.cvUrl)} target="_blank" rel="noreferrer">View CV ↗</a>}
           </div>
           <div className="hero-socials">
-            <a href={profile.github} target="_blank" rel="noreferrer">
+            {externalUrl(profile.github) && <a href={externalUrl(profile.github)} target="_blank" rel="noreferrer">
               GitHub ↗
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            </a>}
+            {externalUrl(profile.linkedin) && <a href={externalUrl(profile.linkedin)} target="_blank" rel="noreferrer">
               LinkedIn ↗
-            </a>
+            </a>}
             <span>Software + design + connected systems</span>
           </div>
         </div>
         <aside className="hero-aside" aria-label="A little about me">
           <div className="portrait-frame">
             <span className="portrait-caption">
-              DEVELOPER. DESIGNER. ALWAYS LEARNING.
+              {profile.role}
             </span>
             <img
-              src="/profile.jpeg"
-              alt="Shalom Kubwimbabazi"
+              src={externalUrl(profile.portraitUrl) || "/profile.jpeg"}
+              alt={profile.name}
               width="480"
               height="480"
               fetchPriority="high"
             />
-            <span className="portrait-index">SHALOM K. / RWANDA</span>
+            <span className="portrait-index">{profile.name} / {profile.location}</span>
           </div>
           {currentProject && (
             <div className="hero-note">

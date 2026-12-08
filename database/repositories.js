@@ -1,4 +1,5 @@
 import { HttpError } from '../security/controls.js'
+import { siteContentRepository, memorySiteContent } from './siteContent.js'
 
 export const collections = Object.freeze(['projects', 'articles', 'certificates', 'events'])
 export function table(kind) {
@@ -7,10 +8,12 @@ export function table(kind) {
 }
 export function postgresRepository(pool) {
   return {
+    ...siteContentRepository(pool),
     async ready() {
       const result = await pool.query("SELECT version FROM portfolio.schema_migrations ORDER BY version")
-      if (!result.rows.some(row => row.version === '001')) throw new Error('Database migrations are required.')
+      if (!['001', '002'].every(version => result.rows.some(row => row.version === version))) throw new Error('Database migrations are required.')
       for (const kind of collections) await pool.query(`SELECT id FROM ${table(kind)} LIMIT 0`)
+      await pool.query('SELECT section FROM portfolio.site_content LIMIT 0')
     },
     async list(kind, drafts = false) {
       const result = await pool.query(`SELECT document FROM ${table(kind)} WHERE ($1::boolean OR published) ORDER BY position DESC`, [drafts])
@@ -42,6 +45,7 @@ export function memoryRepository(data, persist = () => {}) {
   let db = structuredClone(data)
   function save(kind, values) { const next = { ...db, [kind]: values }; persist(next); db = next }
   return {
+    ...memorySiteContent(() => persist(db)),
     list: async (kind, drafts = false) => structuredClone(db[kind].filter(item => drafts || item.published !== false)),
     create: async (kind, value) => { save(kind, [value, ...db[kind]]); return structuredClone(value) },
     update: async (kind, id, fields) => {

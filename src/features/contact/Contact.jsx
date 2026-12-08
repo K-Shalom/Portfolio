@@ -1,7 +1,8 @@
-import { profile } from "../../config/profile";
+import { profile as defaultProfile } from "../../config/profile";
+import { externalUrl } from "../../utils/urls.js";
 import { useContactForm } from "./useContactForm";
 import FormField from "../../components/ui/FormField";
-export default function Contact() {
+export default function Contact({ profile = defaultProfile }) {
   const { values, state, change, submit } = useContactForm();
   return (
     <section id="contact" className="section-block contact-section wrap">
@@ -25,7 +26,7 @@ export default function Contact() {
             ["linkedin", "LinkedIn"],
             ["instagram", "Instagram"],
             ["whatsapp", "WhatsApp"],
-          ].map(([key, label]) => (
+          ].filter(([key]) => externalUrl(profile[key])).map(([key, label]) => (
             <a key={key} href={profile[key]} target="_blank" rel="noreferrer">
               {label} ↗
             </a>

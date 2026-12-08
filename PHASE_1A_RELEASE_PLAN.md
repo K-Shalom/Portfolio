@@ -1,5 +1,9 @@
 # Phase 1A controlled production release plan — preparation only
 
+## Later professional-content CMS prerequisite — December 8, 2026
+
+Production release remains SUSPENDED. When separately authorized, the modernization backend requires explicit migration002 in addition to unchanged001 BEFORE startup, followed by SELECT/INSERT/UPDATE on portfolio.site_content for the limited production runtime role. Do not grant DELETE, schema CREATE or migration writes. Back up/verify both collections and site content per DATA_BACKUP_AND_RECOVERY.md before the existing backend-first procedure. New table is additive; rolling back application code must preserve it and any saved content rather than dropping it. No new credentials, paid resources or automatic startup import are needed. Only staging has received this migration/grants; this paragraph authorizes no production action.
+
 ## Current decision and authorization
 
 **CURRENT OWNER PRIORITY — RELEASE SUSPENDED:** preserve the production checkpoint and all resources/backups/PRs; stop requesting credentials. Development continues from secured Phase 1A in a separate combined Phases 2–4 milestone. Cloudflare production auto-deploy remains Disabled, Render Off, Portfolio Pages build_type workflow; no release deployment occurred. New Neon Free production project/roles exist but authentication/migration/import were not completed. Resume release only when the redesigned candidate is ready and the owner resumes it. Earlier authorization/execution notes below remain historical evidence, not instructions to continue production now.

@@ -1,5 +1,15 @@
 # Portfolio V2 progress
 
+## Step 6 — Editable professional content — December 8, 2026
+
+IMPLEMENTED / UNDER REVIEW on existing modernization branch/PR #5. Authenticated profile, skills and journey editors manage hero/about copy, education, leadership, public contact/social links, hosted portrait/CV URLs, experience classifications, topic aliases, ordered milestones and activities. Explicit Save publishes a section; unsaved edits remain in memory across CMS tabs and are discarded on close/logout/reload. Strict allowlists and optimistic revisions reject unknown fields and stale overwrites. No automatic content import/publication.
+
+Additive migration002 applied to verified Neon STAGING only after private backup and local PostgreSQL tests. Runtime has SELECT/INSERT/UPDATE on site_content, no DELETE/schema CREATE/migration writes. Before/after legacy data identical:8/3/4/3, canonical a4d0f8920299a8cc09dec055853549a7ee117e8a0bc1493def3965ba997b1a05. Both exclusive backups are outside Git/public assets under private PortfolioBackups/cms-content-9cd67f263c0e484ab0a5e5658ad8efd0. New sections remain empty until owner Save. Historical19-record encrypted backup preserved.
+
+45 core/API/UI tests and10 real isolated LOCAL PostgreSQL assertions PASS; lint/build/client-pattern/audit0 PASS. Remote disposable Neon tests encountered connection/query timeouts and ECONNRESET, not passed. Later staging preflight/migration/grants/export/verification succeeded. Browser mock profile save/CV/public display, unsaved tab retention, skill edit/classification/save/search, journey edit/add activity/save/reopen/reload and logout PASS; historical clone checksum9/3/4/3 unchanged. Mock process stopped to discard synthetic metadata. Fixed hundreds of hidden editor inputs by mounting only expanded rows. Desktop light/dark observed; mobile/tablet editor checks pending. Local app restarted:localhost:3000 health8/3/4/3 and empty site response verified. No production changes, merge, paid services, dependencies or real mail/AI sends. GitHub/Preview evidence reported after push; production remains suspended.
+
+Next: owner authentic content review, remaining project inventory saving/publication, actual screenshots and pending responsive checks. These remain unfinished, not silently completed.
+
 ## Step 5 — Developer Lab — December 8, 2026
 
 IMPLEMENTED / UNDER REVIEW on PR #5. Added dedicated Lab navigation and editorial experiment gallery, all16 required categories, search across titles/topics/lessons, honest empty/image-missing states and existing shareable project details. Lab entries reuse existing secured project records through an explicit labEntry flag, allowlisted labCategory, code language/excerpt and lessonsLearned; no new database table/import or duplicated content store. Existing projects stay in the archive. Admin can flag an existing record or prepare four unpublished starters from owner-confirmed attachment activities. No actual notes, code or images invented/published.

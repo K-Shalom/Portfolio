@@ -10,6 +10,7 @@ import { registerAuth } from "./modules/auth/routes.js";
 import { registerContent } from "./modules/content/routes.js";
 import { registerContact } from "./modules/contact/routes.js";
 import { registerAssistant } from "./modules/assistant/routes.js";
+import { registerSiteContent } from "./modules/site-content/routes.js";
 
 export function createApp(options = {}) {
   const config = options.config || configuration();
@@ -43,6 +44,7 @@ export function createApp(options = {}) {
   };
   registerAuth(app, context);
   registerContent(app, context);
+  registerSiteContent(app, context);
   registerContact(app, context);
   registerAssistant(app, context);
   app.get(
