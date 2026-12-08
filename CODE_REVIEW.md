@@ -1,5 +1,11 @@
 # Portfolio V2 code review
 
+## Assistant urgent UI/performance review — December 9, 2026
+
+Scoped self-review covers compact UI, transport/provider SSE framing, bounded prompt/cache/repository reads, invalidation hooks and tests. Fixed weak FAQ word-overlap false positives with conservative matching; fixed unrelated project selection in unknown follow-ups, cancelled-request stale replies, provider requests after client disconnect, and incompatible SSR icon dependency. Existing allowlisted tables/parameterization/auth/TLS remain intact; no schema or credential changes. Streams render escaped text, source labels distinguish AI/FAQ/knowledge/fallback, malformed/incomplete streams use fallback, and provider remains free-only. Cache is single-process/60s; external-instance writes may remain stale until TTL, not a shared invalidation claim. No independent human approval or real-device keyboard guarantee. See ASSISTANT_PERFORMANCE.md for actual before/after and provider timeout evidence.
+
+Verification:67 full core/API/UI tests PASS; lint/build/client credential-pattern check PASS; actual secret comparison200 candidates0 matches; npm audit0. HTTP regression proves first streamed delta arrives before completion and authenticated unpublish invalidates cached context. Browser exact sizes/themes/suggestions/Stop/Retry/EN-RW/Enter/Shift+Enter/Escape checked, embedded390/768 without overflow. Real free-model RP analysis returned successfully; provider follow-up timeout remains honestly recorded. No source dataset mutation; final mock checksum9/3/4/3 unchanged, fixture stopped, local staging counts8/3/4/3. Final14 affected tests (including oversized URL prompt bound), lint/build/scans pass. PR checks follow push.
+
 ## AI Studio practical implementation review — December 8, 2026
 
 Scoped review: AI Studio CMS UI, profile-document settings/FAQ validation, shared public knowledge projection, server FAQ retrieval/status tracking, assistant UI rendering and conversation source labels.

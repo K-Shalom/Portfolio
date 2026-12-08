@@ -19,6 +19,12 @@ export function postgresRepository(pool) {
       const result = await pool.query(`SELECT document FROM ${table(kind)} WHERE ($1::boolean OR published) ORDER BY position DESC`, [drafts])
       return result.rows.map(row => row.document)
     },
+    async assistantList(kind) {
+      // Existing partial published/order index, fixed allowlisted table, bounded records.
+      // Exclude media payloads before transfer; public projection further allowlists fields.
+      const result = await pool.query(`SELECT document - ARRAY['coverImage','screenshots','gallery','architecture']::text[] AS document FROM ${table(kind)} WHERE published ORDER BY position DESC LIMIT 60`)
+      return result.rows.map(row => row.document)
+    },
     async create(kind, value) {
       const result = await pool.query(`INSERT INTO ${table(kind)} (id, document) VALUES ($1, $2::jsonb) RETURNING document`, [value.id, JSON.stringify(value)])
       return result.rows[0].document

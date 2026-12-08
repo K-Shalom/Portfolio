@@ -46,6 +46,7 @@ export function buildAssistantKnowledge({ projects = [], articles = [], certific
       problemStatement: string(project.problemStatement), solution: string(project.solution), contribution: string(project.contribution),
       keyFeatures: list(project.keyFeatures).slice(0, 8).map(value => string(value, 180)),
       challenges: list(project.challenges).slice(0, 8).map(value => string(value, 240)),
+      technologies: [...list(project.languages), ...list(project.tags), ...list(project.technologyGroups).flatMap(group => list(group.items))].slice(0, 30).map(value => string(value, 80)),
       rolePermissions: list(project.rolePermissions).slice(0, 6).map(value => string(value, 180)),
       scoringRules: list(project.scoringRules).slice(0, 6).map(rule => ({ label: string(rule.label, 80), score: Number.isFinite(rule.score) ? rule.score : null, detail: string(rule.detail, 180) })),
       eligibilityThreshold: Number.isFinite(project.eligibilityThreshold) ? project.eligibilityThreshold : null,
@@ -56,20 +57,18 @@ export function buildAssistantKnowledge({ projects = [], articles = [], certific
 
 export function matchingProjects(knowledge, question) {
   const query = normalizeQuestion(question);
-  const terms = query.split(/[^a-z0-9]+/).filter(word => word.length >= 3 && !['the', 'about', 'what', 'project', 'projects', 'tell', 'work', 'shalom', 'mbwira', 'kuri', 'imishinga'].includes(word));
+  const terms = query.split(/[^a-z0-9]+/).filter(word => word.length >= 3 && !['the', 'about', 'what', 'project', 'projects', 'tell', 'work', 'shalom', 'mbwira', 'kuri', 'imishinga', 'how', 'does', 'which', 'use', 'uses', 'its', 'his', 'him', 'can', 'know', 'currently', 'please', 'explain', 'technology', 'technologies'].includes(word));
   return knowledge.projects.map((project, index) => ({ project, index, score: terms.reduce((score, term) => score + (normalizeQuestion(project.title + ' ' + project.slug + (project.id === 'proj-4' ? ' chattova' : '')).includes(term) ? 3 : normalizeQuestion(project.description).includes(term) ? 1 : 0), 0) }))
     .filter(item => item.score > 0).sort((a, b) => b.score - a.score || a.index - b.index).map(item => item.project);
 }
 
 export function assistantPromptKnowledge(knowledge, question) {
-  const selected = [...new Set([...matchingProjects(knowledge, question), ...knowledge.projects])].slice(0, 6);
-  const result = { profile: knowledge.profile, assistant: knowledge.assistant, faqs: knowledge.faqs.slice(0, 20), publications: knowledge.publications, skills: knowledge.skills.map(group => ({ ...group, skills: group.skills.slice(0, 8) })), journey: knowledge.journey.slice(0, 3), projects: selected, projectTitles: knowledge.projects.map(project => project.title), capstoneContext: selected.some(isAttendance) ? capstoneStatus.en : undefined };
+  const selected = matchingProjects(knowledge, question).slice(0, 2).map(project => ({ id: project.id, title: project.title, summary: project.summary || project.description, status: project.status, implementationStatus: project.implementationStatus, problemStatement: project.problemStatement, solution: project.solution, role: project.role, contribution: project.contribution, technologies: project.technologies, keyFeatures: project.keyFeatures.slice(0, 4), repositories: project.repositories }));
+  const result = { profile: { ...knowledge.profile, aboutDescription: knowledge.profile.aboutDescription.slice(0, 400) }, publications: knowledge.publications.slice(0, 3), skills: knowledge.skills.map(group => ({ ...group, skills: group.skills.slice(0, 5) })).slice(0, 4), journey: knowledge.journey.slice(0, 2), projects: selected, projectTitles: knowledge.projects.map(project => project.title).slice(0, 20), capstoneContext: selected.some(isAttendance) ? capstoneStatus.en : undefined };
+  for (const key of ['github', 'linkedin', 'cvUrl']) if (result.profile[key]?.length > 300) delete result.profile[key];
   // Keep valid JSON while bounding provider context; no hidden metadata or gallery payloads.
-  while (JSON.stringify(result).length > 20000 && result.publications.length) result.publications.pop();
-  while (JSON.stringify(result).length > 20000 && result.projects.length > 1) result.projects.pop();
-  while (JSON.stringify(result).length > 20000 && result.skills.length) result.skills.pop();
-  while (JSON.stringify(result).length > 20000 && result.projects.length) result.projects.pop();
-  while (JSON.stringify(result).length > 20000 && result.journey.length) result.journey.pop();
-  while (JSON.stringify(result).length > 20000 && result.projectTitles.length) result.projectTitles.pop();
+  for (const key of ['publications', 'journey', 'projectTitles', 'skills', 'projects']) {
+    while (JSON.stringify(result).length > 6000 && result[key].length) result[key].pop();
+  }
   return result;
 }

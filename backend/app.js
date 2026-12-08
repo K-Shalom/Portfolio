@@ -11,6 +11,7 @@ import { registerContent } from "./modules/content/routes.js";
 import { registerContact } from "./modules/contact/routes.js";
 import { registerAssistant } from "./modules/assistant/routes.js";
 import { registerSiteContent } from "./modules/site-content/routes.js";
+import { assistantKnowledgeCache } from './modules/assistant/knowledge.js';
 
 export function createApp(options = {}) {
   const config = options.config || configuration();
@@ -37,6 +38,7 @@ export function createApp(options = {}) {
     now,
     take,
     repository,
+    assistantKnowledge: assistantKnowledgeCache(repository, now),
     sendMail,
     auth,
     options,

@@ -3,7 +3,7 @@ import { record } from "../../../security/validation.js";
 import { fail } from "../../../security/controls.js";
 import { collections } from "../../../database/repositories.js";
 import { asyncRoute } from "../../middleware/asyncRoute.js";
-export function registerContent(app, { repository, auth, rate, now }) {
+export function registerContent(app, { repository, auth, rate, now, assistantKnowledge }) {
   const defaults = {
     projects: {
       description: "",
@@ -85,7 +85,9 @@ export function registerContent(app, { repository, auth, rate, now }) {
           published: true,
           ...fields,
         };
-        res.status(201).json(await repository.create(kind, created));
+        const result = await repository.create(kind, created);
+        assistantKnowledge.invalidate();
+        res.status(201).json(result);
       }),
     );
     app.put(
@@ -93,9 +95,9 @@ export function registerContent(app, { repository, auth, rate, now }) {
       auth.require,
       rate("admin-write", 60, 60000),
       asyncRoute(async (req, res) => {
-        res.json(
-          await repository.update(kind, id(req), record(kind, req.body, true)),
-        );
+        const result = await repository.update(kind, id(req), record(kind, req.body, true));
+        assistantKnowledge.invalidate();
+        res.json(result);
       }),
     );
     app.delete(
@@ -104,6 +106,7 @@ export function registerContent(app, { repository, auth, rate, now }) {
       rate("admin-write", 60, 60000),
       asyncRoute(async (req, res) => {
         await repository.remove(kind, id(req));
+        assistantKnowledge.invalidate();
         res.json({ success: true, id: req.params.id });
       }),
     );

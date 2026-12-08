@@ -38,6 +38,8 @@ test('shared assistant projection excludes drafts, unknown metadata and unsafe l
   assert.equal(unsafe.profile.github, ''); assert.equal(unsafe.profile.cvUrl, ''); assert.doesNotMatch(JSON.stringify(unsafe), /PRIVATE_KEY/);
   const large = buildAssistantKnowledge({ projects: Array.from({ length: 60 }, (_, i) => ({ id: '' + i, title: 'Title'.repeat(100), description: 'x'.repeat(3000), implementationStatus: 'y'.repeat(3000) })), skills: { groups: Array.from({ length: 24 }, () => ({ category: 'Group', skills: Array.from({ length: 100 }, () => ({ name: 'z'.repeat(120), status: 'Familiar' })) })) } });
   assert.ok(JSON.stringify(assistantPromptKnowledge(large, 'Title')).length <= 20000);
+  const largeProfile = buildAssistantKnowledge({ profile: { github: 'https://example.test/' + 'x'.repeat(2048), linkedin: 'https://example.test/' + 'y'.repeat(2048), cvUrl: 'https://example.test/' + 'z'.repeat(2048), aboutIntro: 'i'.repeat(1000), aboutDescription: 'd'.repeat(1000) } });
+  assert.ok(JSON.stringify(assistantPromptKnowledge(largeProfile, 'About Shalom')).length <= 6000);
 });
 
 test('local answers use current public records and experience levels in English/Kinyarwanda without inventing removed projects', () => {
@@ -122,7 +124,7 @@ test('conversation bounds input, transcript memory and remote history without st
 });
 
 test('assistant messages escape provider HTML and reject unsafe action links', async () => {
-  const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
   try {
     const { default: Message } = await vite.ssrLoadModule('/src/features/assistant/ChatMessage.jsx');
     const html = renderToStaticMarkup(React.createElement(Message, { language: 'en', message: { role: 'assistant', source: 'ai', content: '<script>bad</script>', actions: [{ label: 'Bad', href: 'javascript:alert(1)' }, { label: 'Public', href: '#projects' }, { label: 'Embedded password', href: 'https://user:password@example.test' }] } }));

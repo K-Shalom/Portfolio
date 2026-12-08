@@ -1,13 +1,8 @@
 import { buildAssistantKnowledge, matchingProjects, isAttendance, capstoneStatus, normalizeQuestion } from '../../../shared/assistantKnowledge.js';
+import { resolveAssistantQuestion } from '../../../shared/assistantAnswers.js';
 const action = (label, href) => ({ label, href });
 export function localAnswer(query, knowledge = buildAssistantKnowledge(), language = 'en', history = []) {
-  let question = normalizeQuestion(query);
-  // Resolve short follow-ups against the last question, never against unrelated old turns.
-  if (/\b(it|that project|its|iyo project)\b/.test(question)) {
-    const previous = history.filter(item => item.role === 'user').at(-1);
-    const project = previous && matchingProjects(knowledge, previous.content)[0];
-    if (project) question += ' ' + normalizeQuestion(project.title);
-  }
+  const question = normalizeQuestion(resolveAssistantQuestion(query, history, knowledge));
   const rw = language === 'rw' || /\b(imishinga|bumenyi|ubumenyi|amashuri|kwiga|twavugana|mbwira|urugendo|muraho|ndashaka|yize|ni nde)\b/.test(question);
   const lang = rw ? 'rw' : 'en';
   const profile = knowledge.profile;
@@ -51,6 +46,9 @@ export function localAnswer(query, knowledge = buildAssistantKnowledge(), langua
     return { content: `${project.title}\n\n${detail}${project.status ? '\n\n' + (rw ? 'Uko ihagaze: ' : 'Project status: ') + project.status : ''}${!project.status ? '\n\n' + (rw ? 'Uko ihagaze ntibirandikwa muri public portfolio.' : 'Implementation status is not supplied in the public record.') : ''}`,
       actions: [...(project.id ? [action(rw ? 'Reba project' : 'View project', '#project/' + encodeURIComponent(project.id))] : []), ...project.repositories.map(link => action(link.label, link.url))] };
   }
+  if (/^(tell me about|how does)\s/.test(question) || /\(context:/.test(question)) return {
+    content: knowledge.assistant?.unknownResponse || (rw ? 'Nta makuru yatangajwe mfite kuri iyo project. Baza Shalom ibisobanuro; sinahimba uko ikora cyangwa technologies ikoresha.' : 'I don’t have published details for that project. Ask Shalom for its workflow and technology stack; I won’t infer those from unrelated projects.'), actions: [action(rw ? 'Tuvugane' : 'Ask Shalom', '#contact')],
+  };
   if (/project|work|imishinga|attendance|capstone/.test(question)) return {
     content: knowledge.projects.length ? (rw ? 'Imishinga igaragara muri public portfolio:\n' : 'Projects currently listed publicly:\n') + knowledge.projects.slice(0, 12).map(project => `• ${project.title}${project.status ? ' — ' + project.status : ''}`).join('\n') : (rw ? 'Nta mishinga iratangazwa muri iyi snapshot.' : 'There are no published projects in this snapshot.'), actions: [action(rw ? 'Reba imishinga' : 'Explore projects', '#projects')],
   };

@@ -1,7 +1,7 @@
 import { siteSections } from "../../../shared/siteContent.js";
 import { siteWrite, siteDocument } from "./validation.js";
 import { asyncRoute } from "../../middleware/asyncRoute.js";
-export function registerSiteContent(app, { repository, auth, rate }) {
+export function registerSiteContent(app, { repository, auth, rate, assistantKnowledge }) {
   app.get("/api/site-content", asyncRoute(async (_req, res) => {
     const rows = await repository.readSiteContent();
     res.set("Cache-Control", "no-store").json(Object.fromEntries(siteSections.map(section => {
@@ -14,6 +14,8 @@ export function registerSiteContent(app, { repository, auth, rate }) {
   }));
   app.put("/api/admin/site-content/:section", auth.require, rate("admin-write", 60, 60000), asyncRoute(async (req, res) => {
     const { revision, content } = siteWrite(req.params.section, req.body);
-    res.json(await repository.saveSiteContent(req.params.section, content, revision));
+    const result = await repository.saveSiteContent(req.params.section, content, revision);
+    assistantKnowledge.invalidate();
+    res.json(result);
   }));
 }

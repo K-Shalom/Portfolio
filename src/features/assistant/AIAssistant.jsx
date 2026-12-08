@@ -1,55 +1,69 @@
 import { useState, useRef, useEffect, useId } from 'react';
-import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import CloseIcon from '@mui/icons-material/Close';
-import SendIcon from '@mui/icons-material/Send';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import AddCommentOutlinedIcon from '@mui/icons-material/AddCommentOutlined';
+import CodeOutlinedIcon from '@mui/icons-material/CodeOutlined';
+import WorkOutlineIcon from '@mui/icons-material/WorkOutline';
+import StopIcon from '@mui/icons-material/Stop';
 import { useAIChat } from '../../hooks/useAIChat';
 import { buildAssistantKnowledge } from '../../../shared/assistantKnowledge.js';
-import { reviewPreview } from '../../config/runtime';
 import ChatMessage from './ChatMessage';
-import { useDialog } from '../../hooks/useDialog';
 import './assistant.css';
 
 export default function AIAssistant({ knowledge = buildAssistantKnowledge() }) {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [language, setLanguage] = useState('en');
-  const [useAI, setUseAI] = useState(true);
-  const dialog = useDialog(open);
-  const chat = useAIChat(knowledge, { language, useAI });
-  const launcher = useRef(null), textarea = useRef(null), scroller = useRef(null);
-  const id = useId(), rw = language === 'rw';
+  const chat = useAIChat(knowledge, { language });
+  const launcher = useRef(null), textarea = useRef(null), scroller = useRef(null), panel = useRef(null);
+  const id = useId();
   const close = () => { setOpen(false); launcher.current?.focus({ preventScroll: true }); };
   useEffect(() => { if (open) textarea.current?.focus({ preventScroll: true }); }, [open]);
   useEffect(() => {
-    if (open) scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    if (open && scroller.current) scroller.current.scrollTop = scroller.current.scrollHeight;
   }, [open, chat.messages, chat.loading]);
+  useEffect(() => {
+    // Development-only numeric evidence; no prompts, responses or credentials in telemetry.
+    if (!import.meta.env.DEV || !panel.current || chat.loading || chat.messages.at(-1)?.role !== 'assistant') return;
+    const mark = name => performance.getEntriesByName('assistant:' + name).at(-1)?.startTime;
+    const start = mark('start'), done = mark('done'), submitted = mark('submitted'), first = mark('first-text');
+    if (start === undefined || done === undefined) return;
+    panel.current.dataset.responseTiming = JSON.stringify({ handlingMs: submitted === undefined ? null : Math.round((start - submitted) * 10) / 10, requestMs: Math.round((done - start) * 10) / 10, firstTextMs: first === undefined ? null : Math.round(first - start), domCommitAfterResponseMs: Math.round((performance.now() - done) * 10) / 10 });
+  }, [chat.messages, chat.loading]);
   const send = value => { if (!value.trim() || chat.loading) return; void chat.sendMessage(value); setInput(''); };
   if (knowledge.assistant?.enabled === false) return null;
-  const configuredSuggestions = knowledge.assistant?.suggestedQuestions || [];
-  const suggestions = configuredSuggestions.length
-    ? configuredSuggestions.map(question => [question.length > 48 ? question.slice(0, 48) + '…' : question, question])
-    : (rw ? [['Imishinga', 'Mbwira imishinga ya Shalom'], ['Ubumenyi', 'Afite ubuhe bumenyi?'], ['Amashuri', 'Shalom yize iki?'], ['Tuvugane', 'Twavugana dute?']] : [['What is he building?', 'What is Shalom currently building?'], ['Explore his skills', 'What skills does Shalom use?'], ['His journey so far', 'Tell me about his education and practical experience'], ['Let’s get in touch', 'How can I reach him?']]);
+  const suggestions = [
+    ['Explore my projects.', 'Tell me about Shalom’s projects', <WorkOutlineIcon key="work" />],
+    ['Discover my skills.', 'What programming languages does he know?', <CodeOutlinedIcon key="code" />],
+    ['Work with me.', 'How can I contact him?', <AutoAwesomeOutlinedIcon key="contact" />],
+  ];
   return <>
-    <button ref={launcher} type="button" className="assistant-launcher" aria-label={open ? 'Close AI Assistant' : 'Open AI Assistant'} aria-expanded={open} aria-controls={id} onClick={() => open ? close() : setOpen(true)}>{open ? <CloseIcon /> : <ChatBubbleOutlineIcon />}</button>
-    <dialog ref={dialog} id={id} lang={language} aria-labelledby={id + '-title'} className="assistant-panel" onCancel={event => { event.preventDefault(); close(); }}>
+    <button ref={launcher} type="button" className="assistant-launcher" aria-label={open ? 'Close AI Assistant' : 'Open AI Assistant'} aria-expanded={open} aria-controls={id} onClick={() => open ? close() : setOpen(true)}>{open ? <CloseIcon /> : <AutoAwesomeOutlinedIcon />}</button>
+    {open && <section ref={panel} id={id} role="dialog" aria-modal="false" aria-label="Shalom AI — Portfolio Assistant" className="assistant-panel" onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); } }}>
       <header className="assistant-header">
-        <div className="assistant-identity"><img src="/brand/ks-logo.png" alt="" width="40" height="40" /><div><p className="eyebrow">SHALOM / CONVERSATION</p><h2 id={id + '-title'}>{rw ? 'Tuganire kuri Shalom' : (knowledge.assistant?.name || 'Ask about Shalom')}</h2></div></div>
-        <div className="assistant-header-actions"><button type="button" className="icon-button" aria-label={rw ? 'Siba ikiganiro' : 'Clear chat'} onClick={() => { chat.clearChat(); setInput(''); textarea.current?.focus(); }}><DeleteOutlineIcon fontSize="small" /></button><button type="button" className="icon-button" aria-label={rw ? 'Funga ikiganiro' : 'Close chat panel'} onClick={close}><CloseIcon fontSize="small" /></button></div>
+        <AutoAwesomeOutlinedIcon className="assistant-spark" />
+        <div className="assistant-identity"><h2>Shalom AI</h2><p>Portfolio Assistant</p></div>
+        <button type="button" className="assistant-icon" aria-label="New conversation" onClick={() => { chat.clearChat(); setInput(''); textarea.current?.focus(); }}><AddCommentOutlinedIcon /></button>
+        <button type="button" className="assistant-icon" aria-label="Close chat panel" onClick={close}><CloseIcon /></button>
       </header>
-      <div className="assistant-settings"><div role="group" aria-label="Assistant language">{['en', 'rw'].map(lang => <button type="button" key={lang} aria-pressed={language === lang} onClick={() => setLanguage(lang)}>{lang.toUpperCase()}</button>)}</div><label><input type="checkbox" checked={useAI && !reviewPreview} disabled={reviewPreview} onChange={event => setUseAI(event.target.checked)} />{rw ? 'AI y’ubuntu' : 'Free AI'}</label></div>
       <div className="assistant-body" ref={scroller}>
-        <div className={chat.messages.length ? "assistant-intro assistant-intro--compact" : "assistant-intro"}>{chat.messages.length === 0 && <><span className="eyebrow">{rw ? "MURAHO, IKAZE" : "THE PERSON BEHIND THE WORK"}</span><h3>{rw ? "Urashaka kumenya iki?" : "What would you like to know?"}</h3></>}<p>{rw ? 'Mbaza ku mishinga, ubumenyi n’urugendo rwa Shalom. Ibyo ntazi simbihimba.' : (knowledge.assistant?.welcome || 'Get to know his work, experience and ideas. Ask in your own words, then keep the conversation going.')}</p><p className="assistant-source-note">{knowledge.snapshot ? (rw ? 'Nkoresha public snapshot; amakuru ashya ashobora kubura.' : 'Using a public snapshot; recent updates may be missing.') : (rw ? 'Amakuru ava muri public portfolio.' : 'Answers use the public portfolio.')}</p></div>
-        {chat.messages.length === 0 && <div className="assistant-suggestions">{suggestions.map(([label, question]) => <button type="button" key={label} onClick={() => send(question)}>{label} →</button>)}</div>}
-        <div role="log" aria-label={rw ? 'Ikiganiro' : 'Conversation'} aria-live="polite" aria-relevant="additions">{chat.messages.map(message => <ChatMessage key={message.id} message={message} language={language} onNavigate={close} />)}</div>
-        {chat.loading && <p role="status" className="assistant-notice">{rw ? 'Ndashaka igisubizo…' : 'Connecting your question with the portfolio…'}</p>}
-        {chat.notice && <p role="status" className="assistant-notice">{chat.notice === 'preview' ? (rw ? 'Iyi preview ikoresha local guide gusa.' : 'This review preview uses the local guide.') : (rw ? 'AI ntibashije gusubiza; local guide yakoresheje amakuru ya portfolio.' : (knowledge.assistant?.fallbackResponse || 'AI could not connect. This answer uses local portfolio information; analysis is limited.'))}</p>}
+        {!chat.messages.length && <div className="assistant-welcome">
+          <AutoAwesomeOutlinedIcon className="assistant-spark" />
+          <h3>Hello there!</h3>
+          <p>I'm Shalom's AI assistant. What would you like to know about him?</p>
+          <div className="assistant-suggestions">{suggestions.map(([label, question, icon]) => <button type="button" key={label} onClick={() => send(question)}>{icon}<span>{label}</span><ArrowForwardIcon /></button>)}</div>
+        </div>}
+        <div role="log" aria-label="Conversation" aria-live="polite" aria-busy={chat.loading}>{chat.messages.map(message => <ChatMessage key={message.id} message={message} language={language} onNavigate={close} />)}</div>
+        {chat.loading && <div className="assistant-typing" role="status" aria-label="Preparing response"><span /><span /><span /></div>}
+        {chat.notice && <p className="assistant-notice" role="status">{chat.notice === 'fallback' ? 'AI unavailable · Answered from portfolio knowledge.' : chat.notice === 'cancelled' ? 'Response stopped.' : 'Preview · Portfolio knowledge only.'} {chat.notice === 'fallback' && <button type="button" onClick={() => void chat.retry()}>Retry</button>}</p>}
+        {knowledge.snapshot && <p className="assistant-notice">Public snapshot · Recent changes may be missing.</p>}
       </div>
       <form className="assistant-composer" onSubmit={event => { event.preventDefault(); send(input); }}>
-        <label htmlFor={id + '-input'}>{rw ? 'Ikibazo cyawe' : 'Your question'}</label>
-        <div><textarea ref={textarea} id={id + '-input'} value={input} maxLength={1500} rows={2} placeholder={rw ? 'Andika ikibazo cyawe…' : 'Ask anything about Shalom…'} onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); send(input); } }} /><button type="submit" className="assistant-send" aria-label={rw ? 'Ohereza ikibazo' : 'Send message'} disabled={chat.loading || !input.trim()}><SendIcon fontSize="small" /></button></div>
-        <p>{input.length}/1500 · {rw ? 'Ntushyiremo amakuru y’ibanga. AI ikoresha serivisi yo hanze.' : 'Keep private information out. AI mode uses an external provider.'}</p>
+        <div><textarea ref={textarea} aria-label="Your question" value={input} maxLength={1500} rows={1} placeholder="Ask me anything..." onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); send(input); } }} />{chat.loading ? <button type="button" className="assistant-send" aria-label="Stop response" onClick={chat.cancel}><StopIcon /></button> : <button type="submit" className="assistant-send" aria-label="Send message" disabled={!input.trim()}><ArrowUpwardIcon /></button>}</div>
+        <p><span>Powered by KS Intelligence</span><select aria-label="Reply language" value={language} onChange={event => setLanguage(event.target.value)}><option value="en">EN</option><option value="rw">RW</option></select></p>
       </form>
-    </dialog>
+    </section>}
   </>;
 }

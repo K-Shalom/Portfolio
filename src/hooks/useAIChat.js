@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { apiRequest } from '../services/api';
+import { requestAssistant } from '../services/assistant';
 import { reviewPreview } from '../config/runtime';
 import { buildAssistantKnowledge } from '../../shared/assistantKnowledge.js';
 import { createConversation, emptyConversation } from '../features/assistant/conversation.js';
@@ -7,8 +7,11 @@ import { createConversation, emptyConversation } from '../features/assistant/con
 export function useAIChat(knowledge = buildAssistantKnowledge(), options = {}) {
   const [state, setState] = useState(emptyConversation);
   const [conversation] = useState(() => createConversation({
-    request: body => apiRequest('/api/assistant', { method: 'POST', body }), publish: setState,
+    request: requestAssistant, publish: setState,
   }));
   useEffect(() => () => conversation.invalidate(), [conversation]);
-  return { ...state, sendMessage: value => conversation.send(value, knowledge, { ...options, preview: reviewPreview }), clearChat: conversation.clear };
+  useEffect(() => {
+    if (state.messages.at(-1)?.role === 'assistant') { performance.clearMarks('assistant:rendered'); performance.mark('assistant:rendered'); }
+  }, [state.messages]);
+  return { ...state, sendMessage: value => conversation.send(value, knowledge, { ...options, preview: reviewPreview }), clearChat: conversation.clear, cancel: conversation.cancel, retry: conversation.retry };
 }

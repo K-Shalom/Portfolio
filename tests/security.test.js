@@ -237,8 +237,10 @@ test('assistant provider context reflects saved profile/skills/journey/project e
   for (const body of [{ message: 'Hello', language: 'invalid' }, { message: 'Hello', history: false }, { message: 'Hello', history: null }]) assert.equal((await f.call('/api/assistant', { method: 'POST', body })).status, 400);
   assert.equal((await f.call('/api/assistant', { method: 'POST', body: { message: 'Tell me about UPDATED_PUBLIC_PROJECT', language: 'rw' } })).status, 200);
   const context = f.prompts.at(-1).system;
-  for (const value of ['UPDATED_PUBLIC_NAME', 'UPDATED_SKILL', 'UPDATED_DISCIPLINE', 'UPDATED_JOURNEY', 'UPDATED_PUBLIC_PROJECT', 'UPDATED_PUBLIC_ARTICLE']) assert.ok(context.includes(value), value);
+  for (const value of ['UPDATED_PUBLIC_NAME', 'UPDATED_SKILL', 'UPDATED_DISCIPLINE', 'UPDATED_JOURNEY', 'UPDATED_PUBLIC_PROJECT']) assert.ok(context.includes(value), value);
   assert.ok(!context.includes('DRAFT_SECRET')); assert.ok(!context.includes('ASSISTANT_DRAFT_ARTICLE'));
+  await f.call('/api/assistant', { method: 'POST', body: { message: 'Explain UPDATED_PUBLIC_ARTICLE writing' } });
+  assert.match(f.prompts.at(-1).system, /UPDATED_PUBLIC_ARTICLE/);
 });
 
 test('configuration fails closed and frontend cannot reference private provider credentials', () => {
