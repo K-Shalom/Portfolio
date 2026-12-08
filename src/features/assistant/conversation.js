@@ -14,8 +14,8 @@ export function createConversation({ request, publish, local = localAnswer }) {
     const history = state.messages.slice(-6).map(item => ({ role: item.role, content: item.content.slice(0, 1500) }));
     const user = { id: ++sequence, role: 'user', content: message };
     update({ messages: [...state.messages, user].slice(-49), loading: true, notice: null });
-    const fallback = local(message, knowledge, language);
-    let answer = { ...fallback, source: 'local' }, notice = preview ? 'preview' : null;
+    const fallback = local(message, knowledge, language, history);
+    let answer = { ...fallback, content: fallback.content.slice(0, 6000), source: 'local' }, notice = preview ? 'preview' : null;
     if (useAI && !preview) {
       try {
         const response = await request({ message, history, language });

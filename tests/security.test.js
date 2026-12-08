@@ -232,11 +232,13 @@ test('assistant provider context reflects saved profile/skills/journey/project e
     assert.equal((await f.call('/api/admin/site-content/' + section, { method: 'PUT', token: session.token, body: { revision: 0, content } })).status, 200);
   }
   assert.equal((await f.call('/api/projects/proj-7', { method: 'PUT', token: session.token, body: { title: 'UPDATED_PUBLIC_PROJECT' } })).status, 200);
+  assert.equal((await f.call('/api/articles', { method: 'POST', token: session.token, body: { title: 'UPDATED_PUBLIC_ARTICLE', summary: 'Writing evidence' } })).status, 201);
+  assert.equal((await f.call('/api/articles', { method: 'POST', token: session.token, body: { title: 'ASSISTANT_DRAFT_ARTICLE', published: false } })).status, 201);
   for (const body of [{ message: 'Hello', language: 'invalid' }, { message: 'Hello', history: false }, { message: 'Hello', history: null }]) assert.equal((await f.call('/api/assistant', { method: 'POST', body })).status, 400);
   assert.equal((await f.call('/api/assistant', { method: 'POST', body: { message: 'Tell me about UPDATED_PUBLIC_PROJECT', language: 'rw' } })).status, 200);
   const context = f.prompts.at(-1).system;
-  for (const value of ['UPDATED_PUBLIC_NAME', 'UPDATED_SKILL', 'UPDATED_DISCIPLINE', 'UPDATED_JOURNEY', 'UPDATED_PUBLIC_PROJECT']) assert.ok(context.includes(value), value);
-  assert.ok(!context.includes('DRAFT_SECRET'));
+  for (const value of ['UPDATED_PUBLIC_NAME', 'UPDATED_SKILL', 'UPDATED_DISCIPLINE', 'UPDATED_JOURNEY', 'UPDATED_PUBLIC_PROJECT', 'UPDATED_PUBLIC_ARTICLE']) assert.ok(context.includes(value), value);
+  assert.ok(!context.includes('DRAFT_SECRET')); assert.ok(!context.includes('ASSISTANT_DRAFT_ARTICLE'));
 });
 
 test('configuration fails closed and frontend cannot reference private provider credentials', () => {

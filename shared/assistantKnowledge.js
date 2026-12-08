@@ -11,18 +11,20 @@ export const capstoneStatus = {
 };
 
 // Same explicit public projection on server and client. Never copy arbitrary stored metadata.
-export function buildAssistantKnowledge({ projects = [], profile = siteContentDefaults.profile, skills = siteContentDefaults.skills, journey = siteContentDefaults.journey, snapshot = false } = {}) {
-  const biography = Object.fromEntries(['name', 'role', 'location', 'email', 'educationInstitution', 'educationQualification', 'educationLevel', 'educationCompletion', 'leadershipRole', 'leadershipDescription', 'aboutIntro'].map(key => [key, string(profile[key], key === 'aboutIntro' ? 700 : 240)]));
+export function buildAssistantKnowledge({ projects = [], articles = [], certificates = [], events = [], profile = siteContentDefaults.profile, skills = siteContentDefaults.skills, journey = siteContentDefaults.journey, snapshot = false } = {}) {
+  const biography = Object.fromEntries(['name', 'role', 'location', 'email', 'educationInstitution', 'educationQualification', 'educationLevel', 'educationCompletion', 'leadershipRole', 'leadershipDescription', 'aboutIntro', 'aboutDescription'].map(key => [key, string(profile[key], key.startsWith('about') ? 1000 : 240)]));
   for (const key of ['github', 'linkedin', 'cvUrl']) biography[key] = externalUrl(profile[key]) || '';
   return {
     profile: biography, snapshot: Boolean(snapshot),
+    publications: [['articles', articles], ['certificates', certificates], ['events', events]].flatMap(([collection, entries]) => list(entries).filter(item => item.published !== false).slice(0, 30).map(item => ({ collection, title: string(item.title, 240), description: string(item.summary || item.description, 600), content: collection === 'articles' ? string(item.content, 1200) : '', issuer: string(item.issuer, 240), date: string(item.date || item.issueDate, 120), organization: string(item.organization, 240), role: string(item.role, 240) }))),
     skills: list(skills.groups).slice(0, 24).map(group => ({ category: string(group.category, 120), skills: list(group.skills).slice(0, 100).map(skill => ({ name: string(skill.name, 120), status: ['Practical Experience', 'Familiar', 'Currently Learning', 'Not rated'].includes(skill.status) ? skill.status : 'Not rated' })) })),
-    journey: list(journey.milestones).slice(0, 30).map(item => ({ date: string(item.date, 120), title: string(item.title, 240), subtitle: string(item.subtitle), text: string(item.text, 600) })),
+    journey: list(journey.milestones).slice(0, 30).map(item => ({ date: string(item.date, 120), title: string(item.title, 240), subtitle: string(item.subtitle), text: string(item.text, 600), activities: list(item.activities).slice(0, 8).map(activity => ({ title: string(activity.title, 120), text: string(activity.text, 240) })) })),
     projects: list(projects).filter(project => project.published !== false).slice(0, 60).map(project => ({
       id: string(String(project.id || ''), 128), slug: string(project.slug, 120), title: string(project.title, 240), description: string(project.description, 500), summary: string(project.summary), status: string(project.status, 240), role: string(project.role, 240), implementationStatus: string(project.implementationStatus, 600),
       categories: list(project.categories).slice(0, 10).map(value => string(value, 80)),
       problemStatement: string(project.problemStatement), solution: string(project.solution), contribution: string(project.contribution),
       keyFeatures: list(project.keyFeatures).slice(0, 8).map(value => string(value, 180)),
+      challenges: list(project.challenges).slice(0, 8).map(value => string(value, 240)),
       rolePermissions: list(project.rolePermissions).slice(0, 6).map(value => string(value, 180)),
       scoringRules: list(project.scoringRules).slice(0, 6).map(rule => ({ label: string(rule.label, 80), score: Number.isFinite(rule.score) ? rule.score : null, detail: string(rule.detail, 180) })),
       eligibilityThreshold: Number.isFinite(project.eligibilityThreshold) ? project.eligibilityThreshold : null,
@@ -40,8 +42,9 @@ export function matchingProjects(knowledge, question) {
 
 export function assistantPromptKnowledge(knowledge, question) {
   const selected = [...new Set([...matchingProjects(knowledge, question), ...knowledge.projects])].slice(0, 6);
-  const result = { profile: knowledge.profile, skills: knowledge.skills.map(group => ({ ...group, skills: group.skills.slice(0, 8) })), journey: knowledge.journey.slice(0, 3), projects: selected, projectTitles: knowledge.projects.map(project => project.title), capstoneContext: selected.some(isAttendance) ? capstoneStatus.en : undefined };
+  const result = { profile: knowledge.profile, publications: knowledge.publications, skills: knowledge.skills.map(group => ({ ...group, skills: group.skills.slice(0, 8) })), journey: knowledge.journey.slice(0, 3), projects: selected, projectTitles: knowledge.projects.map(project => project.title), capstoneContext: selected.some(isAttendance) ? capstoneStatus.en : undefined };
   // Keep valid JSON while bounding provider context; no hidden metadata or gallery payloads.
+  while (JSON.stringify(result).length > 20000 && result.publications.length) result.publications.pop();
   while (JSON.stringify(result).length > 20000 && result.projects.length > 1) result.projects.pop();
   while (JSON.stringify(result).length > 20000 && result.skills.length) result.skills.pop();
   while (JSON.stringify(result).length > 20000 && result.projects.length) result.projects.pop();

@@ -1,5 +1,14 @@
 # Portfolio V2 code review
 
+## Step 9 correction review — December 8, 2026
+
+Scoped self-review: assistant UI/CSS, shared knowledge projection, conversation/fallback, backend prompt, app wiring and regression tests. Medium usability defect: natural contact paraphrases fell through to unknown; fixed and regression-tested including the owner screenshot typo. Medium usability defect: cramped modeless popup; replaced with responsive native modal and verified focus restoration, both themes and embedded390/768 widths. Follow-up history now reaches local resolver; actual public article schema summary/content fields used.
+
+Public projections remain explicit, bounded, draft-filtered and credential-free; React still escapes provider text and action URLs are validated. Provider stays server-side/free-only with existing rates/day cap/timeout, no paid fallback or privileged tools. Token output budget intentionally increased350→700 and SECURITY.md updated. Clear still invalidates delayed replies; no transcript persistence. No source data mutations or dependency changes. No unresolved Critical/High scoped finding; self-review is not independent approval. Local key is configured, free model confirmed and server restarted; actual remote model accuracy and device keyboard behavior remain unverified.
+
+
+Verification: 60 core/API/UI tests PASS; lint/build/client-pattern inspection PASS; full npm audit zero advisories; actual credential comparison191 candidates, zero matching files. Initial sandbox HTTP EACCES was resolved by rerunning the mocked suite with loopback permission. A new article fixture initially used unsupported description, corrected to existing summary schema; no server validation weakened. Existing Vite HMR-port warnings during SSR tests did not fail checks. Mocked browser checks do not certify real-provider quality.
+
 ## Step 9 — Assistant review — December 8, 2026
 
 Reviewed shared public projection/retrieval, live server context, strict optional language/history validation, local intent answers, bounded conversation controller, hook/UI/messages/styles and tests. Draft filtering occurs client/server even while admin data is loaded; unknown metadata is never projected. Public profile/skill classifications/journey and case-study fields are explicitly bounded, safe repository/CV URLs validated, provider context capped as valid JSON. Portfolio text/history are untrusted input, never instructions or verified implementation evidence. AI output rendered as escaped text; clickable actions come from public source data rather than model HTML/URLs. No new tool execution, admin capability, provider secrets, model billing fallback or dependency.

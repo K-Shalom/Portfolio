@@ -1,7 +1,13 @@
 import { buildAssistantKnowledge, matchingProjects, isAttendance, capstoneStatus, normalizeQuestion } from '../../../shared/assistantKnowledge.js';
 const action = (label, href) => ({ label, href });
-export function localAnswer(query, knowledge = buildAssistantKnowledge(), language = 'en') {
-  const question = normalizeQuestion(query);
+export function localAnswer(query, knowledge = buildAssistantKnowledge(), language = 'en', history = []) {
+  let question = normalizeQuestion(query);
+  // Resolve short follow-ups against the last question, never against unrelated old turns.
+  if (/\b(it|that project|its|iyo project)\b/.test(question)) {
+    const previous = history.filter(item => item.role === 'user').at(-1);
+    const project = previous && matchingProjects(knowledge, previous.content)[0];
+    if (project) question += ' ' + normalizeQuestion(project.title);
+  }
   const rw = language === 'rw' || /\b(imishinga|bumenyi|ubumenyi|amashuri|kwiga|twavugana|mbwira|urugendo|muraho|ndashaka|yize|ni nde)\b/.test(question);
   const lang = rw ? 'rw' : 'en';
   const profile = knowledge.profile;
@@ -9,7 +15,7 @@ export function localAnswer(query, knowledge = buildAssistantKnowledge(), langua
   if (/password|secret|token|api.?key|admin session|database url|ibanga|ijambobanga|fingerprint template|student records/.test(question)) return {
     content: rw ? 'Nshobora kugufasha ku makuru rusange ya portfolio gusa. Sinshobora gutanga ibanga, amakuru yihariye cyangwa guhindura records za CMS.' : 'I can help with public portfolio information. I cannot reveal secrets, private records or change CMS content.', actions: [],
   };
-  if (/contact|email|hire|collaborat|twavugana|kuvugana|akazi/.test(question)) return {
+  if (/contact|e-?mail|reach|rach|get in touch|connect with|hire|collaborat|twavugana|kuvugana|namubona|akazi/.test(question)) return {
     content: rw ? `Wavugana na ${profile.name} ukoresheje contact form${profile.email ? ' cyangwa ' + profile.email : ''}.` : `Contact ${profile.name} using the contact form${profile.email ? ' or ' + profile.email : ''}.`,
     actions: [action(rw ? 'Tuvugane' : 'Contact', '#contact'), ...(profile.github ? [action('GitHub', profile.github)] : [])],
   };
@@ -23,11 +29,23 @@ export function localAnswer(query, knowledge = buildAssistantKnowledge(), langua
     const names = status => [...new Set(knowledge.skills.flatMap(group => group.skills.filter(skill => skill.status === status).map(skill => skill.name)))].slice(0, 16).join(', ');
     return { content: [names('Practical Experience') && `${rw ? 'Ubumenyi bwakoreshejwe mu bikorwa' : 'Practical experience'}: ${names('Practical Experience')}.`, names('Familiar') && `${rw ? 'Ibyo amenyereye' : 'Familiar with'}: ${names('Familiar')}.`, names('Currently Learning') && `${rw ? 'Ibyo akiri kwiga' : 'Currently learning'}: ${names('Currently Learning')}.`, rw ? 'Izindi topics zidafite urwego rwemejwe ntizivuze ko ari expert.' : 'Other listed topics do not imply expert proficiency.'].filter(Boolean).join('\n\n'), actions: [action(rw ? 'Reba ubumenyi' : 'Explore skills', '#skills')] };
   }
-  if (/certif|credential|award|hackathon|icyemezo|ibihembo/.test(question)) return { content: rw ? 'Reba credentials na events byatangajwe; sinshobora kwemeza ko byagenzuwe n’undi muntu. Saba nyirabyo ibisobanuro.' : 'Explore the published credentials and events. Portfolio entries are not independent verification of awards or certifications; ask Shalom for supporting evidence.', actions: [action('Credentials', '#certificates'), action('Events', '#events')] };
+  if (/certif|credential|award|hackathon|icyemezo|ibihembo|article|writing|event/.test(question)) {
+    const collection = /article|writing/.test(question) ? 'articles' : /event|hackathon/.test(question) ? 'events' : 'certificates';
+    const entries = (knowledge.publications || []).filter(item => item.collection === collection);
+    return { content: entries.length ? entries.map(item => [item.title, item.issuer, item.date, item.description].filter(Boolean).join('\n')).join('\n\n') + (collection === 'certificates' ? (rw ? '\n\nIbi ni ibyanditswe muri portfolio; si igenzura ryigenga.' : '\n\nThese are portfolio entries, not independent credential verification.') : '') : (rw ? 'Nta makuru yatangajwe muri iki cyiciro.' : 'No public entries are available for this topic.'), actions: [action(collection, '#' + collection)] };
+  }
+  if (/who is|about him|about shalom|introduc|biograph|ni nde/.test(question)) return {
+    content: [profile.name, profile.role, profile.location, profile.aboutIntro, profile.aboutDescription].filter(Boolean).join('\n\n'), actions: [action(rw ? 'Tuvugane' : 'Get in touch', '#contact')],
+  };
+  if (/currently|building|working on|ari gukora/.test(question) && !matched.length) {
+    const current = knowledge.projects.filter(project => /progress|ongoing|development|gukorwa/i.test(project.status));
+    return { content: current.length ? current.map(project => `${project.title}\n${isAttendance(project) ? capstoneStatus[lang] : project.implementationStatus || project.summary || project.description}`).join('\n\n') : (rw ? 'Nta project ifite status yemeza ko ikiri gukorwa muri iyi portfolio.' : 'The public records do not currently identify an in-progress project. Ask Shalom for his latest work.'), actions: [action('Projects', '#projects')] };
+  }
   if (matched.length) {
     const project = matched[0];
     const scores = /score|scoring|percentage|amanota/.test(question) && project.scoringRules.length ? project.scoringRules.map(rule => `${rule.label}: ${rule.score}%`).join(' · ') + (project.eligibilityThreshold !== null ? `\n${rw ? 'Threshold' : 'Eligibility threshold'}: ${project.eligibilityThreshold}%` : '') : '';
-    const detail = scores || (isAttendance(project) ? capstoneStatus[lang] : project.implementationStatus || project.summary || project.description);
+    const focus = /challenge|difficult/.test(question) ? project.challenges?.join('\n') : /feature|capabilit/.test(question) ? project.keyFeatures.join('\n') : /problem/.test(question) ? project.problemStatement : /solution|how does/.test(question) ? project.solution : /contribut|his role|my role/.test(question) ? project.contribution || project.role : '';
+    const detail = scores || focus || (isAttendance(project) ? capstoneStatus[lang] : project.implementationStatus || project.summary || project.description);
     return { content: `${project.title}\n\n${detail}${project.status ? '\n\n' + (rw ? 'Uko ihagaze: ' : 'Project status: ') + project.status : ''}${!project.status ? '\n\n' + (rw ? 'Uko ihagaze ntibirandikwa muri public portfolio.' : 'Implementation status is not supplied in the public record.') : ''}`,
       actions: [...(project.id ? [action(rw ? 'Reba project' : 'View project', '#project/' + encodeURIComponent(project.id))] : []), ...project.repositories.map(link => action(link.label, link.url))] };
   }

@@ -1,5 +1,16 @@
 # Portfolio V2 progress
 
+## Step 9 correction — Conversational assistant redesign — December 8, 2026
+
+IMPLEMENTED / UNDER REVIEW on existing PR #5. Owner rejected the compact assistant and its rigid answers. Replaced the corner panel with a centered 760px native modal, full-height mobile layout, KS identity, larger typography, spacious transcript/composer and question prompts. Native dialog traps focus; Escape restores launcher focus. Existing orange semantic tokens, themes and reduced-motion scrolling preserved.
+
+Public knowledge now includes bounded article summaries/content, credentials, events, full public biography excerpt and journey activities. Server prompt requests intent/typo/follow-up understanding, evidence-based synthesis with concise supporting reasons and explicitly labeled inference; no internal reasoning disclosure or invented facts. Context uses recent user questions and remains valid JSON within20000 characters; response budget700 free-model tokens. Local fallback recognizes reach/rach/get-in-touch, biography, current status and actual publications, resolves short project follow-ups, and uses saved features/problem/solution/contribution/challenges. Fallback remains limited and labeled honestly; it is not generative analysis. No new dependencies, database writes, provider calls, production settings or migrations. Owner local key is now configured and free-model selection confirmed without displaying values; real AI quality still requires controlled verification.
+
+Browser evidence: new light/dark layout, contact typo response, fallback feedback, EN/RW, Escape/launcher focus passed in isolated fixture. Embedded390/768 CSS widths fit without horizontal overflow; physical mobile keyboard/Safari unverified. Mock fixture checksum9/3/4/3 unchanged; fixture stopped. Local staging backend restarted and current public data loaded in the new dialog. GitHub results follow push. Production remains suspended and PR open.
+
+
+Verification: 60 core/API/UI tests PASS; lint/build/client-pattern inspection PASS; full npm audit zero advisories; actual credential comparison191 candidates, zero matching files. Initial sandbox HTTP EACCES was resolved by rerunning the mocked suite with loopback permission. A new article fixture initially used unsupported description, corrected to existing summary schema; no server validation weakened. Existing Vite HMR-port warnings during SSR tests did not fail checks. Mocked browser checks do not certify real-provider quality.
+
 ## Step 9 — Bilingual public portfolio assistant — December 8, 2026
 
 Owner explicitly deferred project content entry and prioritized the AI assistant. IMPLEMENTED / UNDER REVIEW on existing modernization branch/PR #5. Replaced the oversized inline-styled chat with token-based responsive controls, EN/RW labels/local answers, quick questions, local-only/free-AI toggle, source labels, actionable public navigation, bounded multiline input, loading/fallback feedback and Escape/focus restoration. No fake online/provider status. Hosted design previews use local answers without POST/provider calls.

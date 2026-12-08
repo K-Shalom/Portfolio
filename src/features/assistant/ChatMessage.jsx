@@ -6,7 +6,7 @@ export default function ChatMessage({ message, language, onNavigate }) {
     <p className="assistant-message-content">{message.content}</p>
     {message.actions?.length > 0 && <nav className="assistant-actions" aria-label={rw ? 'Reba amakuru' : 'Explore the sources'}>
       {message.actions.map((item, index) => {
-        const internal = /^#(?:projects|skills|journey|contact|certificates|events)$/.test(item.href) || /^#project\/[^\s]+$/.test(item.href);
+        const internal = /^#(?:projects|skills|journey|contact|certificates|events|articles)$/.test(item.href) || /^#project\/[^\s]+$/.test(item.href);
         const href = internal ? item.href : externalUrl(item.href);
         return href ? <a key={index} href={href} onClick={internal ? onNavigate : undefined} target={internal ? undefined : '_blank'} rel={internal ? undefined : 'noreferrer'}>{item.label}{internal ? ' →' : ' ↗'}</a> : null;
       })}

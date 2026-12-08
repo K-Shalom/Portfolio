@@ -97,7 +97,7 @@ export default function PortfolioApp() {
           </p>
         }
       >
-        <AIAssistant knowledge={buildAssistantKnowledge({ projects: cms.projects, profile: site.profile, skills: site.skills, journey: site.journey, snapshot: cms.loading || cms.error || site.error })} />
+        <AIAssistant knowledge={buildAssistantKnowledge({ projects: cms.projects, articles: cms.articles, certificates: cms.certificates, events: cms.events, profile: site.profile, skills: site.skills, journey: site.journey, snapshot: cms.loading || cms.error || site.error })} />
         {adminLoaded && (
           <AdminModal
             onSiteUpdated={site.refresh}

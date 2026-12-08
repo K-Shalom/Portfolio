@@ -9,6 +9,28 @@ import { createConversation } from '../src/features/assistant/conversation.js';
 
 const knowledge = () => buildAssistantKnowledge({ projects: [{ id: 'public', title: 'Synthetic Journal', description: 'A public writing tool', status: 'In progress', privateNote: 'HIDDEN_METADATA' }, { id: 'private', title: 'PRIVATE_DRAFT', published: false }], skills: { groups: [{ category: 'Systems', skills: [{ name: 'Synthetic tool', status: 'Practical Experience' }] }] } });
 
+test('natural contact paraphrases and misspelling resolve; local follow-ups retain the referenced project', async () => {
+  const info = knowledge();
+  for (const question of ['how can I reach him?', 'how can i rach to him', 'get in touch with Shalom']) {
+    assert.equal(localAnswer(question, info).actions[0].href, '#contact');
+    assert.match(localAnswer(question, info).content, /contact form/);
+  }
+  let state;
+  const chat = createConversation({ publish: value => { state = value; }, request: async () => { throw new Error('Mock unavailable'); } });
+  await chat.send('Tell me about Synthetic Journal', info, { useAI: false });
+  await chat.send('What is its status?', info, { useAI: false });
+  assert.match(state.messages.at(-1).content, /Synthetic Journal/);
+  assert.match(state.messages.at(-1).content, /In progress/);
+});
+
+test('additional public collections and biography enter bounded AI context without drafts or unknown metadata', () => {
+  const info = buildAssistantKnowledge({ profile: { aboutDescription: 'Public biography' }, articles: [{ title: 'Public article', privateNote: 'HIDDEN' }, { title: 'DRAFT', published: false }], certificates: [{ title: 'Public credential', issuer: 'Example issuer' }], events: [{ title: 'Public event' }] });
+  const context = JSON.stringify(assistantPromptKnowledge(info, 'Tell me about his writing'));
+  assert.match(context, /Public biography|Public article/);
+  assert.match(context, /Public credential/); assert.match(context, /Public event/);
+  assert.doesNotMatch(context, /DRAFT|HIDDEN/);
+});
+
 test('shared assistant projection excludes drafts, unknown metadata and unsafe links; provider context stays bounded', () => {
   const info = knowledge();
   assert.equal(info.projects.length, 1); assert.doesNotMatch(JSON.stringify(info), /PRIVATE_DRAFT|HIDDEN_METADATA/);
