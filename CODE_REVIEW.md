@@ -1,5 +1,11 @@
 # Portfolio V2 code review
 
+## Step 7 — Content review/preview — December 8, 2026
+
+Reviewed selective inventory diff/application, CMS integration, shared public presentation, readiness feedback, expanded owner-supplied RP scope, styles and tests. Existing fields require opt-in, title changes restricted to owner-confirmed IDs, selectable fields derive from explicit CMS contract, protected flags/order/IDs and unknown metadata cannot be selected for overwrite. Deep clones prevent source mutation. Suggestions and previews are escaped; no new HTML/code execution or API/auth contract. Preview buttons have type=button and never submit; public/private Save behavior stated. Reused renderer prevents divergent case-study implementations; progress uses unique IDs when public and admin previews coexist. No new dependencies/persistence changes or invented assets.
+
+No unresolved Critical/High scoped finding identified in self-review; not independent approval.48 automated tests cover no-op/selective/protected-field reconciliation, preserved source/gallery/metadata, placeholder versus declared imagery, exact shared rendering and escaping. Lint/build/client-pattern/audit0 PASS; actual-secret comparison181 candidates0 matches. Browser automation reset/timed out before inspecting new UI; desktop/mobile/tablet click-through is pending, not passed. Existing records/backups not modified. Manual: load confirmed RP comparison, verify old/new text and unchecked existing fields, apply only chosen fields, inspect unsaved preview/two repositories/scores/placeholders, cancel without saving; verify keyboard/390/768 layout. Use isolated mock fixture for save tests. Production suspended.
+
 ## Step 6 — Professional content CMS — December 8, 2026
 
 Scoped self-review covers shared contracts/routes/validation, revision repository, migration002, snapshot/restore/grants, admin forms, public rendering and tests. Auth, mass assignment, bounded URLs/text/lists, safe errors, races, ordering, TLS/privileges, backup checksums/nonempty restore refusal and draft lifetime reviewed. No unresolved Critical/High implementation findings; self-review is not independent approval.

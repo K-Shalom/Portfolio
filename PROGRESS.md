@@ -1,5 +1,13 @@
 # Portfolio V2 progress
 
+## Step 7 — Safe project content review and unsaved case-study preview — December 8, 2026
+
+IMPLEMENTED / UNDER REVIEW on existing modernization branch/PR #5. Added field-by-field stored-versus-owner-supplied comparison, selective loading into the edit form and a shared unsaved public case-study preview. Existing nonempty fields are unchecked; IDs, publication/homepage flags, order, unrelated metadata and unselected image galleries remain unchanged. No write occurs until normal Save. Readiness feedback identifies missing narrative fields, placeholders and URL/alt gaps without certifying accuracy/authenticity or blocking legitimate draft saves. RP starter now includes the supplied feature scope and hardware/tools technology groups, preserving pending hardware status.
+
+Owner confirms no authentic RP screenshots available; all11 slots remain labeled placeholders. No invented application images, credentials, results, detailed schema or challenges added. No database/migration/source-data/backups/provider/production changes.48 automated tests, lint/build/client-pattern check and audit0 PASS; credential comparison181 candidates with0 matching files. Browser fixture start succeeded but automation reset/timed out before page inspection, so new click-through/responsive checks remain pending; no browser pass claimed. Existing PostgreSQL recovery work not repeated because persistence is unchanged. Final CI/Preview evidence follows push. Production remains suspended; PR stays open.
+
+Next owner content action: Projects → planned inventory → RP Smart Attendance → Compare suggested content, review fields, Load reviewed content, inspect unsaved preview, then explicitly Save if correct. Preserve proj-7. Repeat for other verified projects; missing assets/evidence and actual publication remain unfinished.
+
 ## Step 6 — Editable professional content — December 8, 2026
 
 IMPLEMENTED / UNDER REVIEW on existing modernization branch/PR #5. Authenticated profile, skills and journey editors manage hero/about copy, education, leadership, public contact/social links, hosted portrait/CV URLs, experience classifications, topic aliases, ordered milestones and activities. Explicit Save publishes a section; unsaved edits remain in memory across CMS tabs and are discarded on close/logout/reload. Strict allowlists and optimistic revisions reject unknown fields and stale overwrites. No automatic content import/publication.

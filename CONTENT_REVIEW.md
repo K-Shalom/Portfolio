@@ -1,5 +1,9 @@
 # Content verification tracker
 
+## December 8 — Project content review continuation
+
+Owner confirms authentic RP screenshots are not currently available; keep all11 labeled slots, no fake/generated screenshots. Selective CMS comparison now exposes stored text versus supplied scope before loading chosen fields; nonempty fields are unchecked and no automatic Save/publication occurs. Unsaved case-study preview shares the public presentation, with placeholder/missing narrative/URL/alt feedback. A completed form is not independent evidence. RP starter adds the remaining supplied feature scope and hardware/tools groups, retaining working-software/pending-hardware distinctions. Actual project reconciliation/saving/publication, sanitized screenshots, verified controls/schema/challenges and other implementation evidence remain pending. Profile/skills/journey are now CMS-editable through Step6; earlier statements that those controls are absent are historical.
+
 ## Developer Lab content readiness — December 8, 2026
 
 All16 master-spec Lab categories are available. Four unpublished CMS starters cover confirmed ESP32 motion counter/LCD, RFID RC522, SIM800L GSM/SMS and LCD20x4 I2C attachment activities. Starters are editable preparation only, not persisted public records; no generated source code, screenshot, result, lesson or repository claim. Owners should flag existing projects when documenting the same work. Published notes support sanitized screenshots, code excerpts, explanations, links, challenges and lessons using existing project fields/details. Actual Lab publication and supporting evidence remain pending; public empty state reports this honestly.

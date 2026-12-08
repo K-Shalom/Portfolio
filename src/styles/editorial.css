@@ -829,3 +829,14 @@ button.selected-cover {
 .site-rows .site-rows { padding-left: 0.75rem; border-left: 1px solid var(--border-surface); }
 .site-content-editor .cms-fields { margin-block: 1rem; }
 .about-columns p { white-space: pre-line; }
+
+.project-content-review, .inventory-change-review { border-top: 1px solid var(--border-surface); padding-top: 1.5rem; margin-block: 1.5rem; min-width: 0; }
+.project-content-review > p, .inventory-change-review > p { color: var(--text-muted); line-height: 1.8; margin-block: 0.75rem; }
+.content-comparison { border-bottom: 1px solid var(--border-surface); padding-block: 0.75rem; }
+.content-comparison summary { cursor: pointer; padding-block: 0.5rem; }
+.content-comparison-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1rem; }
+.content-comparison-columns > div { min-width: 0; }
+.content-comparison pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 0.85rem; line-height: 1.7; color: var(--text-muted); max-height: 18rem; overflow: auto; }
+.cms-case-preview { margin-top: 1.5rem; padding: clamp(0.75rem, 2vw, 1.5rem); border: 1px solid var(--border-surface); background: var(--bg-primary); overflow-wrap: anywhere; min-width: 0; }
+.cms-case-preview > h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); margin-block: 1rem; }
+@media (max-width: 640px) { .content-comparison-columns { grid-template-columns: 1fr; } }
