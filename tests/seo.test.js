@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { profileSeo, seoHead, publicIntroduction, isPreviewBuild, siteUrl } from '../shared/seo.js';
-import { seoBuild } from '../scripts/seo-build.js';
+import { seoBuild, indexingHeaders } from '../scripts/seo-build.js';
 import { siteContentDefaults } from '../src/features/site-content/defaults.js';
 
 test('identity SEO uses verified public profile, student affiliation and real assets without credential claims', () => {
@@ -51,4 +51,13 @@ test('preview artifacts are noindex, crawlable and have no production sitemap UR
     assert.match(sitemap, /https:\/\/www.shalomk.me\//);
     assert.doesNotMatch(sitemap, /#project|lastmod/);
   } finally { for (const file of fs.readdirSync(directory)) fs.unlinkSync(path.join(directory, file)); fs.rmdirSync(directory); }
+});
+
+test('preview indexing header shares the original Cloudflare path rule and preserves CSP/security headers', () => {
+  const source = fs.readFileSync('public/_headers', 'utf8');
+  const preview = indexingHeaders(source, true);
+  assert.equal(preview.split(/\r?\n/).filter(line => line.trim() === '/*').length, 1);
+  assert.match(preview, /X-Robots-Tag: noindex, nofollow/);
+  for (const header of ['Content-Security-Policy:', 'X-Frame-Options:', 'X-Content-Type-Options:', 'Strict-Transport-Security:']) assert.ok(preview.includes(header));
+  assert.equal(indexingHeaders(source, false), source);
 });

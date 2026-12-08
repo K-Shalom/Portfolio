@@ -3,6 +3,11 @@ import path from 'node:path';
 import { seoHead, publicIntroduction, isPreviewBuild } from '../shared/seo.js';
 import { siteContentDefaults } from '../src/features/site-content/defaults.js';
 
+export function indexingHeaders(headers, preview) {
+  // Cloudflare replaces duplicate path rules: extend the existing rule, never append another /*.
+  return preview ? headers.replace(/^\/\*[ \t]*\r?$/m, '/*\n  X-Robots-Tag: noindex, nofollow') : headers;
+}
+
 export function seoBuild(env) {
   const preview = isPreviewBuild(env);
   return {

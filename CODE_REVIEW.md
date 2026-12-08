@@ -8,6 +8,8 @@ Self-review: index template/build transform, public identity projection and runt
 
 Final SEO checks:70 full tests plus3 final targeted SEO tests PASS; lint/build/client-pattern check PASS, actual credential comparison206 files0 matches. No dependencies changed. Existing PR #5 is OPEN/CLEAN; no merge authorized.
 
+Live-preview correction:initial SEO preview had noindex but lost CSP because duplicate Cloudflare `/*` path rules replace rather than merge. Fixed by inserting X-Robots-Tag into the original security rule; regression test asserts exactly one rule and preserved CSP/DENY/nosniff/HSTS. Initial preview had70 tests;4 targeted SEO tests now pass. Corrected live headers and new CI must be verified before reporting completion. Production unchanged.
+
 ## Assistant urgent UI/performance review — December 9, 2026
 
 Scoped self-review covers compact UI, transport/provider SSE framing, bounded prompt/cache/repository reads, invalidation hooks and tests. Fixed weak FAQ word-overlap false positives with conservative matching; fixed unrelated project selection in unknown follow-ups, cancelled-request stale replies, provider requests after client disconnect, and incompatible SSR icon dependency. Existing allowlisted tables/parameterization/auth/TLS remain intact; no schema or credential changes. Streams render escaped text, source labels distinguish AI/FAQ/knowledge/fallback, malformed/incomplete streams use fallback, and provider remains free-only. Cache is single-process/60s; external-instance writes may remain stale until TTL, not a shared invalidation claim. No independent human approval or real-device keyboard guarantee. See ASSISTANT_PERFORMANCE.md for actual before/after and provider timeout evidence.

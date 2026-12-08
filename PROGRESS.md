@@ -8,6 +8,8 @@ IMPLEMENTED / UNDER REVIEW on existing modernization branch/PR #5 by explicit ow
 
 Final SEO checks:70 full tests plus3 final targeted SEO tests PASS; lint/build/client-pattern check PASS, actual credential comparison206 files0 matches. No dependencies changed. Existing PR #5 is OPEN/CLEAN; no merge authorized.
 
+Live-preview correction:initial SEO preview had noindex but lost CSP because duplicate Cloudflare `/*` path rules replace rather than merge. Fixed by inserting X-Robots-Tag into the original security rule; regression test asserts exactly one rule and preserved CSP/DENY/nosniff/HSTS. Initial preview had70 tests;4 targeted SEO tests now pass. Corrected live headers and new CI must be verified before reporting completion. Production unchanged.
+
 ## Assistant urgent UI/performance correction — December 9, 2026
 
 IMPLEMENTED / UNDER REVIEW on existing PR #5. Replaced large modal with modeless330×480 panel above48px launcher,56px header,16px corners and compact welcome/suggestions/messages/composer/footer. Preserves AI Studio/FAQs/import/CMS, memory conversation, EN/RW and themes. Added true SSE deltas, Stop/abort, Retry and bounded first-token/total deadlines; no simulated streaming or paid fallback. Public-only60s per-process cache invalidates after successful CMS/profile writes; projected/index-compatible reads reuse the existing pool. Conservative direct FAQs/basic facts bypass providers. Prompt reduced from18670 to5213 sampled chars. Actual timings and honest limitations: ASSISTANT_PERFORMANCE.md. Current8/3/4/3 staging records and backups preserved; no production changes. Final checks and CI follow verification.

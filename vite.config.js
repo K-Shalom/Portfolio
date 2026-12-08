@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'node:path'
-import { seoBuild } from './scripts/seo-build.js'
+import { seoBuild, indexingHeaders } from './scripts/seo-build.js'
 import { isPreviewBuild } from './shared/seo.js'
 
 export default defineConfig(({ mode }) => {
@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => {
       name: 'exact-api-csp',
       writeBundle(options) {
         const source = fs.readFileSync('public/_headers', 'utf8')
-        fs.writeFileSync(path.join(options.dir, '_headers'), source.replace('connect-src \'self\' https://portfolio-backend-dvn5.onrender.com', `connect-src 'self' ${api.origin}`) + (isPreviewBuild(env) ? '\n/*\n  X-Robots-Tag: noindex, nofollow\n' : ''))
+        fs.writeFileSync(path.join(options.dir, '_headers'), indexingHeaders(source.replace('connect-src \'self\' https://portfolio-backend-dvn5.onrender.com', `connect-src 'self' ${api.origin}`), isPreviewBuild(env)))
       },
     },
   ],
