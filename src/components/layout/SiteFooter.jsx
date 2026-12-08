@@ -15,6 +15,7 @@ export default function SiteFooter({ onOpenAdmin }) {
       </div>
       <nav className="footer-links" aria-label="More portfolio sections">
         <a href="#projects">All projects</a>
+        <a href="#lab">Developer Lab</a>
         <a href="#articles">Articles</a>
         <a href="#certificates">Certifications</a>
         <a href="#events">Events</a>

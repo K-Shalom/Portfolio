@@ -329,6 +329,20 @@ test("CMS case study renders editable content safely, retains legacy links and o
     assert.match(markup, /80% eligibility threshold/);
     assert.match(markup, /value="0"/);
     assert.match(markup, /Roles &amp; permissions/);
+    assert.match(markup, /Code excerpt/);
+    assert.match(markup, /Synthetic test lesson/);
+    const unsafeCode = renderToStaticMarkup(React.createElement(Study, { project: { codeSnippet: "<script>synthetic()</script>" } }));
+    assert.match(unsafeCode, /&lt;script&gt;/);
+    assert.doesNotMatch(unsafeCode, /<script>/);
+    const { default: Lab } = await vite.ssrLoadModule("/src/features/lab/DeveloperLab.jsx");
+    const lab = renderToStaticMarkup(React.createElement(Lab, {
+      projects: [{ ...projectContent, id: "lab-one", title: "Synthetic Lab entry", screenshots: projectContent.screenshots.slice(0, 1) }, { ...projectContent, id: "lab-draft", title: "Private Lab entry", published: false }], onSelect: () => {},
+    }));
+    assert.match(lab, /Synthetic Lab entry/);
+    assert.doesNotMatch(lab, /Private Lab entry/);
+    assert.match(lab, /Authentic image pending/);
+    assert.equal((lab.match(/<option /g) || []).length, 17);
+    assert.match(renderToStaticMarkup(React.createElement(Lab, { projects: [], onSelect: () => {} })), /No experiments published yet/);
     const { default: Systems } = await vite.ssrLoadModule("/src/features/projects/ProjectSystems.jsx");
     assert.equal(renderToStaticMarkup(React.createElement(Systems, { project: { title: "RP Smart Attendance" } })), "");
     const changed = renderToStaticMarkup(React.createElement(Systems, { project: {

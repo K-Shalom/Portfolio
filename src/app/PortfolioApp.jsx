@@ -13,6 +13,7 @@ import CurrentlyBuilding from "../features/home/CurrentlyBuilding";
 import Journey from "../features/journey/Journey";
 import ProjectGallery from "../features/projects/ProjectGallery";
 import ProjectDetails from "../features/projects/ProjectDetails";
+import DeveloperLab from "../features/lab/DeveloperLab";
 import Articles from "../features/articles/Articles";
 import Certificates from "../features/certificates/Certificates";
 import Events from "../features/events/Events";
@@ -54,6 +55,7 @@ export default function PortfolioApp() {
         <CurrentlyBuilding projects={cms.projects} onSelect={openProject} />
         <Journey />
         <ProjectGallery projects={cms.projects} onSelect={openProject} />
+        <DeveloperLab projects={cms.projects} onSelect={openProject} />
         <div className="legacy-content">
           <Articles
             articles={cms.articles.filter((item) => item.published !== false)}

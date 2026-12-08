@@ -1,5 +1,12 @@
 # Portfolio V2 progress
 
+## Step 5 — Developer Lab — December 8, 2026
+
+IMPLEMENTED / UNDER REVIEW on PR #5. Added dedicated Lab navigation and editorial experiment gallery, all16 required categories, search across titles/topics/lessons, honest empty/image-missing states and existing shareable project details. Lab entries reuse existing secured project records through an explicit labEntry flag, allowlisted labCategory, code language/excerpt and lessonsLearned; no new database table/import or duplicated content store. Existing projects stay in the archive. Admin can flag an existing record or prepare four unpublished starters from owner-confirmed attachment activities. No actual notes, code or images invented/published.
+
+41 automated tests, lint/build/client-pattern check and npm audit PASS (0 advisories). Rich project API/PostgreSQL fixture includes new fields for CI. Isolated browser mock login/create private draft/public hidden/edit/publish/category and lesson search/code escaping/delete/logout PASS. Baseline exact checksum restored9/3/4/3; this is the historical clone, not a claim about current staging counts. Desktop1280 light/dark/no overflow/no console errors observed. Requested390 viewport remained1280 even in fresh tab; new mobile/tablet browser checks pending, CSS inspected only. No Neon/provider/production write or new dependency. Remaining: owner-authored notes/code/results/authentic assets and outstanding profile CMS/content work.
+
+
 ## December 7 security-check follow-up
 
 The first Step4 preview built successfully, but both CI security runs failed npm audit: cross-spawn7.0.6 (critical Windows command injection, including GHSA-ghv9-86vm-4v8m / GHSA-m6qr-m48x-3xhh / GHSA-w3gc-668g-rf8f) and minimatch11.0.9 (low cache-key issue GHSA-3924-r96c-gp9w). Both are transitive development dependencies of ESLint. Targeted npm update resolved cross-spawn7.1.2 and minimatch11.0.10 within existing dependency ranges. Only their version/resolved/integrity lock entries changed; package.json is unchanged. No force upgrade, overrides, paid service or check bypass. Clean npm ci, all38 tests, lint, build, client credential-pattern check and audit PASS with0 advisories. New CI/Preview results reported after push; the initial failed checks remain historical evidence.

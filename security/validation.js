@@ -1,4 +1,5 @@
 import { projectFields, screenshotTypes, architectureStates } from "../shared/projectFields.js"
+import { labCategories } from "../shared/labCategories.js"
 import { fail } from './controls.js'
 
 export function object(value, keys) {
@@ -43,6 +44,9 @@ export function record(kind, body, update = false) {
     } else if (type === 'bool') {
       if (typeof value !== 'boolean') fail(400, 'Invalid boolean field.')
       result[key] = value
+    } else if (type === 'labCategory') {
+      result[key] = text(value, 120)
+      if (result[key] && !labCategories.includes(result[key])) fail(400, 'Invalid Lab category.')
     } else if (type === 'url') result[key] = url(value)
     else if (type === 'list') {
       const items = typeof value === 'string' ? value.split(',') : value

@@ -1,5 +1,10 @@
 # Phase 1A database architecture
 
+## Lab records reuse projects — December 8, 2026
+
+Lab presentation uses additive project JSONB fields labEntry (boolean), labCategory (fixed taxonomy), codeLanguage/codeSnippet and lessonsLearned. Existing repository ordering, IDs, transactions, grants, migrations and backups unchanged. No new collection/table/startup import. Existing secured project CRUD manages entries; old records without labEntry are excluded from Lab but remain in the project archive. Synthetic rich-field API and isolated PostgreSQL CI fixture cover the extended payload.
+
+
 ## Additive case-study presentation fields — November 30, 2026
 
 architectureNodes, scoringRules, eligibilityThreshold and case-study narrative/role fields use the existing project JSONB document and strict API allowlist. No table, privilege, import, schema migration or record changes. Old records need no backfill. Isolated API and PostgreSQL restart fixture covers the extended document. Historical recovery files remain untouched.

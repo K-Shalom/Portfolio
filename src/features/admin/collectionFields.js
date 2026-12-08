@@ -14,6 +14,7 @@ export const collectionFields = {
     ["live", "Live URL (optional)", "url"],
     ["featured", "Show in homepage featured projects", "checkbox"],
     ["currentlyBuilding", "Show in Currently building", "checkbox"],
+    ["labEntry", "Show in Developer Lab", "checkbox"],
     ["status", "Project status (e.g. In progress or Completed)", "text"],
     ["role", "My role", "text"],
     ["nextSteps", "Next steps / learning goals (comma separated)", "text"],

@@ -15,5 +15,6 @@ export const navigation = [
   ["about", "About"],
   ["skills", "Expertise"],
   ["journey", "Journey"],
+  ["lab", "Lab"],
   ["contact", "Contact"],
 ];

@@ -16,6 +16,7 @@ const listSections = [
   ["keyFeatures", "Key features"],
   ["hardwareComponents", "Hardware"],
   ["challenges", "Challenges"],
+  ["lessonsLearned", "Lessons learned"],
   ["futureImprovements", "Future improvements"],
   ["nextSteps", "Next steps & learning"],
 ];
@@ -36,6 +37,10 @@ export default function ProjectCaseStudy({ project }) {
           ),
       )}
       <ProjectSystems project={project} />
+      {project.codeSnippet && <section className="case-section">
+        <h3>Code excerpt{project.codeLanguage ? ` · ${project.codeLanguage}` : ""}</h3>
+        <pre className="lab-code" tabIndex={0} aria-label="Read-only code excerpt"><code>{project.codeSnippet}</code></pre>
+      </section>}
       {listSections.map(
         ([key, title]) =>
           project[key]?.length > 0 && (

@@ -1,8 +1,14 @@
 import { useId } from "react";
 import FormField from "../../components/ui/FormField";
 import { architectureStates } from "../../../shared/projectFields.js";
+import { labCategories } from "../../../shared/labCategories.js";
 
 const sections = [
+  ["Developer Lab", [
+    ["codeLanguage", "Code language (optional)", "text"],
+    ["codeSnippet", "Code excerpt (read-only; never include credentials or private data)", "textarea"],
+    ["lessonsLearned", "Lessons learned", "lines"],
+  ]],
   [
     "Presentation & ordering",
     [
@@ -263,6 +269,7 @@ export default function ProjectContentFields({ values, setValues }) {
     setValues((previous) => ({ ...previous, [name]: value }));
   return (
     <div className="project-content-fields">
+      <LabCategory value={values.labCategory || ""} onChange={value => change("labCategory", value)} />
       {sections.map(([title, fields]) => (
         <details className="project-editor-section" key={title}>
           <summary>{title}</summary>
@@ -293,7 +300,7 @@ export default function ProjectContentFields({ values, setValues }) {
                 maxLength={
                   type === "url"
                     ? 2048
-                    : name === "architecture"
+                    : ["architecture", "codeSnippet"].includes(name)
                       ? 20000
                       : name === "seoDescription"
                         ? 320
@@ -324,4 +331,16 @@ export default function ProjectContentFields({ values, setValues }) {
       ))}
     </div>
   );
+}
+
+function LabCategory({ value, onChange }) {
+  const id = useId();
+  return <div className="form-field lab-category-field">
+    <label htmlFor={id}>Developer Lab category</label>
+    <select id={id} value={value} onChange={event => onChange(event.target.value)}>
+      <option value="">Choose a category (optional)</option>
+      {labCategories.map(category => <option key={category} value={category}>{category}</option>)}
+    </select>
+    <small>Enable “Show in Developer Lab” to include a published record in the Lab. Drafts remain private.</small>
+  </div>;
 }
