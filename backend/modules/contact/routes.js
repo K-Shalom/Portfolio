@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { contact } from "../../../security/validation.js";
-import { fail, escapeHtml } from "../../../security/controls.js";
+import { fail } from "../../../security/controls.js";
+import { contactEmail } from '../../../security/emailTemplates.js';
 import { asyncRoute } from "../../middleware/asyncRoute.js";
 export function registerContact(app, { config, sendMail, rate, take, now }) {
   const duplicates = new Map();
@@ -23,16 +24,7 @@ export function registerContact(app, { config, sendMail, rate, take, now }) {
           from: config.from,
           to: config.adminEmail,
           replyTo: fields.email,
-          subject: "[Portfolio Contact] " + fields.subject,
-          text: fields.message,
-          html:
-            "<p><strong>Name:</strong> " +
-            escapeHtml(fields.name) +
-            "</p><p><strong>Email:</strong> " +
-            escapeHtml(fields.email) +
-            "</p><p>" +
-            escapeHtml(fields.message).replace(/\n/g, "<br/>") +
-            "</p>",
+          ...contactEmail(fields),
         });
       } catch {
         duplicates.delete(fingerprint);

@@ -1,5 +1,11 @@
 # Phase 1A staging and verification report
 
+## December 8 — Desktop content-review follow-up and email previews
+
+Isolated memory-only localhost3006, mail/AI mocked, no Neon connection: OTP login, title/overview suggestions initially unchecked, opt-in comparison/load, preserved published/featured flags, unsaved preview with two actual RP repository URLs, score visualization and11 placeholders, Cancel edit/logout PASS. Exact historical clone baseline checksum unchanged9/3/4/3. No Save, real mail or staging/production write. Whole-browser requested390 remained1280; mobile/tablet CMS checks remain pending.
+
+Synthetic sign-in/contact HTML visually checked at desktop1280 and embedded browser viewports with measured widths390/768, readable content and no horizontal overflow. No received Gmail/Outlook/device email or deliverability test claimed. Preview server3007 serves fixed synthetic samples only and can be regenerated using `node scripts/preview-emails.js --serve`; no production endpoint.51 core/API/UI tests passed; existing persistence recovery rehearsals not repeated because database behavior is unchanged.
+
 ## December 8 professional-content CMS verification
 
 45 core/API/UI and10 real isolated LOCAL PostgreSQL assertions PASS. Remote disposable Neon suite attempts failed on connection/read timeouts and ECONNRESET; not reported passed. Staging identity/TLS/limited-role preflight subsequently passed, additive002 and least-privilege grants applied, before/after8/3/4/3 exact canonical checksum matched. New content sections remain empty; no synthetic content saved in existing staging. Public localhost health/API verified after restart. Historical19-record backups preserved.
