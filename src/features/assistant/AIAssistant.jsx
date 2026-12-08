@@ -1,345 +1,49 @@
-import { useState, useRef, useEffect } from "react";
-import { useAIChat } from "../../hooks/useAIChat";
-import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
-import CloseIcon from "@mui/icons-material/Close";
-import SendIcon from "@mui/icons-material/Send";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import { useState, useRef, useEffect, useId } from 'react';
+import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+import CloseIcon from '@mui/icons-material/Close';
+import SendIcon from '@mui/icons-material/Send';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import { useAIChat } from '../../hooks/useAIChat';
+import { buildAssistantKnowledge } from '../../../shared/assistantKnowledge.js';
+import { reviewPreview } from '../../config/runtime';
+import ChatMessage from './ChatMessage';
+import './assistant.css';
 
-export default function AIAssistant() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [inputValue, setInputValue] = useState("");
-  const { messages, loading, error, sendMessage, clearChat } = useAIChat();
-  const messagesEndRef = useRef(null);
-
-  // Auto-scroll to latest message
+export default function AIAssistant({ knowledge = buildAssistantKnowledge() }) {
+  const [open, setOpen] = useState(false);
+  const [input, setInput] = useState('');
+  const [language, setLanguage] = useState('en');
+  const [useAI, setUseAI] = useState(true);
+  const chat = useAIChat(knowledge, { language, useAI });
+  const launcher = useRef(null), textarea = useRef(null), scroller = useRef(null);
+  const id = useId(), rw = language === 'rw';
+  const close = () => { setOpen(false); launcher.current?.focus({ preventScroll: true }); };
+  useEffect(() => { if (open) textarea.current?.focus({ preventScroll: true }); }, [open]);
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
-
-  const handleSend = () => {
-    if (inputValue.trim() && !loading) {
-      sendMessage(inputValue);
-      setInputValue("");
-    }
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter" && !e.shiftKey && !loading) {
-      e.preventDefault();
-      handleSend();
-    }
-  };
-
-  return (
-    <>
-      {/* Floating Chat Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label={isOpen ? "Close AI Assistant" : "Open AI Assistant"}
-        style={{
-          position: "fixed",
-          bottom: "calc(var(--floating-offset) + env(safe-area-inset-bottom, 0px))",
-          right: "var(--floating-offset)",
-          zIndex: 9999,
-          width: "var(--floating-control-size)",
-          height: "var(--floating-control-size)",
-          borderRadius: "50%",
-          background: "var(--action-primary)",
-          border: "none",
-          cursor: "pointer",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          boxShadow: "0 8px 24px var(--accent-soft)",
-          transition: "all 0.3s cubic-bezier(0.34,1.56,0.64,1)",
-          color: "var(--on-accent)",
-          fontSize: "24px",
-          transform: isOpen ? "scale(1.1)" : "scale(1)",
-        }}
-        onMouseEnter={(e) => {
-          if (!isOpen) {
-            e.currentTarget.style.transform = "scale(1.15)";
-            e.currentTarget.style.boxShadow = "0 12px 32px var(--accent-soft)";
-          }
-        }}
-        onMouseLeave={(e) => {
-          if (!isOpen) {
-            e.currentTarget.style.transform = "scale(1)";
-            e.currentTarget.style.boxShadow = "0 8px 24px var(--accent-soft)";
-          }
-        }}
-      >
-        {isOpen ? <CloseIcon /> : <ChatBubbleOutlineIcon />}
-      </button>
-
-      {/* Chat Window */}
-      {isOpen && (
-        <div
-          style={{
-            position: "fixed",
-            bottom: "calc(var(--floating-offset) + var(--floating-control-size) + var(--floating-control-size) + var(--floating-control-gap) + var(--floating-control-gap) + env(safe-area-inset-bottom, 0px))",
-            right: "var(--floating-offset)",
-            zIndex: 9998,
-            width: "min(420px, 90vw)",
-            maxHeight: "min(600px, calc(100dvh - 200px))",
-            borderRadius: "12px",
-            background: "var(--bg-surface)",
-            border: "1px solid var(--accent-soft)",
-            boxShadow:
-              "0 20px 60px rgba(0,0,0,0.5), 0 0 40px var(--accent-soft)",
-            display: "flex",
-            flexDirection: "column",
-            overflow: "hidden",
-            animation: "slideUp 0.3s ease-out",
-          }}
-        >
-          {/* Header */}
-          <div
-            style={{
-              padding: "1rem 1.25rem",
-              background:
-                "linear-gradient(135deg, var(--accent-soft), var(--accent-soft))",
-              borderBottom: "1px solid var(--accent-soft)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <div
-              style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}
-            >
-              <span style={{ fontSize: "18px" }}>🤖</span>
-              <span
-                style={{
-                  fontFamily: "var(--font-heading)",
-                  fontSize: "0.95rem",
-                  fontWeight: 600,
-                  color: "var(--text-primary)",
-                }}
-              >
-                Shalom's AI
-              </span>
-            </div>
-            <button
-              onClick={clearChat}
-              aria-label="Clear chat"
-              style={{
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                color: "var(--text-muted)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: "0.25rem",
-                transition: "color 0.2s ease",
-              }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.color = "var(--accent-primary)")
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.color = "var(--text-muted)")
-              }
-            >
-              <DeleteOutlineIcon fontSize="small" />
-            </button>
-          </div>
-
-          {/* Messages */}
-          <div
-            style={{
-              flex: 1,
-              overflowY: "auto",
-              padding: "1rem",
-              display: "flex",
-              flexDirection: "column",
-              gap: "0.75rem",
-            }}
-          >
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                style={{
-                  display: "flex",
-                  justifyContent:
-                    msg.role === "user" ? "flex-end" : "flex-start",
-                  animation: "fadeIn 0.3s ease-out",
-                }}
-              >
-                <div
-                  style={{
-                    maxWidth: "85%",
-                    padding: "0.75rem 1rem",
-                    borderRadius:
-                      msg.role === "user"
-                        ? "12px 12px 2px 12px"
-                        : "12px 12px 12px 2px",
-                    background:
-                      msg.role === "user"
-                        ? "var(--accent-soft)"
-                        : "var(--accent-soft)",
-                    border:
-                      msg.role === "user"
-                        ? "0.5px solid var(--accent-soft)"
-                        : "0.5px solid var(--accent-soft)",
-                    color:
-                      msg.role === "user"
-                        ? "var(--text-primary)"
-                        : "var(--text-primary)",
-                    fontFamily: "var(--font-heading)",
-                    fontSize: "0.9rem",
-                    lineHeight: 1.5,
-                    wordBreak: "break-word",
-                  }}
-                >
-                  {msg.content}
-                </div>
-              </div>
-            ))}
-            {error && (
-              <div
-                style={{
-                  padding: "0.75rem 1rem",
-                  borderRadius: "8px",
-                  background: "rgba(255,100,100,0.1)",
-                  border: "0.5px solid rgba(255,100,100,0.3)",
-                  color: "#ff6464",
-                  fontSize: "0.85rem",
-                  fontFamily: "var(--font-code)",
-                }}
-              >
-                ⚠️ {error}
-              </div>
-            )}
-            {loading && (
-              <div
-                style={{
-                  display: "flex",
-                  gap: "0.3rem",
-                  padding: "0.75rem 1rem",
-                }}
-              >
-                <span
-                  style={{
-                    width: "6px",
-                    height: "6px",
-                    borderRadius: "50%",
-                    background: "var(--accent-primary)",
-                    animation: "typingBounce 1.4s infinite",
-                  }}
-                />
-                <span
-                  style={{
-                    width: "6px",
-                    height: "6px",
-                    borderRadius: "50%",
-                    background: "var(--accent-primary)",
-                    animation: "typingBounce 1.4s infinite 0.2s",
-                  }}
-                />
-                <span
-                  style={{
-                    width: "6px",
-                    height: "6px",
-                    borderRadius: "50%",
-                    background: "var(--accent-primary)",
-                    animation: "typingBounce 1.4s infinite 0.4s",
-                  }}
-                />
-              </div>
-            )}
-            <div ref={messagesEndRef} />
-          </div>
-
-          {/* Input */}
-          <div
-            style={{
-              padding: "1rem",
-              borderTop: "1px solid var(--accent-soft)",
-              display: "flex",
-              gap: "0.5rem",
-            }}
-          >
-            <input
-              type="text"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder="Ask me anything..."
-              disabled={loading}
-              style={{
-                flex: 1,
-                padding: "0.6rem 0.85rem",
-                borderRadius: "6px",
-                background: "rgba(255,255,255,0.03)",
-                border: "0.5px solid var(--accent-soft)",
-                color: "var(--text-primary)",
-                fontFamily: "var(--font-heading)",
-                fontSize: "0.85rem",
-                outline: "none",
-                transition: "all 0.2s ease",
-                cursor: loading ? "not-allowed" : "text",
-                opacity: loading ? 0.6 : 1,
-              }}
-              onFocus={(e) => {
-                e.currentTarget.style.borderColor = "var(--accent-soft)";
-                e.currentTarget.style.background = "var(--accent-soft)";
-              }}
-              onBlur={(e) => {
-                e.currentTarget.style.borderColor = "var(--accent-soft)";
-                e.currentTarget.style.background = "rgba(255,255,255,0.03)";
-              }}
-            />
-            <button
-              onClick={handleSend}
-              disabled={loading || !inputValue.trim()}
-              aria-label="Send message"
-              style={{
-                padding: "0.6rem",
-                background: "var(--accent-soft)",
-                border: "0.5px solid var(--accent-soft)",
-                borderRadius: "6px",
-                color: "var(--accent-text)",
-                cursor:
-                  loading || !inputValue.trim() ? "not-allowed" : "pointer",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                transition: "all 0.2s ease",
-                opacity: loading || !inputValue.trim() ? 0.5 : 1,
-              }}
-              onMouseEnter={(e) => {
-                if (!loading && inputValue.trim()) {
-                  e.currentTarget.style.background = "var(--accent-soft)";
-                  e.currentTarget.style.borderColor = "var(--accent-soft)";
-                }
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "var(--accent-soft)";
-                e.currentTarget.style.borderColor = "var(--accent-soft)";
-              }}
-            >
-              <SendIcon fontSize="small" />
-            </button>
-          </div>
-
-          {/* Animations */}
-          <style>{`
-            @keyframes slideUp {
-              from { opacity: 0; transform: translateY(20px); }
-              to { opacity: 1; transform: translateY(0); }
-            }
-            @keyframes fadeIn {
-              from { opacity: 0; }
-              to { opacity: 1; }
-            }
-            @keyframes typingBounce {
-              0%, 60%, 100% { transform: translateY(0); }
-              30% { transform: translateY(-8px); }
-            }
-          `}</style>
-        </div>
-      )}
-    </>
-  );
+    if (open) scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }, [open, chat.messages, chat.loading]);
+  const send = value => { if (!value.trim() || chat.loading) return; void chat.sendMessage(value); setInput(''); };
+  const suggestions = rw ? [['Imishinga', 'Mbwira imishinga ya Shalom'], ['Ubumenyi', 'Afite ubuhe bumenyi?'], ['Amashuri', 'Shalom yize iki?'], ['Tuvugane', 'Twavugana dute?']] : [['Projects', 'Tell me about the published projects'], ['Skills', 'What skills does Shalom use?'], ['Education', 'What is Shalom studying?'], ['Contact', 'How can I contact Shalom?']];
+  return <>
+    <button ref={launcher} type="button" className="assistant-launcher" aria-label={open ? 'Close AI Assistant' : 'Open AI Assistant'} aria-expanded={open} aria-controls={id} onClick={() => open ? close() : setOpen(true)}>{open ? <CloseIcon /> : <ChatBubbleOutlineIcon />}</button>
+    {open && <section id={id} lang={language} role="dialog" aria-modal="false" aria-labelledby={id + '-title'} className="assistant-panel" onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); } }}>
+      <header className="assistant-header">
+        <div><p className="eyebrow">SHALOM / PORTFOLIO</p><h2 id={id + '-title'}>{rw ? 'Umufasha wa portfolio' : 'Portfolio assistant'}</h2></div>
+        <div className="assistant-header-actions"><button type="button" className="icon-button" aria-label={rw ? 'Siba ikiganiro' : 'Clear chat'} onClick={() => { chat.clearChat(); setInput(''); textarea.current?.focus(); }}><DeleteOutlineIcon fontSize="small" /></button><button type="button" className="icon-button" aria-label={rw ? 'Funga ikiganiro' : 'Close chat panel'} onClick={close}><CloseIcon fontSize="small" /></button></div>
+      </header>
+      <div className="assistant-settings"><div role="group" aria-label="Assistant language">{['en', 'rw'].map(lang => <button type="button" key={lang} aria-pressed={language === lang} onClick={() => setLanguage(lang)}>{lang.toUpperCase()}</button>)}</div><label><input type="checkbox" checked={useAI && !reviewPreview} disabled={reviewPreview} onChange={event => setUseAI(event.target.checked)} />{rw ? 'Koresha AI y’ubuntu' : 'Use free AI'}</label></div>
+      <div className="assistant-body" ref={scroller}>
+        <div className="assistant-intro"><p>{rw ? 'Mbaza ku mishinga, ubumenyi n’urugendo rwa Shalom. Ibyo ntazi simbihimba.' : 'Explore Shalom’s projects, skills and professional journey. Missing details stay unknown.'}</p><p className="assistant-source-note">{knowledge.snapshot ? (rw ? 'Nkoresha public snapshot; amakuru ashya ashobora kubura.' : 'Using a public snapshot; recent updates may be missing.') : (rw ? 'Amakuru ava muri public portfolio.' : 'Answers use the public portfolio.')}</p></div>
+        {chat.messages.length === 0 && <div className="assistant-suggestions">{suggestions.map(([label, question]) => <button type="button" key={label} onClick={() => send(question)}>{label} →</button>)}</div>}
+        <div role="log" aria-label={rw ? 'Ikiganiro' : 'Conversation'} aria-live="polite" aria-relevant="additions">{chat.messages.map(message => <ChatMessage key={message.id} message={message} language={language} onNavigate={close} />)}</div>
+        {chat.loading && <p role="status" className="assistant-notice">{rw ? 'Ndashaka igisubizo…' : 'Finding an answer…'}</p>}
+        {chat.notice && <p role="status" className="assistant-notice">{chat.notice === 'preview' ? (rw ? 'Iyi preview ikoresha local guide gusa.' : 'This review preview uses the local guide.') : (rw ? 'AI ntibashije gusubiza; local guide yakoresheje amakuru ya portfolio.' : 'AI was unavailable. The local guide answered from portfolio information.')}</p>}
+      </div>
+      <form className="assistant-composer" onSubmit={event => { event.preventDefault(); send(input); }}>
+        <label htmlFor={id + '-input'}>{rw ? 'Ikibazo cyawe' : 'Your question'}</label>
+        <div><textarea ref={textarea} id={id + '-input'} value={input} maxLength={1500} rows={2} placeholder={rw ? 'Andika ikibazo cyawe…' : 'Ask about the portfolio…'} onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); send(input); } }} /><button type="submit" className="assistant-send" aria-label={rw ? 'Ohereza ikibazo' : 'Send message'} disabled={chat.loading || !input.trim()}><SendIcon fontSize="small" /></button></div>
+        <p>{input.length}/1500 · {rw ? 'Ntushyiremo amakuru y’ibanga. AI ikoresha serivisi yo hanze.' : 'Keep private information out. AI mode uses an external provider.'}</p>
+      </form>
+    </section>}
+  </>;
 }

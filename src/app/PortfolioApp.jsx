@@ -21,6 +21,7 @@ import Contact from "../features/contact/Contact";
 import { useCMSData } from "../hooks/useCMSData";
 import { reviewPreview } from "../config/runtime";
 import { useSiteContent } from "../features/site-content/useSiteContent.js";
+import { buildAssistantKnowledge } from '../../shared/assistantKnowledge.js';
 const AdminModal = lazy(() => import("../features/admin/AdminModal"));
 const AIAssistant = lazy(() => import("../features/assistant/AIAssistant"));
 export default function PortfolioApp() {
@@ -96,7 +97,7 @@ export default function PortfolioApp() {
           </p>
         }
       >
-        <AIAssistant />
+        <AIAssistant knowledge={buildAssistantKnowledge({ projects: cms.projects, profile: site.profile, skills: site.skills, journey: site.journey, snapshot: cms.loading || cms.error || site.error })} />
         {adminLoaded && (
           <AdminModal
             onSiteUpdated={site.refresh}

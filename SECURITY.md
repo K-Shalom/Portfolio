@@ -1,5 +1,9 @@
 # Portfolio security — Phase 1
 
+## Assistant modernization — December 8, 2026 (development/preview only)
+
+Assistant context is an explicit public-only projection of current PostgreSQL content, not a raw record/configuration export. Drafts/unknown metadata are excluded on server and client; profile/skills/journey documents validated before use; bounded project retrieval keeps prompt JSON <=20000 characters. Portfolio text and history are treated as untrusted data. Optional language is en/rw only; history remains <=6 user/assistant entries of1500 characters. Paid-model rejection, server-only provider key, rate/day budgets, timeouts and safe errors retained. Model content is plain React-escaped text; action URLs come from validated public sources. Local-only and design-preview modes make no provider request. Clear drops local transcript and invalidates delayed replies, but cannot undo a request already sent to the external provider. No chat database/browser storage/logging or admin execution added. Real provider quality and native mobile accessibility remain separate checks; production release stays suspended.
+
 ## Zero-cost continuation policy
 Server AI now defaults to openrouter/free; configuration accepts only that router or an explicitly free :free model ID and rejects paid/auto models at startup. No fallback model list or paid retry exists. Quota/provider failures remain generic 503 and use the existing client local assistant. Verified with intercepted mock requests, never real provider calls. Owner must still confirm all hosting/mail/provider accounts remain Free with no automatic paid usage; application rate limits alone do not prove account billing controls or quota availability. Production model/env/credential changes and rotation still require separate authorization. See PHASE_1A_RELEASE_PLAN.md.
 

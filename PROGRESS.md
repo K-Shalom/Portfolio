@@ -1,5 +1,15 @@
 # Portfolio V2 progress
 
+## Step 9 — Bilingual public portfolio assistant — December 8, 2026
+
+Owner explicitly deferred project content entry and prioritized the AI assistant. IMPLEMENTED / UNDER REVIEW on existing modernization branch/PR #5. Replaced the oversized inline-styled chat with token-based responsive controls, EN/RW labels/local answers, quick questions, local-only/free-AI toggle, source labels, actionable public navigation, bounded multiline input, loading/fallback feedback and Escape/focus restoration. No fake online/provider status. Hosted design previews use local answers without POST/provider calls.
+
+Shared explicit public knowledge projection now uses current CMS projects/profile/skills/journey on both client and server, excludes drafts/unknown metadata and unsafe URLs, retains honest experience levels and RP incomplete-hardware/deployment context. Provider prompt uses bounded20000-character valid JSON with relevant published project content; original free-model allowlist, request/rate/day budgets, provider timeout and server-only credentials remain intact. Transcript memory50 messages, outbound history6x1500, input1500; clear invalidates delayed replies and blocks duplicate sends. Clear does not revoke an already sent provider request; it may finish under existing timeout but cannot reappear in the cleared conversation. No conversation database/localStorage persistence.
+
+58 automated tests, lint/build/client-pattern checks and audit0 PASS; actual credential scan191 candidates0 matches. Mock browser desktop: quick questions, local-only, EN/RW, provider success/failure fallback, delayed-clear isolation, Escape/launcher focus and project navigation PASS. Embedded390/768 viewports: usable controls, panel bounds and no horizontal overflow; light/dark behavior observed. Whole-device/Safari/virtual-keyboard and real provider response quality remain unverified. Mock checksum9/3/4/3 unchanged; fixture stopped. No real mail/AI sends, stored-content/migration/production changes, paid resources or dependency changes. Final GitHub/Preview evidence follows push.
+
+Scope is assistant work only, not completion of all Phase9: global search, command palette and optional GitHub integration remain pending. Project publication/authentic images and other outstanding manual release checks stay deferred, not completed. Production remains suspended; PR stays open.
+
 ## Step 8 — Portfolio email presentation and pending desktop review — December 8, 2026
 
 IMPLEMENTED / UNDER REVIEW on existing modernization branch/PR #5. Completed the owner's deferred email-design request: shared orange/white email frame, readable six-digit sign-in code, expiry derived from existing OTP lifetime, one-use guidance and plaintext fallback. Contact notifications share the layout and include sender/subject/message context in both formats. Recipients/from/reply-to, Resend configuration, rate limits, OTP generation/HMAC/consumption/session behavior unchanged. Visitor HTML escaped; no remote images/fonts/scripts/tracking or automatic visitor reply. No real email/AI request, credential change or database/production write.

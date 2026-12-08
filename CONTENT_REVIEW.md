@@ -1,5 +1,9 @@
 # Content verification tracker
 
+## December 8 — Owner prioritizes assistant over content entry
+
+Project content saving/publication remains deferred by owner instruction, not deleted or complete. Assistant now consumes current public CMS projects/profile/skills/journey with explicit fields and experience classifications; drafts and unrelated stored metadata are excluded even during an admin session. Local fallback lists the published inventory rather than the19 planned starters, supports EN/RW, and never invents an absent project. RP legacy identity uses confirmed incomplete-hardware/non-adoption context; update that verified context when the owner supplies new implementation evidence. Public case-study claims remain owner-supplied, not independently certified. Unknown roles/credentials/statuses/evidence stay unknown. Actual remote AI response quality remains unverified because tests use mocks/free local answers only.
+
 ## December 8 — Project content review continuation
 
 Owner confirms authentic RP screenshots are not currently available; keep all11 labeled slots, no fake/generated screenshots. Selective CMS comparison now exposes stored text versus supplied scope before loading chosen fields; nonempty fields are unchecked and no automatic Save/publication occurs. Unsaved case-study preview shares the public presentation, with placeholder/missing narrative/URL/alt feedback. A completed form is not independent evidence. RP starter adds the remaining supplied feature scope and hardware/tools groups, retaining working-software/pending-hardware distinctions. Actual project reconciliation/saving/publication, sanitized screenshots, verified controls/schema/challenges and other implementation evidence remain pending. Profile/skills/journey are now CMS-editable through Step6; earlier statements that those controls are absent are historical.
