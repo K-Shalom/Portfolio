@@ -12,13 +12,14 @@ export function useCMSData() {
   const [data, setData] = useState(seeds);
   const clearPrivateData = useCallback(() => { generationRef.current++; setData(seeds); }, []);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const refreshAll = useCallback(async () => {
     const request = ++generationRef.current;
     try {
       const entries = await Promise.all(Object.keys(seeds).map(async kind => [kind, await apiRequest('/api/' + kind + (hasAdminSession() ? '?includeDrafts=true' : ''), { admin: hasAdminSession() })]));
-      if (request === generationRef.current) setData(Object.fromEntries(entries));
-    } catch { /* Retain last known content when public reads are unavailable. */ }
-    finally { setLoading(false); }
+      if (request === generationRef.current) { setData(Object.fromEntries(entries)); setError(false); }
+    } catch { if (request === generationRef.current) setError(true); }
+    finally { if (request === generationRef.current) setLoading(false); }
   }, []);
   useEffect(() => {
     let disposed = false;
@@ -26,11 +27,12 @@ export function useCMSData() {
     return () => { disposed = true; };
   }, [refreshAll]);
   const mutate = async (kind, method, id, body) => {
+    const generation = generationRef.current;
     const result = await apiRequest('/api/' + kind + (id ? '/' + encodeURIComponent(id) : ''), { method, body: body || {}, admin: true });
-    setData(previous => ({ ...previous, [kind]: method === 'POST' ? [result, ...previous[kind]] : method === 'PUT' ? previous[kind].map(item => item.id === id ? result : item) : previous[kind].filter(item => item.id !== id) }));
+    if (generation === generationRef.current && hasAdminSession()) setData(previous => ({ ...previous, [kind]: method === 'POST' ? [result, ...previous[kind]] : method === 'PUT' ? previous[kind].map(item => item.id === id ? result : item) : previous[kind].filter(item => item.id !== id) }));
     return result;
   };
-  return { ...data, loading, refreshAll, clearPrivateData,
+  return { ...data, loading, error, refreshAll, clearPrivateData,
     addProject: body => mutate('projects', 'POST', null, body),
     updateProject: (id, body) => mutate('projects', 'PUT', id, body),
     deleteProject: id => mutate('projects', 'DELETE', id),

@@ -160,6 +160,8 @@ All 19 named projects, all technical skill categories/items and all 16 Developer
 
 ## Phase 2 — Modular architecture and data persistence
 
+Latest owner scope: coordinate Phases 2, 3 and 4 as ONE modernization milestone from secured Phase 1A, with a stacked review Preview. Do not wait for production release. PostgreSQL migration/recovery is already implemented and is excluded from repeat work. Focus on practical frontend/backend module boundaries, centralized tokens/shared components, responsive navigation and distinctive homepage. Preserve legacy collection content/editor workflows. Broader 19-project reconciliation/CMS extensions and full case studies remain Phase 5 content work. Production release is suspended; merge only when stack dependencies and required checks permit.
+
 - **Objectives:** Establish maintainable modules and reliable persistence without data loss.
 
 - **Tasks:** Apply R2 incrementally; central API/config/errors, reusable UI boundaries, routing/lazy loading where beneficial; isolate server bootstrap/routes/services/repositories; choose persistent storage based on confirmed deployment constraints; back up, migrate and verify all data; eliminate misleading local-only admin success.
@@ -333,3 +335,9 @@ All 19 named projects, all technical skill categories/items and all 16 Developer
 - **Testing requirements:** Clean setup/config validation, production-mode local startup/deep links, migration/restore rehearsal on copies, secret scan and full relevant suite.
 
 - **Risks:** Hosting filesystem loss, dev-only Vite import, incorrect CORS/cookies/env, documentation drifting from actual deployment.
+
+## Phase 1A — durable storage prerequisite (owner-authorized)
+Latest owner decision: reconstructed 19-record API-visible migration source and documented inaccessible-field/history/no-freeze/write-race risks ACCEPTED, replacing strict original-file recovery for this specific migration subject to final reconciliation. Do not ask again. See PRODUCTION_DATA_RECONCILIATION.md. Free/open-source tooling and existing free tiers only; production provisioning/settings/credential creation or rotation/DNS/merge/deploy and Phase 2 remain unauthorized. Browser/operator release verification, final capture and explicit production-action approvals remain open. Small behavior-preserving Timeline cleanup is complete; lint:phase1 requires zero exceptions. Existing persistence/recovery need not be repeated without new evidence. Exact future production SQL is in NEON_SETUP.md; environment/release/recovery/maintenance/checklist in PHASE_1A_RELEASE_PLAN.md.
+Inserted between Phase 1 release preparation and Phase 2. Branch portfolio-v2-phase-01a-neon-storage is based on reviewed Phase 1 commit 10fbea5449d1d12ef1115aa4631936676ea46e83; stacked PR must target portfolio-v2-phase-01-security. Scope: official pg driver, four lossless PostgreSQL collection tables, SQL version/checksum migrations, strict compatible APIs, safe import/export/backup/restore, isolated staging/real database testing, bounded TLS pool and release runbooks. No production cutover, automatic seed import, credentials in browser, paid resources, merge or Phase 2.
+
+Implementation acceptance: IDs/fields/order preserved, baseline rehearsed, rollback/idempotency/conflict refusal, restart persistence, backup/restore, Phase 1 controls and stacked PR checks verified. Neon staging is configured and real Neon tests passed. Production release requires final reconciliation of the accepted source, documented residual race (freeze not established, risk accepted), production role/env isolation, remaining browser/operator checks, all publication controls and explicit production-action approval. Original master specification remains unchanged.

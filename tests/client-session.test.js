@@ -30,6 +30,12 @@ test('client session is explicit bearer-only, expires/revokes locally, and never
     client.setAdminSession({ token, expiresAt: Date.now() - 1 })
     await assert.rejects(client.apiRequest('/api/projects', { admin: true }), /sign in again/)
     client.clearAdminSession()
+    // Exercise the real client timer with a short test lifetime, without clock jumps.
+    const beforeTimer = invalidations
+    client.setAdminSession({ token, expiresAt: Date.now() + 20 })
+    await new Promise(resolve => setTimeout(resolve, 60))
+    assert.equal(client.hasAdminSession(), false)
+    assert.ok(invalidations > beforeTimer)
     // Logout always drops local credentials; only confirmed revocation reports success.
     client.setAdminSession({ token, expiresAt: Date.now() + 60000 })
     globalThis.fetch = async () => { throw new Error('Network unavailable') }

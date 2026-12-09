@@ -1,10 +1,11 @@
 import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto'
+import { signInEmail } from './emailTemplates.js'
+export { escapeHtml } from './html.js'
 
 export class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status }
 }
 export const fail = (status, message) => { throw new HttpError(status, message) }
-export const escapeHtml = value => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 
 // Fixed windows, bounded memory, explicit rejection on capacity exhaustion.
 export function limiter(now) {
@@ -48,7 +49,7 @@ export function authentication({ now, sendMail, adminEmail, from, otpMs = 600000
       const pending = { hash: digest(code), expires: now() + otpMs, attempts: 0 }
       otp = pending
       try {
-        await sendMail({ from, to: adminEmail, subject: 'Portfolio administrator sign-in code', text: `Your administrator code is ${code}. It expires in 10 minutes.`, html: `<p>Your administrator code is <strong>${code}</strong>. It expires in 10 minutes.</p>` })
+        await sendMail({ from, to: adminEmail, ...signInEmail(code, otpMs) })
       } catch {
         if (otp === pending) otp = null
         fail(503, 'Sign-in is temporarily unavailable. Try again later.')
