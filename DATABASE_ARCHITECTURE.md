@@ -1,5 +1,23 @@
 # Phase 1A database architecture
 
+## Professional content extension — December 8, 2026
+
+Explicit migration002 adds portfolio.site_content(section PK allowlisted profile/skills/journey, document JSONB object, revision positive integer, updated_at). Existing four collection tables/order/counts and migration001 are unchanged. No startup migration/import. New backend requires001+002. Updates use revision-conditional SQL; first Save inserts only if absent, stale writes409. Runtime needs SELECT/INSERT/UPDATE only, no DELETE/DDL/migration writes. Public validated documents are immediately published on explicit admin Save; no draft/private fields belong here. Empty sections use explicit frontend defaults without claiming administrative persistence. Additive staging migration/grants verified; production not changed.
+
+## Lab records reuse projects — December 8, 2026
+
+Lab presentation uses additive project JSONB fields labEntry (boolean), labCategory (fixed taxonomy), codeLanguage/codeSnippet and lessonsLearned. Existing repository ordering, IDs, transactions, grants, migrations and backups unchanged. No new collection/table/startup import. Existing secured project CRUD manages entries; old records without labEntry are excluded from Lab but remain in the project archive. Synthetic rich-field API and isolated PostgreSQL CI fixture cover the extended payload.
+
+
+## Additive case-study presentation fields — November 30, 2026
+
+architectureNodes, scoringRules, eligibilityThreshold and case-study narrative/role fields use the existing project JSONB document and strict API allowlist. No table, privilege, import, schema migration or record changes. Old records need no backfill. Isolated API and PostgreSQL restart fixture covers the extended document. Historical recovery files remain untouched.
+
+
+## Additive Projects CMS fields — November 30, 2026
+
+Rich project metadata is stored losslessly in the existing JSONB document: repositories/documentation links, optional featuredOrder/developmentProgress, slug/type/summary, case-study text/lists, grouped technologies, screenshot metadata and SEO fields. These additions are explicitly type/bounds/nested-key validated at the authenticated API boundary; they do not add SQL generated columns or database-level constraints. Existing IDs, generated columns, position order and permissions are unchanged, and no migration/backfill/startup import is required. Omitted keys preserve old metadata; empty arrays clear structured content and null clears optional numeric fields. Legacy github/live remain supported. A synthetic isolated PostgreSQL test verifies restart persistence and restores the baseline by deleting only its newly created test record.
+
 Neon-compatible PostgreSQL through official `pg`; no ORM or Phase 2 renovation. Normal server startup requires DATABASE_URL and an already migrated database. Startup never imports seeds, migrates schemas or falls back to a local JSON file. Explicit injected memory repositories exist only for the retained isolated Phase 1 tests. PostgreSQL errors produce generic API failures; failed writes never claim success.
 
 ## Schema and compatibility

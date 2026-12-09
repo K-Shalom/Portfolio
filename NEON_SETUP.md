@@ -34,14 +34,7 @@ Owner assigns INITIAL passwords only after credential-creation approval, using p
 psql -X -W "host=VERIFIED_DIRECT_HOST dbname=portfolio_db user=EXISTING_PROJECT_OWNER sslmode=verify-full sslrootcert=PATH_TO_TRUSTED_CA_FILE"
 ```
 
-Then enter these psql meta-commands interactively; owner supplies each new password twice at its hidden prompt:
-
-```text
-\password portfolio_production_migrator
-\password portfolio_production_app
-```
-
-Use trusted native PostgreSQL 17 psql or the already-used official local client described in NEON_PASSWORD_CHECK.md, with a valid public CA bundle. No credential values go in SQL text/command arguments/history/chat/screenshots/Git. These are initial credentials for newly approved roles, not permission to rotate existing credentials now. [psql password handling](https://www.postgresql.org/docs/17/app-psql.html).
+Neon-specific correction verified December9: do NOT use the psql password meta-command to initialize these roles. It hashes passwords on the client, which Neon rejects with "Neon only supports being given plaintext passwords". A Console reset can also fail when a SQL-created role has no password yet. Use a reviewed owner-operated client with a masked prompt that submits supported ALTER ROLE with an escaped plaintext password over certificate-verified TLS, without writing passwords into SQL history, command arguments, chat or logs. The ignored local initialize-production-passwords helper implements this for the independently verified existing production endpoint/roles and refuses a migrated application schema; it is an operator-local setup tool, not a fresh-clone dependency or a reusable post-migration reset tool. Never recreate roles to bypass this limitation. See [Neon role/password documentation](https://neon.com/docs/manage/roles).
 
 ### Ignored local configuration — prepare only after approval
 

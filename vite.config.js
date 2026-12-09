@@ -4,6 +4,8 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'node:path'
+import { seoBuild, indexingHeaders } from './scripts/seo-build.js'
+import { isPreviewBuild } from './shared/seo.js'
 
 export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, process.cwd(), 'VITE_'), ...process.env }
@@ -13,14 +15,18 @@ export default defineConfig(({ mode }) => {
   const api = new URL(env.VITE_API_BASE_URL || 'https://portfolio-backend-dvn5.onrender.com')
   if (api.origin !== (env.VITE_API_BASE_URL || api.origin) || api.username || api.password || (api.protocol !== 'https:' && !(api.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(api.hostname)))) throw new Error('Invalid public API origin.')
   return {
+  define: {
+    'import.meta.env.VITE_REVIEW_PREVIEW': JSON.stringify(isPreviewBuild(env) ? 'true' : 'false'),
+  },
   plugins: [
     react(),
     tailwindcss(),
+    seoBuild(env),
     {
       name: 'exact-api-csp',
       writeBundle(options) {
         const source = fs.readFileSync('public/_headers', 'utf8')
-        fs.writeFileSync(path.join(options.dir, '_headers'), source.replace('connect-src \'self\' https://portfolio-backend-dvn5.onrender.com', `connect-src 'self' ${api.origin}`))
+        fs.writeFileSync(path.join(options.dir, '_headers'), indexingHeaders(source.replace('connect-src \'self\' https://portfolio-backend-dvn5.onrender.com', `connect-src 'self' ${api.origin}`), isPreviewBuild(env)))
       },
     },
   ],

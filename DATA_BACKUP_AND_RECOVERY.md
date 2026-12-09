@@ -1,5 +1,11 @@
 # Data preservation and recovery
 
+## CMS site-content backup extension — December 8, 2026
+
+Database export now reads the four collections and site_content in ONE repeatable-read read-only transaction. Exclusive backups contain data.json, site-content.json and manifest.json with separate SHA256/counts. Legacy pre002 databases export an empty sections bundle. Existing originals are never overwritten; backups must remain outside Git/webroot. This does not change the accepted historical encrypted recovery archive.
+
+For a fresh isolated recovery target: migrate001+002, import data.json using existing dry-run/apply commands, then run `node scripts/database-cli.js import-site <backup-directory>/site-content.json --dry-run` and `--apply` with the independently verified target environment. The latter requires its adjacent manifest/hash, validates all sections and refuses nonempty differing content; identical content is a no-op. Verify BOTH legacy records and site documents/revisions before exposing any restored target. The two explicit imports are separate transactions: do not route traffic until both succeed. Never restore over a running production database. Local disposable PostgreSQL rehearsal verified both; no production restore occurred.
+
 ## Owner acceptance — RESOLVED, November 28, 2026
 
 Owner explicitly accepts the API-reconstructed dataset as production migration source for the 19 verified API-visible records, subject to final reconciliation, acknowledging inaccessible original-file fields, previously lost ephemeral history, no original-file backup, no enforceable legacy freeze and capture-to-cutover writes. This replaces the strict original-file requirement for this migration. Do not request this decision again.

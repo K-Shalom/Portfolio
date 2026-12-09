@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { collections, table } from './repositories.js'
 import { transaction } from './migrate.js'
 import { record, object } from '../security/validation.js'
+import { readSiteBackup } from './siteTransfer.js'
 
 export function validateDataset(data) {
   object(data, collections)
@@ -36,6 +37,12 @@ export async function exportDataset(pool) {
   return transaction(pool, async client => {
     await client.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
     return validateDataset(await read(client))
+  })
+}
+export async function exportPortfolio(pool) {
+  return transaction(pool, async client => {
+    await client.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
+    return { data: validateDataset(await read(client)), siteContent: await readSiteBackup(client) }
   })
 }
 function assessment(source, existing) {

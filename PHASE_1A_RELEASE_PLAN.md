@@ -1,6 +1,22 @@
 # Phase 1A controlled production release plan — preparation only
 
+## Current execution checkpoint
+
+Production database checkpoint — December 9, 2026: limited roles authenticate with verified TLS; migrations001+002 applied to the existing Free project; runtime grants restricted and reconciled data imported. Live API reconstruction19 retained in a separate private backup; release18 retains the owner-confirmed jasjas test deletion and RP Smart Attendance edits, plus all3 professional content sections. Collection/site round trips and repeated-import no-ops verified. Render is NOT connected to this database yet. Cloudflare production auto-deploy Disabled and Render Off reverified; DNS CNAMEs for apex/www target portfolio-csd.pages.dev. No DNS/legacy Pages setting changed. Legacy frontend secret cleanup, exposed provider credential remediation, Render configuration, PR merges and backend/frontend deployment remain pending.
+
+## Current authorization — resumed December 9, 2026
+
+Owner explicitly approved the backend-first production release after Cloudflare deployment authorization and verified missing production API endpoints. This supersedes historical suspension/NOT AUTHORIZED wording below for the defined controlled sequence. Include the latest modernization candidate PR #5 dependency on #4/#3; never publish intermediate incompatible revisions. Keep automatic publication held until backend and frontend gates pass. Existing Neon Free production resources are preserved. Use the Current execution checkpoint above for completed database operations and remaining hosting/credential gates.
+
+## Later professional-content CMS prerequisite — December 8, 2026
+
+Production release remains SUSPENDED. When separately authorized, the modernization backend requires explicit migration002 in addition to unchanged001 BEFORE startup, followed by SELECT/INSERT/UPDATE on portfolio.site_content for the limited production runtime role. Do not grant DELETE, schema CREATE or migration writes. Back up/verify both collections and site content per DATA_BACKUP_AND_RECOVERY.md before the existing backend-first procedure. New table is additive; rolling back application code must preserve it and any saved content rather than dropping it. No new credentials, paid resources or automatic startup import are needed. Only staging has received this migration/grants; this paragraph authorizes no production action.
+
 ## Current decision and authorization
+
+**CURRENT OWNER PRIORITY — RELEASE SUSPENDED:** preserve the production checkpoint and all resources/backups/PRs; stop requesting credentials. Development continues from secured Phase 1A in a separate combined Phases 2–4 milestone. Cloudflare production auto-deploy remains Disabled, Render Off, Portfolio Pages build_type workflow; no release deployment occurred. New Neon Free production project/roles exist but authentication/migration/import were not completed. Resume release only when the redesigned candidate is ready and the owner resumes it. Earlier authorization/execution notes below remain historical evidence, not instructions to continue production now.
+
+**Latest owner authorization supersedes earlier preparation-only statements below:** the owner explicitly approved the consolidated Phase 1/1A production release, including Free Neon setup, scoped credential remediation/configuration, deployment controls, protected PR #4 then PR #3 merges and backend-first deployment with verification. This authorization persists; do not ask again. Do not infer execution/completion: both PRs remain OPEN at the latest Phase 2 prerequisite check. Current blocker is unfinished publication/account controls and release execution, not permission. Phase 2 must wait until production release is verified. Historical NOT AUTHORIZED wording below describes the earlier proposal checkpoint only.
 
 ### Forward-progress release checkpoint
 
@@ -53,6 +69,8 @@ Statement timeout 10000 ms, query timeout 12000 ms and idle-in-transaction timeo
 | VITE_RESEND_API_KEY / VITE_DATABASE_URL / VITE_DATABASE_URL_DIRECT | Must be absent; build guards reject them. No email/AI/DB secrets belong anywhere in frontend build configuration. |
 
 ## Publication observations and controls
+
+Execution update (authorized release): Cloudflare automatic production branch deployment saved Disabled; Render saved Auto-Deploy Off and selected value verified. Both production revisions remain 51e632e. Cloudflare zone Free; DNS @ and www proxied CNAME portfolio-csd.pages.dev, custom domains Active/SSL. Generated legacy Pages workflow cannot be disabled (422); reversible publishing pause applied via PUT /repos/K-Shalom/Portfolio/pages build_type=workflow, verified with existing built site/source main-root preserved and no custom Pages workflow added. This disables automatic branch-source builds per GitHub's [publishing source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Restore original build_type=legacy/source main/root only after verified cutover. No DNS change/unpublish/site deletion. Root user-site repository remains unchanged and is not a domain DNS origin. Dated observations below remain historical.
 
 - Last dashboard-observed Render production revision: 51e632e6e54e1697c71ada5878f20f50bbef085d, repo K-Shalom/Portfolio, main, Free Oregon, Auto-Deploy On Commit, npm install / node server.js. Current main remains that SHA. Current running instance revision, queues and account UI could not be freshly inspected because browser inventory timed out once; do not present dated evidence as current runtime attestation.
 - Cloudflare project portfolio previously confirmed main automatic production builds and both custom domains. Latest PR Preview succeeds. Production queues/branch controls must be inspected in the approved window.

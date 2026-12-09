@@ -1,3 +1,4 @@
+import { projectContent } from "../fixtures/projectContent.js";
 /* global process */
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -13,13 +14,18 @@ import { importDataset, exportDataset, verifyDataset, validateDataset } from '..
 import { writeBackup, loadSource } from '../../scripts/database-cli.js'
 import { createApp, configuration } from '../../server.js'
 import { cmsPayload } from '../../src/services/cmsPayload.js'
+import { siteContentDefaults } from '../../src/features/site-content/defaults.js'
+import { exportPortfolio } from '../../database/transfer.js'
+import { importSiteBackup, readSiteBackup } from '../../database/siteTransfer.js'
+import { siteDocument } from '../../backend/modules/site-content/validation.js'
 
 test('real isolated PostgreSQL migration, security APIs, restart persistence and restore', async t => {
   const root = new URL(process.env.TEST_DATABASE_URL || 'invalid:')
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(root.hostname)
   const staging = process.env.TEST_DATABASE_TARGET === 'staging' && process.env.TEST_DATABASE_EXPECTED_HOST === root.hostname && root.hostname.endsWith('.neon.tech') && root.username === 'portfolio_staging_test' && root.pathname === '/portfolio_integration_test'
   if ((!local && !staging) || !/^\/portfolio_[a-z0-9_]*test$/.test(root.pathname)) throw new Error('Tests require isolated loopback PostgreSQL or the explicitly designated Neon staging test role/host/database; production targets refused.')
-  const admin = createPool({ DATABASE_URL: root.toString() })
+  const connectionTimeout = staging ? '30000' : '10000'
+  const admin = createPool({ DATABASE_URL: root.toString(), DATABASE_CONNECTION_TIMEOUT_MS: connectionTimeout })
   const databases = [], pools = []
   t.after(async () => {
     for (const pool of pools) await pool.end()
@@ -31,7 +37,7 @@ test('real isolated PostgreSQL migration, security APIs, restart persistence and
     await admin.query(`CREATE DATABASE "${name}"`)
     databases.push(name)
     const address = new URL(root); address.pathname = '/' + name
-    const pool = createPool({ DATABASE_URL: address.toString() }); pools.push(pool)
+    const pool = createPool({ DATABASE_URL: address.toString(), DATABASE_CONNECTION_TIMEOUT_MS: connectionTimeout }); pools.push(pool)
     return pool
   }
   const pool = await isolated(), restore = await isolated()
@@ -127,6 +133,50 @@ test('real isolated PostgreSQL migration, security APIs, restart persistence and
     assert.equal((await restarted.call('admin-session', 'GET', undefined, token)).status, 401)
     for (const kind of collections) assert.deepEqual((await restarted.call(kind)).data, source[kind])
     await stop()
+  })
+  await t.test('rich project JSONB fields survive pool restart and leave the baseline intact', async () => {
+    const value={...projectContent,id:'synthetic-content-project'};
+    assert.deepEqual(await repo.create('projects',value),value);
+    const reopenedURL=new URL(root); reopenedURL.pathname=new URL(pool.options.connectionString).pathname;
+    const reopened=createPool({ DATABASE_URL: reopenedURL.toString(), DATABASE_CONNECTION_TIMEOUT_MS: connectionTimeout });
+    try {
+      const restarted=postgresRepository(reopened);
+      assert.deepEqual((await restarted.list('projects')).find(row=>row.id===value.id),value);
+      const updated=await restarted.update('projects',value.id,{developmentProgress:0,screenshots:[]});
+      assert.equal(updated.developmentProgress,0);assert.deepEqual(updated.screenshots,[]);assert.deepEqual(updated.repositories,value.repositories);
+    } finally {await reopened.end();await repo.remove('projects',value.id);}
+    assert.deepEqual(await exportDataset(pool),source);
+  })
+  await t.test('site content persists across pools, rejects stale writes and restores with legacy records unchanged', async () => {
+    for(const section of ['profile','skills','journey']) {
+      const document=siteDocument(section,siteContentDefaults[section]);
+      assert.equal((await repo.saveSiteContent(section,document,0)).revision,1);
+      await assert.rejects(repo.saveSiteContent(section,document,0));
+      const outcomes=await Promise.allSettled([repo.saveSiteContent(section,document,1),repo.saveSiteContent(section,document,1)]);
+      assert.equal(outcomes.filter(result=>result.status==='fulfilled').length,1);
+    }
+    const reopenedURL=new URL(root);reopenedURL.pathname=new URL(pool.options.connectionString).pathname;
+    const reopened=createPool({DATABASE_URL:reopenedURL.toString(), DATABASE_CONNECTION_TIMEOUT_MS: connectionTimeout});
+    try {assert.deepEqual(await postgresRepository(reopened).readSiteContent(),await repo.readSiteContent());} finally {await reopened.end();}
+    const snapshot=await exportPortfolio(pool);
+    assert.deepEqual(snapshot.data,source);assert.equal(snapshot.siteContent.sections.length,3);
+    const temporary=await fs.mkdtemp(path.join(os.tmpdir(),'portfolio-site-backup-'));
+    t.after(()=>{
+      if(!path.resolve(temporary).startsWith(path.resolve(os.tmpdir())+path.sep)||!path.basename(temporary).startsWith('portfolio-site-backup-')) throw new Error('Unexpected temporary backup path.');
+      return fs.rm(temporary,{recursive:true,force:true});
+    });
+    const directory=path.join(temporary,'backup');
+    const manifest=await writeBackup(directory,Buffer.from(JSON.stringify(snapshot.data)),snapshot.data,'synthetic isolated content snapshot',snapshot.siteContent);
+    const bytes=await fs.readFile(path.join(directory,'site-content.json'));
+    const {digest}=await import('../../database/transfer.js');assert.equal(digest(bytes),manifest.siteContentSha256);
+    const target=await isolated();await migrate(target);
+    assert.equal((await importSiteBackup(target,JSON.parse(bytes),{dryRun:true})).inserted,3);
+    assert.equal((await importSiteBackup(target,JSON.parse(bytes))).inserted,3);
+    assert.equal((await importSiteBackup(target,JSON.parse(bytes))).unchanged,3);
+    const conflict=structuredClone(snapshot.siteContent);conflict.sections.find(row=>row.section==='profile').document.name='Conflicting';
+    await assert.rejects(importSiteBackup(target,conflict));
+    assert.deepEqual(await readSiteBackup(target),snapshot.siteContent);
+    assert.deepEqual(await exportDataset(pool),source);
   })
   await t.test('full snapshot exported outside repo, checksummed and restored without changing original backup', async () => {
     const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'portfolio-restore-test-'))
