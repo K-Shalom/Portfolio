@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState, useEffect } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useScrollTrigger } from '../hooks/useScrollTrigger';
 import { useAntigravity } from '../hooks/useAntigravity';
 import { timelineEvents } from '../data/timeline';
@@ -145,7 +145,7 @@ function NodeContent({ event }) {
 
 export default function Timeline() {
   const { ref: titleRef, activate: activateTitle } = useAntigravity(0);
-  const titleTrigger = useScrollTrigger(
+  const titleTriggerRef = useScrollTrigger(
     useCallback(() => activateTitle(), [activateTitle]),
     null, { threshold: 0.1 }
   );
@@ -161,7 +161,7 @@ export default function Timeline() {
 
       <div style={{ position: 'relative', zIndex: 1 }}>
         <div
-          ref={(el) => { titleRef.current = el; titleTrigger.current = el; }}
+          ref={(el) => { titleRef.current = el; titleTriggerRef.current = el; }}
           style={{ opacity: 0, transform: 'translateY(40px)', marginBottom: '4rem' }}
         >
           <p className="section-label" style={{ marginBottom: '0.75rem' }}>// 03. Journey</p>

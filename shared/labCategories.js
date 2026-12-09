@@ -1,0 +1,18 @@
+export const labCategories = Object.freeze([
+  "Networking and Cisco Packet Tracer labs",
+  "Cisco ASA firewall configuration",
+  "AAA, TACACS+ and RADIUS",
+  "ACLs and IPsec VPN",
+  "Windows Server and Zabbix",
+  "Arduino and ESP32 experiments",
+  "RFID and GSM communication",
+  "Sensors and hardware automation",
+  "Laravel practical exercises",
+  "PHP object-oriented programming",
+  "USSD application development",
+  "Java Servlet and JSP exercises",
+  "Python programming exercises",
+  "SQL and Oracle database experiments",
+  "AJAX and REST API experiments",
+  "UI/UX design and branding",
+]);

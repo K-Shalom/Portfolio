@@ -1,5 +1,9 @@
 # Portfolio V2 authoritative master specification
 
+## Owner design update — November 29, 2026
+
+The supplied KS hexagon logo and its orange replace the earlier indigo branding for the current modernization milestone. Use the authentic image, centralized orange tokens with accessible theme-specific text colors, a compact header and icon theme toggle. First visits follow the system color scheme; explicit light/dark choices persist. Earlier indigo requirements below are superseded by this decision.
+
 Approved scope: November 28, 2026. Future sessions must read this file, AGENTS.md, the plan, audit, progress, code review and content review. The final scope confirmation below resolves the missing-master-prompt blocker. Do not request that earlier prompt again.
 
 Precedence: final scope confirmation > mandatory GitHub workflow > detailed design/RP specification > inspected existing inventory. Later explicit owner instructions override these documents. Historical source wording about missing prompts is superseded. GitHub commits, phase pushes, PRs and qualifying merges are authorized; production deployment is not. Future branches use portfolio-v2-phase-NN-description, avoiding the existing portfolio-v2 ref prefix conflict. Phase 0 remains portfolio-v2.
