@@ -1,5 +1,16 @@
 # Phase 1A controlled production release plan — preparation only
 
+## Production release execution — December 9, 2026
+
+PR5 MERGED into Phase1A:583f2b046ec83414b62853787e177fb8483a9a7e; PR4 MERGED into Phase1:bd47de1a3a5e0f155a49393d918b7f9c1ccd6520; PR3 MERGED into main:97af2e709f94be8b4760e15b62ea23edbfb345cd. GitHub confirmed all three after current-head checks passed; branch protection/rulesets/review threads inspected, no bypass/independent approval claimed. Main tree equals verified candidate; local main synchronized.
+
+Render backend deployed97af2e7 successfully (initial dep-dccrqmjl550s739vnmlg; corrected configuration deployment dep-dccrupflot8c73a32e50). Initial strict smoke stopped on missing HSTS; no OTP/CRUD ran in that attempt. Automatic approval review rejected removing that assertion; gate retained unchanged. Verified Render TLS termination/official one-hop Express recommendation, local one-hop/no-trust/forged-leftmost checks and edge HTTP-to-HTTPS redirect. Set existing TRUST_PROXY_HOPS=1 and Health Check Path=/api/health, saved and redeployed same code. HTTPS HSTS now present even with forged protocol headers. No database/schema/source changes for this correction.
+
+Production-positive OTP login, all4 collection synthetic draft create/edit/delete, metadata preservation, unknown-field rejection, public draft exclusion, logout revocation, exact CORS, protected APIs and public assistant knowledge response PASS. Exact created synthetic IDs cleaned up; production collection checksum remains a4d0f8920299a8cc09dec055853549a7ee117e8a0bc1493def3965ba997b1a05, counts8/3/4/3; all3 site-content sections unchanged. Evidence private. Contact submission/mailbox confirmation and frontend production browser checks remain pending. No real remote AI request: Render key absent; local/knowledge fallback active.
+
+Frontend NOT deployed yet; Cloudflare auto-production remains paused and Render Off. Verified production-mode main build, indexable metadata, preserved CSP and zero actual-credential matches. Preparing scoped Cloudflare CLI authorization for the manual matching frontend publication. Do not mark Phase1/1A release complete or re-run PostgreSQL migration/rehearsal.
+
+
 ## Current execution checkpoint
 
 Production database checkpoint — December 9, 2026: limited roles authenticate with verified TLS; migrations001+002 applied to the existing Free project; runtime grants restricted and reconciled data imported. Live API reconstruction19 retained in a separate private backup; release18 retains the owner-confirmed jasjas test deletion and RP Smart Attendance edits, plus all3 professional content sections. Collection/site round trips and repeated-import no-ops verified. Render is NOT connected to this database yet. Cloudflare production auto-deploy Disabled and Render Off reverified; DNS CNAMEs for apex/www target portfolio-csd.pages.dev. No DNS/legacy Pages setting changed. Legacy frontend secret cleanup, exposed provider credential remediation, Render configuration, PR merges and backend/frontend deployment remain pending.

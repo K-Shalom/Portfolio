@@ -1,5 +1,9 @@
 # Portfolio V2 development instructions
 
+## Active release checkpoint
+
+PRs3/4/5 are confirmed MERGED; main97af2e7 synchronized locally. Secured PostgreSQL backend is LIVE on Render with TRUST_PROXY_HOPS=1 and /api/health checks. Production auth/CMS CRUD/logout/draft/CORS and data cleanup checks passed;18 records and3 site sections unchanged. Frontend not yet deployed; CF production automatic builds paused, Render Off. Await scoped manual frontend publication and browser/contact verification before marking release complete. Preserve database/backups and do not repeat migrations. Older pending/suspension paragraphs below are historical.
+
 ## Current execution checkpoint
 
 Production database checkpoint — December 9, 2026: limited roles authenticate with verified TLS; migrations001+002 applied to the existing Free project; runtime grants restricted and reconciled data imported. Live API reconstruction19 retained in a separate private backup; release18 retains the owner-confirmed jasjas test deletion and RP Smart Attendance edits, plus all3 professional content sections. Collection/site round trips and repeated-import no-ops verified. Render is NOT connected to this database yet. Cloudflare production auto-deploy Disabled and Render Off reverified; DNS CNAMEs for apex/www target portfolio-csd.pages.dev. No DNS/legacy Pages setting changed. Legacy frontend secret cleanup, exposed provider credential remediation, Render configuration, PR merges and backend/frontend deployment remain pending.
