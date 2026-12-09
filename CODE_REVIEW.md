@@ -1,5 +1,9 @@
 # Portfolio V2 code review
 
+## Final pre-merge hosting gate — December 9, 2026
+
+Render DATABASE_URL and reviewed non-secret runtime settings saved with Save only; provider/mail values remain masked. Cloudflare legacy VITE provider variables removed by owner and saved, independently verified without unsaved changes. Both automatic deployment paths remain held. Read-only DNS establishes apex/www CNAME to portfolio-csd.pages.dev; legacy GitHub Pages is not the configured live origin and was not disabled. Public legacy JavaScript key was SHA256-compared in memory to the OpenRouter dashboard key marked Revoked (match); no plaintext key retained/logged. This resolves the confirmed old browser OpenRouter-key exposure. New Render remote-AI key is absent; free-only local fallback remains explicit, with no provider spending. No unresolved Critical/High implementation finding; new production login/CMS/mail/domain checks still must pass after backend-first cutover. Self-review is not independent approval; actual repository mandatory checks/reviews govern each dependent merge.
+
 ## Controlled production database review — December 9, 2026
 
 Self-review of reviewed migration001/002, reconciliation/backup/import scripts, exact production identity/TLS and runtime grants. No application source or dependency changes. Live captures A/B and accepted source match19 records; staging divergence is only the previously owner-confirmed synthetic test deletion and RP Smart Attendance metadata. Preserved original19, current18 and all3 site sections in new private owner/SYSTEM-only backups. Imported18 into the empty destination without overwrite, with zero conflicts, all fields/IDs/order/canonical checksum equal and repeat imports unchanged18/3. Runtime-role export round trip matches collections and site metadata. Exact42 table-privilege and sequence checks PASS, recorded privately: no runtime schema CREATE, migration writes or site-content DELETE.
