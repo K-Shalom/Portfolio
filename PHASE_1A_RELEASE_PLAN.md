@@ -1,5 +1,13 @@
 # Phase 1A controlled production release plan — preparation only
 
+## Current execution checkpoint
+
+Production database checkpoint — December 9, 2026: limited roles authenticate with verified TLS; migrations001+002 applied to the existing Free project; runtime grants restricted and reconciled data imported. Live API reconstruction19 retained in a separate private backup; release18 retains the owner-confirmed jasjas test deletion and RP Smart Attendance edits, plus all3 professional content sections. Collection/site round trips and repeated-import no-ops verified. Render is NOT connected to this database yet. Cloudflare production auto-deploy Disabled and Render Off reverified; DNS CNAMEs for apex/www target portfolio-csd.pages.dev. No DNS/legacy Pages setting changed. Legacy frontend secret cleanup, exposed provider credential remediation, Render configuration, PR merges and backend/frontend deployment remain pending.
+
+## Current authorization — resumed December 9, 2026
+
+Owner explicitly approved the backend-first production release after Cloudflare deployment authorization and verified missing production API endpoints. This supersedes historical suspension/NOT AUTHORIZED wording below for the defined controlled sequence. Include the latest modernization candidate PR #5 dependency on #4/#3; never publish intermediate incompatible revisions. Keep automatic publication held until backend and frontend gates pass. Existing Neon Free production resources are preserved. Use the Current execution checkpoint above for completed database operations and remaining hosting/credential gates.
+
 ## Later professional-content CMS prerequisite — December 8, 2026
 
 Production release remains SUSPENDED. When separately authorized, the modernization backend requires explicit migration002 in addition to unchanged001 BEFORE startup, followed by SELECT/INSERT/UPDATE on portfolio.site_content for the limited production runtime role. Do not grant DELETE, schema CREATE or migration writes. Back up/verify both collections and site content per DATA_BACKUP_AND_RECOVERY.md before the existing backend-first procedure. New table is additive; rolling back application code must preserve it and any saved content rather than dropping it. No new credentials, paid resources or automatic startup import are needed. Only staging has received this migration/grants; this paragraph authorizes no production action.
